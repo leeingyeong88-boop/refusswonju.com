@@ -1421,6 +1421,9 @@ body.modal-open { overflow: hidden; }
 }
 .mv-card.is-clip .mv-thumb { aspect-ratio: 9 / 16; }
 /* 유튜브 카드: 1080×1080 정사각형 썸네일을 카드 폭 가득 크게 보여줘 영상이 있음을 한눈에 알립니다 */
+.insole-all[hidden] {
+  display: none;
+}
 .insole-all {
   display: flex;
   flex-direction: column;
