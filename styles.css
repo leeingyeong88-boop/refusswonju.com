@@ -2157,6 +2157,29 @@ body.modal-open { overflow: hidden; }
 .callout .btn { padding: 14px 24px; font-size: 15px; }
 .callout-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .callout-actions .ext { font-weight: 500; color: var(--muted); }
+.btn-callout-kakao,
+.btn-callout-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-callout-kakao {
+  background: #FEE500;
+  color: #191919;
+  border: 1.5px solid #F2DA00;
+  font-weight: 800;
+}
+.btn-callout-kakao:hover { background: #F5DC00; }
+.btn-callout-phone {
+  background: var(--red);
+  color: #fff;
+  border: 1.5px solid var(--red);
+  font-weight: 800;
+}
+.btn-callout-phone:hover { filter: brightness(0.94); }
+.btn-callout-kakao .btn-icon,
+.btn-callout-phone .btn-icon { flex-shrink: 0; }
 
 /* ---------- 대표원장 소개 ---------- */
 
