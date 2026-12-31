@@ -759,8 +759,15 @@
     renderMenuVideos(key);
     renderMenuReviews(key);
     if (caseGallery) caseGallery.classList.toggle("is-insole", isInsole);
+    var insoleAll = document.getElementById("insole-all");
+    if (insoleAll) insoleAll.hidden = !isInsole;
 
-    if (menu.count > 0 && caseGallery) {
+    if (isInsole) {
+      caseState.key = null;
+      caseState.menu = null;
+      if (caseGallery) caseGallery.hidden = true;
+      if (baCompare) baCompare.hidden = true;
+    } else if (menu.count > 0 && caseGallery) {
       caseState.key = key;
       caseState.menu = menu;
       caseState.index = 0;
