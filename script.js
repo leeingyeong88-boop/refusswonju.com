@@ -866,7 +866,8 @@
   }
 
   /* ---------- 매장 사진 크게 보기 (라이트박스) ----------
-     [data-lightbox="shop"] 요소를 모아 한 그룹으로 넘겨 봅니다. (data-key 가 같은 항목은 한 번만 담음) */
+     OUR SPACE 썸네일 10장(.space-thumb)을 한 그룹으로 넘겨 봅니다.
+     대표 사진(#space-open)을 누르면 현재 보고 있는 사진부터 열리고, 라이트박스에서 넘긴 사진은 대표 사진·썸네일과 동기화됩니다. */
   var shopLightbox = document.getElementById("shop-lightbox");
   var shopImg = document.getElementById("shop-lightbox-img");
   var shopCaption = document.getElementById("shop-lightbox-caption");
@@ -878,18 +879,15 @@
   var shopIndex = 0;
   var shopTrigger = null;
 
-  document.querySelectorAll('[data-lightbox="shop"]').forEach(function (btn) {
-    var key = btn.getAttribute("data-key");
-    var exists = shopItems.some(function (it) {
-      return it.key === key;
-    });
-    if (exists) return;
-    var img = btn.querySelector("img");
+  document.querySelectorAll(".space-thumb").forEach(function (btn, i) {
+    var thumbImg = btn.querySelector("img");
     shopItems.push({
-      key: key,
-      src: img ? img.getAttribute("src") : "",
-      alt: img ? img.getAttribute("alt") : "",
-      caption: btn.getAttribute("data-caption") || (img ? img.getAttribute("alt") : "")
+      key: btn.getAttribute("data-space-index") || String(i),
+      src: btn.getAttribute("data-full") || (thumbImg ? thumbImg.getAttribute("src") : ""),
+      w: btn.getAttribute("data-w") || "",
+      h: btn.getAttribute("data-h") || "",
+      alt: btn.getAttribute("data-alt") || "",
+      caption: btn.getAttribute("data-alt") || ""
     });
   });
 
@@ -901,9 +899,13 @@
     if (shopImg) {
       shopImg.src = item.src;
       shopImg.alt = item.alt || item.caption;
+      if (item.w) shopImg.setAttribute("width", item.w);
+      if (item.h) shopImg.setAttribute("height", item.h);
     }
     if (shopCaption) shopCaption.textContent = item.caption;
     if (shopCount) shopCount.textContent = shopIndex + 1 + " / " + total;
+    /* 라이트박스에서 넘긴 사진을 대표 사진 뷰어·썸네일과 동기화 */
+    if (typeof showSpace === "function") showSpace(shopIndex);
   }
 
   function openShopLightbox(index, trigger) {
@@ -928,16 +930,12 @@
   }
 
   if (shopLightbox) {
-    document.querySelectorAll('[data-lightbox="shop"]').forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-key");
-        var idx = 0;
-        shopItems.forEach(function (it, i) {
-          if (it.key === key) idx = i;
-        });
-        openShopLightbox(idx, btn);
+    var spaceOpenTrigger = document.getElementById("space-open");
+    if (spaceOpenTrigger) {
+      spaceOpenTrigger.addEventListener("click", function () {
+        openShopLightbox(spaceIndex, spaceOpenTrigger);
       });
-    });
+    }
 
     shopLightbox.querySelectorAll("[data-lightbox-close]").forEach(function (el) {
       el.addEventListener("click", function () {
@@ -1085,38 +1083,81 @@
     startHeroTimer();
   }
 
-  /* ---------- OUR SPACE 슬라이드 (PC 3장씩 · 모바일 1장씩 · 좌우 화살표) ----------
-     가로 스크롤 + scroll-snap 으로 동작하고, 화살표는 한 화면(clientWidth)씩 부드럽게 움직입니다. */
-  var spaceTrack = document.getElementById("space-track");
+  /* ---------- OUR SPACE 갤러리 (큰 대표 사진 뷰어 + 썸네일 10장) ----------
+     썸네일 탭 → 대표 사진 즉시 전환(카운터 n / 10 · 크림슨 테두리 동기화)
+     대표 사진 좌/우 화살표(또는 모바일 스와이프) → 이전/다음, 대표 사진 탭 → #shop-lightbox 확대 */
+  var spaceStage = document.getElementById("space-stage");
+  var spaceStageImg = document.getElementById("space-stage-img");
+  var spaceOpenBtn = document.getElementById("space-open");
   var spacePrev = document.getElementById("space-prev");
   var spaceNext = document.getElementById("space-next");
+  var spaceCount = document.getElementById("space-count");
+  var spaceThumbBtns = Array.prototype.slice.call(document.querySelectorAll(".space-thumb"));
+  var spaceIndex = 0;
 
-  function updateSpaceArrows() {
-    if (!spaceTrack || !spacePrev || !spaceNext) return;
-    var maxLeft = spaceTrack.scrollWidth - spaceTrack.clientWidth;
-    var atStart = spaceTrack.scrollLeft <= 4;
-    var atEnd = spaceTrack.scrollLeft >= maxLeft - 4;
-    spacePrev.disabled = atStart;
-    spaceNext.disabled = atEnd;
-    /* 스크롤이 필요 없을 만큼 사진이 다 보이면 화살표 숨김 */
-    var nav = spaceTrack.parentElement ? spaceTrack.parentElement.querySelector(".space-nav") : null;
-    if (nav) nav.style.visibility = maxLeft <= 4 ? "hidden" : "visible";
-  }
-
-  function scrollSpace(dir) {
-    if (!spaceTrack) return;
-    spaceTrack.scrollBy({ left: dir * spaceTrack.clientWidth, behavior: "smooth" });
-  }
-
-  if (spaceTrack) {
-    if (spacePrev) spacePrev.addEventListener("click", function () { scrollSpace(-1); });
-    if (spaceNext) spaceNext.addEventListener("click", function () { scrollSpace(1); });
-    spaceTrack.addEventListener("scroll", function () {
-      window.clearTimeout(spaceTrack._scrollT);
-      spaceTrack._scrollT = window.setTimeout(updateSpaceArrows, 80);
+  function showSpace(index) {
+    var total = spaceThumbBtns.length;
+    if (!total || !spaceStageImg) return;
+    spaceIndex = ((index % total) + total) % total;
+    var btn = spaceThumbBtns[spaceIndex];
+    var src = btn.getAttribute("data-full");
+    var w = btn.getAttribute("data-w");
+    var h = btn.getAttribute("data-h");
+    if (src && spaceStageImg.getAttribute("src") !== src) spaceStageImg.setAttribute("src", src);
+    spaceStageImg.alt = btn.getAttribute("data-alt") || "";
+    if (w) spaceStageImg.setAttribute("width", w);
+    if (h) spaceStageImg.setAttribute("height", h);
+    if (spaceCount) spaceCount.textContent = spaceIndex + 1 + " / " + total;
+    spaceThumbBtns.forEach(function (t, i) {
+      var on = i === spaceIndex;
+      t.classList.toggle("is-active", on);
+      if (on) t.setAttribute("aria-current", "true");
+      else t.removeAttribute("aria-current");
     });
-    window.addEventListener("resize", updateSpaceArrows);
-    updateSpaceArrows();
+    if (spaceOpenBtn) {
+      spaceOpenBtn.setAttribute("aria-label", "매장 사진 " + (spaceIndex + 1) + "번째 크게 보기 (" + (spaceIndex + 1) + " / " + total + ")");
+    }
+    /* 옆 사진 미리 불러오기 */
+    [spaceIndex + 1, spaceIndex - 1].forEach(function (n) {
+      var nb = spaceThumbBtns[(n + total) % total];
+      var u = nb ? nb.getAttribute("data-full") : "";
+      if (u) {
+        var pre = new Image();
+        pre.src = u;
+      }
+    });
+  }
+
+  if (spaceThumbBtns.length) {
+    spaceThumbBtns.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        showSpace(i);
+      });
+    });
+    if (spacePrev) spacePrev.addEventListener("click", function () { showSpace(spaceIndex - 1); });
+    if (spaceNext) spaceNext.addEventListener("click", function () { showSpace(spaceIndex + 1); });
+
+    /* 모바일 스와이프: 대표 사진 위를 좌우로 넘기면 이전/다음 사진 */
+    if (spaceStage) {
+      var spaceTouchX = null;
+      var spaceTouchY = null;
+      spaceStage.addEventListener("touchstart", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        spaceTouchX = e.touches[0].clientX;
+        spaceTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      spaceStage.addEventListener("touchend", function (e) {
+        if (spaceTouchX === null || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - spaceTouchX;
+        var dy = e.changedTouches[0].clientY - spaceTouchY;
+        spaceTouchX = null;
+        spaceTouchY = null;
+        if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        showSpace(spaceIndex + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+
+    showSpace(0);
   }
 
   /* ---------- 유튜브 16:9 팝업 재생 모달 ----------

@@ -176,12 +176,16 @@
       <div class="section-inner senior-card-inner">
         <article class="senior-card">
           <div class="senior-card-media">
-            <img src="assets/space/space-01.jpg" alt="따뜻한 우드 벽과 상담 데스크가 있는 레푸스 원주점 상담실" width="1280" height="720" loading="lazy" decoding="async">
+            <img src="assets/senior-visit.jpg" alt="휠체어에 앉아 계신 어르신의 발을 정성껏 살펴보는 레푸스 원주점 요양원 출장 관리 모습" width="1280" height="720" loading="lazy" decoding="async">
           </div>
           <div class="senior-card-body">
             <p class="eyebrow">요양원 출장 방문</p>
-            <h2 id="senior-title">요양원에 계신 부모님의 발톱,<br class="senior-card-br"> 직접 관리해 드리기 어려우신가요?</h2>
-            <p class="senior-card-sub">레푸스가 요양시설로 직접 찾아갑니다.</p>
+            <h2 id="senior-title">요양원에 계신 부모님,<br class="senior-card-br"> 발톱 관리가 걱정되세요?</h2>
+            <p class="senior-card-sub">거동이 불편하신 어르신을 위해 레푸스가 요양원으로 직접 찾아갑니다.</p>
+            <ul class="senior-card-checks" aria-label="출장 방문 요약">
+              <li><span class="senior-check" aria-hidden="true">✓</span>원주 지역 1인부터 방문 가능</li>
+              <li><span class="senior-check" aria-hidden="true">✓</span>별도 출장비 없이 매장과 동일한 비용</li>
+            </ul>
             <button class="btn btn-primary senior-card-btn" type="button" data-senior-open aria-haspopup="dialog" aria-controls="senior-modal">출장 방문 자세히 보기 <span class="senior-card-arrow" aria-hidden="true">›</span></button>
           </div>
         </article>
@@ -268,23 +272,29 @@
           <p class="section-desc">처음 방문하시는 순간부터 관리가 끝나는 순간까지 편안하고 쾌적한 환경을 준비했습니다.</p>
         </div>
 
-        <div class="space-slider" data-space-slider>
-          <ul class="space-track" id="space-track" aria-label="레푸스 원주점 매장 사진 10장">
-            <li class="space-item is-wide"><figure><img src="assets/space/space-01.jpg" alt="레푸스 원주점 상담실과 맞춤 인솔 진열" width="1280" height="720" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item is-wide"><figure><img src="assets/space/space-02.jpg" alt="레푸스 원주점 1:1 관리실의 케어 체어와 관리 장비" width="1280" height="720" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item is-wide"><figure><img src="assets/space/space-03.jpg" alt="레푸스 원주점 리셉션 정면 전경" width="1280" height="720" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-04.jpg" alt="레푸스 원주점 매장 전체 전경" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-05.jpg" alt="레푸스 원주점 접수대 및 제품 진열장" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-06.jpg" alt="레푸스 원주점 상담 공간" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-07.jpg" alt="레푸스 원주점 고객 대기 공간" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-08.jpg" alt="레푸스 원주점 내부 전경" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-09.jpg" alt="레푸스 원주점 매장 정면 입구" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-            <li class="space-item"><figure><img src="assets/space/space-10.jpg" alt="레푸스 원주점 매장 외부 전경" width="1280" height="960" loading="lazy" decoding="async"></figure></li>
-          </ul>
-          <div class="space-nav">
-            <button class="space-arrow" type="button" id="space-prev" aria-label="이전 매장 사진" aria-controls="space-track">←</button>
-            <button class="space-arrow" type="button" id="space-next" aria-label="다음 매장 사진" aria-controls="space-track">→</button>
+        <!-- 매장 사진 갤러리: 큰 대표 사진(좌/우 화살표 · n / 10 배지 · 누르면 확대) + 바로 아래 썸네일 10장(모바일 5열×2줄)
+             썸네일을 누르면 대표 사진이 즉시 바뀌고, 대표 사진을 누르면 #shop-lightbox 로 크게 봅니다. -->
+        <div class="space-gallery" data-space-gallery>
+          <div class="space-stage" id="space-stage">
+            <img class="space-stage-img" id="space-stage-img" src="assets/space/space-01.jpg" alt="레푸스 원주점 상담실과 맞춤 인솔 진열" width="1280" height="720" loading="lazy" decoding="async">
+            <button class="space-stage-open" type="button" id="space-open" aria-haspopup="dialog" aria-controls="shop-lightbox" aria-label="매장 사진 1번째 크게 보기 (1 / 10)"></button>
+            <button class="space-view-arrow space-view-prev" type="button" id="space-prev" aria-label="이전 매장 사진" aria-controls="space-stage">‹</button>
+            <button class="space-view-arrow space-view-next" type="button" id="space-next" aria-label="다음 매장 사진" aria-controls="space-stage">›</button>
+            <span class="space-view-count" id="space-count" aria-live="polite">1 / 10</span>
+            <span class="space-view-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/></svg>크게 보기</span>
           </div>
+          <ul class="space-thumbs" id="space-thumbs" aria-label="레푸스 원주점 매장 사진 10장 — 눌러서 대표 사진 보기">
+            <li><button class="space-thumb is-active" type="button" data-space-index="0" data-full="assets/space/space-01.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 상담실과 맞춤 인솔 진열" aria-label="1번째 매장 사진 보기: 레푸스 원주점 상담실과 맞춤 인솔 진열" aria-current="true"><img src="assets/space/thumbs/space-01.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="1" data-full="assets/space/space-02.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 1:1 관리실의 케어 체어와 관리 장비" aria-label="2번째 매장 사진 보기: 레푸스 원주점 1:1 관리실의 케어 체어와 관리 장비"><img src="assets/space/thumbs/space-02.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="2" data-full="assets/space/space-03.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 리셉션 정면 전경" aria-label="3번째 매장 사진 보기: 레푸스 원주점 리셉션 정면 전경"><img src="assets/space/thumbs/space-03.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="3" data-full="assets/space/space-04.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 전체 전경" aria-label="4번째 매장 사진 보기: 레푸스 원주점 매장 전체 전경"><img src="assets/space/thumbs/space-04.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="4" data-full="assets/space/space-05.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 접수대 및 제품 진열장" aria-label="5번째 매장 사진 보기: 레푸스 원주점 접수대 및 제품 진열장"><img src="assets/space/thumbs/space-05.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="5" data-full="assets/space/space-06.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 상담 공간" aria-label="6번째 매장 사진 보기: 레푸스 원주점 상담 공간"><img src="assets/space/thumbs/space-06.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="6" data-full="assets/space/space-07.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 고객 대기 공간" aria-label="7번째 매장 사진 보기: 레푸스 원주점 고객 대기 공간"><img src="assets/space/thumbs/space-07.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="7" data-full="assets/space/space-08.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 내부 전경" aria-label="8번째 매장 사진 보기: 레푸스 원주점 내부 전경"><img src="assets/space/thumbs/space-08.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="8" data-full="assets/space/space-09.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 정면 입구" aria-label="9번째 매장 사진 보기: 레푸스 원주점 매장 정면 입구"><img src="assets/space/thumbs/space-09.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+            <li><button class="space-thumb" type="button" data-space-index="9" data-full="assets/space/space-10.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 외부 전경" aria-label="10번째 매장 사진 보기: 레푸스 원주점 매장 외부 전경"><img src="assets/space/thumbs/space-10.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+          </ul>
         </div>
 
         <div class="about-video">
@@ -666,6 +676,35 @@
           <div class="detail-row"><dt>예약 방법</dt><dd>전화·카카오톡 사진 상담 후 예약 (방문 전 발 상태 확인)</dd></div>
         </dl>
 
+        <!-- 실제 어르신 발톱 관리 전·후 사례 (정면 / 측면 2세트 · 왼쪽 BEFORE | 오른쪽 AFTER) -->
+        <section class="senior-cases" aria-labelledby="senior-cases-title">
+          <h4 class="senior-cases-title" id="senior-cases-title">실제 어르신 발톱 관리 전·후 사례</h4>
+
+          <figure class="senior-case">
+            <div class="senior-case-top"><span class="senior-case-name">정면</span></div>
+            <div class="senior-case-photo">
+              <img src="assets/cases/senior-01.jpg" alt="요양원 출장 관리 실제 사례 정면 — 관리 전과 후 발톱 비교 사진" width="1000" height="492" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="senior-case-cap">
+              <span class="cap-before"><em>BEFORE</em> 관리 전</span>
+              <span class="cap-after"><em>AFTER</em> 관리 후</span>
+            </figcaption>
+          </figure>
+
+          <figure class="senior-case">
+            <div class="senior-case-top"><span class="senior-case-name">측면</span></div>
+            <div class="senior-case-photo">
+              <img src="assets/cases/senior-02.jpg" alt="요양원 출장 관리 실제 사례 측면 — 관리 전과 후 발톱 비교 사진" width="1000" height="492" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="senior-case-cap">
+              <span class="cap-before"><em>BEFORE</em> 관리 전</span>
+              <span class="cap-after"><em>AFTER</em> 관리 후</span>
+            </figcaption>
+          </figure>
+
+          <p class="photo-modal-note senior-cases-note">관리 전·후 사진은 본인·보호자 동의를 받은 사진만 게시하며, 결과는 사람마다 다를 수 있습니다.</p>
+        </section>
+
         <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
       </div>
 
@@ -689,6 +728,25 @@
             <span class="icon-btn-label">문자</span>
           </a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 매장 사진 라이트박스 (OUR SPACE 대표 사진 클릭 시 열림 · ←/→ · ESC · 배경 · ×) ───────────── -->
+  <div class="shop-lightbox" id="shop-lightbox" hidden>
+    <div class="shop-lightbox-backdrop" data-lightbox-close></div>
+    <div class="shop-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="shop-lightbox-caption" tabindex="-1">
+      <div class="shop-lightbox-head">
+        <span class="shop-lightbox-count" id="shop-lightbox-count">1 / 10</span>
+        <button class="photo-modal-close" type="button" aria-label="닫기" data-lightbox-close>×</button>
+      </div>
+      <figure class="shop-lightbox-figure">
+        <img class="shop-lightbox-img" id="shop-lightbox-img" src="assets/space/space-01.jpg" alt="" width="1280" height="720">
+        <figcaption class="shop-lightbox-caption" id="shop-lightbox-caption"></figcaption>
+      </figure>
+      <div class="shop-lightbox-nav">
+        <button class="shop-lightbox-arrow" type="button" id="shop-lightbox-prev" aria-label="이전 매장 사진">‹</button>
+        <button class="shop-lightbox-arrow" type="button" id="shop-lightbox-next" aria-label="다음 매장 사진">›</button>
       </div>
     </div>
   </div>

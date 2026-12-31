@@ -6,9 +6,14 @@
                    hero-04 원주점 5인 전문가 단체 프로필 (히어로에서 object-position: center top)
   intro.mp4        매장 소개 영상 (약 1분 14초 · 540 × 960 · H.264 High / AAC · 24fps · 약 4.7MB · faststart)
   intro-poster.jpg 영상 썸네일 — intro.mp4 62초 지점 프레임 (540 × 960 JPEG)
-  space/           OUR SPACE 매장 사진 7장 (1280 × 960 JPEG q86)
-                   space-01 매장 전체 전경 / space-02 접수대 및 제품 진열장 / space-03 상담 공간
-                   space-04 고객 대기 공간 / space-05 내부 전경 / space-06 매장 정면 입구 / space-07 매장 외부 전경
+  senior-visit.jpg 요양원 출장 방문 요약 카드(#senior) 사진 (1280 × 720 · 16:9 JPEG q86 · 사용자 제공 이미지 리사이즈)
+  space/           OUR SPACE 매장 사진 10장 — space-01~03 (1280 × 720 · 16:9), space-04~10 (1280 × 960 · 4:3) JPEG q86
+                   space-01 상담실·맞춤 인솔 진열 / space-02 1:1 관리실 / space-03 리셉션 전경 / space-04 매장 전체 전경
+                   space-05 접수대·제품 진열장 / space-06 상담 공간 / space-07 고객 대기 공간 / space-08 내부 전경
+                   space-09 매장 정면 입구 / space-10 매장 외부 전경
+  space/thumbs/    OUR SPACE 갤러리 썸네일 10장 (space-01~10, 240 × 240 중앙 크롭 JPEG q82 · 합계 약 112KB)
+  cases/senior-01.jpg · senior-02.jpg  요양원 출장 방문 팝업(#senior-modal) 실제 어르신 발톱 관리 전·후 사례 2세트
+                   (정면 · 측면 · 1000 × 492 · 왼쪽 BEFORE | 오른쪽 AFTER · 어제 픽셀 정렬 완료본 real-case-front/side 그대로)
   media/           유튜브·블로그 카드 썸네일 4장 (정사각형 1080 × 1080 JPEG q86 · 사용자 제작 원본)
                    yt-01 쩍쩍 갈라진 발바닥 각질 (YouTube x5QsRCDQsYM)
                    yt-02 두꺼워진 발톱 스케일링 (YouTube YdAK-aTxZfA)
