@@ -2292,6 +2292,7 @@ body.modal-open { overflow: hidden; }
   line-height: 1.5;
 }
 .first-actions { margin-top: 24px; }
+.first-note-top { margin-top: 22px; }
 .first-notes {
   margin-top: 28px;
   display: grid;
