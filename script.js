@@ -49,8 +49,8 @@
   var TEXT_SCALE_ORDER = ["", "lg", "xl"];
   var TEXT_SCALE_META = {
     "": { label: "글자 크게", aria: "글자 크기를 2배 크게 바꿉니다. 현재 기본 크기" },
-    lg: { label: "3배 크게", aria: "글자 크기를 3배 크게 바꿉니다. 현재 2배 크게" },
-    xl: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크게" }
+    lg: { label: "2배 중", aria: "글자 크기를 3배 크게 바꿉니다. 현재 2배 크기" },
+    xl: { label: "3배 중", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크기" }
   };
   var TEXT_SCALE_TOAST = {
     "": "글자 크기를 기본 크기로 되돌렸습니다",
