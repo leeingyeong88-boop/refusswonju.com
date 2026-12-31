@@ -635,17 +635,39 @@
     modalReviews.appendChild(visit);
 
     var links = document.createElement("div");
-    links.className = "rv-links";
+    links.className = "rv-links rv-brand-links";
     [
-      ["네이버 플레이스 보기", WONJU_LINKS.place],
-      ["블로그 전체 보기", WONJU_LINKS.blog],
-      ["유튜브 채널 보기", WONJU_LINKS.youtube]
-    ].forEach(function (pair) {
+      {
+        cls: "rv-brand-place",
+        label: "플레이스",
+        sub: "리뷰·위치",
+        href: WONJU_LINKS.place,
+        icon: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z\"/></svg>"
+      },
+      {
+        cls: "rv-brand-blog",
+        label: "블로그",
+        sub: "전체 글",
+        href: WONJU_LINKS.blog,
+        icon: "<span class=\"rv-blog-mark\" aria-hidden=\"true\">B</span>"
+      },
+      {
+        cls: "rv-brand-youtube",
+        label: "유튜브",
+        sub: "채널 보기",
+        href: WONJU_LINKS.youtube,
+        icon: "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z\"/></svg>"
+      }
+    ].forEach(function (item) {
       var a = document.createElement("a");
-      a.href = pair[1];
+      a.className = "rv-brand-card " + item.cls;
+      a.href = item.href;
       a.target = "_blank";
       a.rel = "noopener";
-      a.innerHTML = pair[0] + " <span aria-hidden=\"true\">↗</span>";
+      a.innerHTML =
+        "<span class=\"rv-brand-icon\">" + item.icon + "</span>" +
+        "<span class=\"rv-brand-label\">" + item.label + "</span>" +
+        "<span class=\"rv-brand-sub\">" + item.sub + " <span aria-hidden=\"true\">↗</span></span>";
       links.appendChild(a);
     });
     modalReviews.appendChild(links);
