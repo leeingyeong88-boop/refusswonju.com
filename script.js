@@ -48,7 +48,7 @@
   var TEXT_SCALE_KEY = "refuss_text_scale";
   var TEXT_SCALE_ORDER = ["", "xl"];
   var TEXT_SCALE_META = {
-    "": { label: "글자 크게", aria: "글자 크기를 3배 크게 바꿉니다. 현재 기본 크기" },
+    "": { label: "가+ 크게", aria: "글자 크기를 3배 크게 바꿉니다. 현재 기본 크기" },
     lg: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 큰 글씨" },
     xl: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크기" }
   };
