@@ -243,6 +243,77 @@
     insole: []
   };
 
+  /* 실제 네이버 플레이스 방문자 리뷰 발췌 (2026-12-31 수집 · 메뉴별 해당 고객 후기만)
+     - 원문을 그대로 쓰고, 중간을 줄인 곳은 …로 표시했습니다.
+     - 닉네임은 쓰지 않고 "네이버 방문자 · 방문 연월 · 방문 횟수"만 표시합니다.
+     - 의료법상 위험한 표현이 없는 후기만 골랐습니다. */
+  var VISITOR_REVIEWS = {
+    ingrown: [
+      {
+        text: "왼쪽 엄지 내성발톱 때문에 방문해서 관리받았어요 😊 평소 불편함이 있었는데 발톱 상태를 꼼꼼하게 확인해주시고, 하나하나 세심하게 케어해주셔서 편하게 받을 수 있었습니다! … 내성발톱 때문에 불편하신 분들이라면 꾸준히 관리받아보셔도 좋을 것 같아요 :)",
+        date: "2026.08",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["친절해요", "상담이 자세해요", "매장이 청결해요"]
+      },
+      {
+        text: "내성발톱 때문에 불편함이 계속 있어서 레푸스 원주점에 발관리 받으러 다녀왔어요! 전체적으로 매장이 깔끔하고 프라이빗하게 관리 받을 수 있는 공간이라 편하게 케어 받을 수 있었던 점이 좋았어요 🙂 … 무엇보다 아프지 않게 관리해주셔서 내성발톱 때문에 걱정했던 부분이 많이 줄었어요 👍",
+        date: "2026.04",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["관리 효과가 좋아요", "문제성 관리를 잘해줘요", "매장이 청결해요"]
+      }
+    ],
+    scaling: [
+      {
+        text: "문제성발톱 스케일링 받았는데 꼼꼼하게 잘 해주셨어요! 주기적으로 받아볼 생각입니다!",
+        date: "2026.05",
+        rating: 5,
+        visit: "3번째 방문",
+        tags: ["친절해요", "문제성 관리를 잘해줘요"]
+      },
+      {
+        text: "친절하시고 관리법을 세심하게 알려주셔서 좋았어요! 스케일링도 전혀 안 아프고 깔끔하게 정리되서 좋았습니다💖",
+        date: "2025.11",
+        rating: null,
+        visit: "1번째 방문",
+        tags: ["친절해요", "상담이 자세해요", "관리법을 잘 알려줘요"]
+      }
+    ],
+    callus: [
+      {
+        text: "발각질 관리 받으러 방문했는데 관리 전 설명도 꼼꼼하게 해주시고 담당 선생님도 정말 친절하셔서 편하게 받고 왔어요👣 매장 분위기도 조용하고 깔끔해서 관리 받는 동안 힐링되는 느낌이었습니당ㅎㅎ … 관리 끝나고 발 만져봤는데 진짜 애기발 된 느낌이라 너무 만족했어요!!",
+        date: "2026.05",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["상담이 자세해요", "친절해요", "매장이 청결해요"]
+      },
+      {
+        text: "엄지발가락 옆이랑 발바닥 앞쪽에 굳은살이 너무 두껍게 생겨서 걸을 때마다 불편했는데 이번에 관리받고 정말 만족했어요ㅠㅠ 이제 신발 벗는 식당갈수있어요!! … 뭐때문에 생기고 안생기려면 어떻게해야되는지까지 꼼꼼하게 상담해주셔서 너무 감사했어요~~다음에 또 예약하고 갈거에여!!!",
+        date: "2026.06",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["관리 효과가 좋아요", "상담이 자세해요", "문제성 관리를 잘해줘요"]
+      }
+    ],
+    insole: [
+      {
+        text: "레푸스로 맞춤깔창하러왔는데 선생님이 친절하시고 궁금한거 질문하는것도 답변도 잘해주시고 무엇보다 매장도 깔끔해요! 다음번엔 발각질 받으러와야겠어요!!!😊",
+        date: "2026.06",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["친절해요", "매장이 청결해요"]
+      },
+      {
+        text: "불편한게 없으니 너무 좋아요~ 맞춤깔창도 하고다니니 너무 편하고 좋아요!!",
+        date: "2024.01",
+        rating: null,
+        visit: "2번째 방문",
+        tags: ["친절해요", "상담이 자세해요"]
+      }
+    ]
+  };
+
   var WONJU_LINKS = {
     review: "https://m.place.naver.com/nailshop/1178461799/review/visitor",
     place: "https://m.place.naver.com/nailshop/1178461799",
@@ -614,24 +685,96 @@
     vh.textContent = "실제 고객 방문 후기";
     modalReviews.appendChild(vh);
 
+    var vcap = document.createElement("p");
+    vcap.className = "rv-sub";
+    vcap.textContent = "네이버 플레이스 방문자 리뷰에서 「" + (menu ? menu.title : "") + "」 후기만 골라 담았습니다.";
+    modalReviews.appendChild(vcap);
+
+    var quotes = VISITOR_REVIEWS[key] || [];
+    if (quotes.length) {
+      var qlist = document.createElement("div");
+      qlist.className = "rv-quotes";
+      quotes.forEach(function (q) {
+        var fig = document.createElement("figure");
+        fig.className = "rv-quote";
+        var bq = document.createElement("blockquote");
+        bq.className = "rv-quote-text";
+        var m1 = document.createElement("span");
+        m1.className = "rv-quote-mark";
+        m1.setAttribute("aria-hidden", "true");
+        m1.textContent = "“";
+        var m2 = document.createElement("span");
+        m2.className = "rv-quote-mark rv-quote-mark-end";
+        m2.setAttribute("aria-hidden", "true");
+        m2.textContent = "”";
+        bq.appendChild(m1);
+        bq.appendChild(document.createTextNode(q.text));
+        bq.appendChild(m2);
+        fig.appendChild(bq);
+
+        var meta = document.createElement("figcaption");
+        meta.className = "rv-quote-meta";
+        if (q.rating) {
+          var st = document.createElement("span");
+          st.className = "rv-quote-stars";
+          st.setAttribute("aria-label", "별점 " + q.rating + "점");
+          var rounded = Math.round(q.rating);
+          var starStr = "";
+          for (var s = 0; s < 5; s++) starStr += s < rounded ? "★" : "☆";
+          st.textContent = starStr;
+          meta.appendChild(st);
+          var sc = document.createElement("span");
+          sc.className = "rv-quote-score";
+          sc.textContent = String(q.rating);
+          meta.appendChild(sc);
+        }
+        var who = document.createElement("span");
+        who.className = "rv-quote-who";
+        who.textContent = "네이버 방문자 · " + q.date + (q.visit ? " · " + q.visit : "");
+        meta.appendChild(who);
+        fig.appendChild(meta);
+
+        if (q.tags && q.tags.length) {
+          var tg = document.createElement("div");
+          tg.className = "rv-quote-tags";
+          q.tags.forEach(function (t) {
+            var chip = document.createElement("span");
+            chip.className = "rv-quote-tag";
+            chip.textContent = "#" + t;
+            tg.appendChild(chip);
+          });
+          fig.appendChild(tg);
+        }
+        qlist.appendChild(fig);
+      });
+      modalReviews.appendChild(qlist);
+    }
+
     var visit = document.createElement("a");
-    visit.className = "rv-visit";
+    visit.className = "rv-naver-banner";
     visit.href = WONJU_LINKS.review;
     visit.target = "_blank";
     visit.rel = "noopener";
-    var vs = document.createElement("span");
-    var vst = document.createElement("strong");
-    vst.textContent = "네이버 방문자 후기 2,252건 보기";
-    var vsm = document.createElement("small");
-    vsm.textContent = "네이버 플레이스에 등록된 실제 방문자 후기입니다.";
-    vs.appendChild(vst);
-    vs.appendChild(vsm);
-    var ar = document.createElement("span");
-    ar.className = "rv-arrow";
-    ar.setAttribute("aria-hidden", "true");
-    ar.textContent = "↗";
-    visit.appendChild(vs);
-    visit.appendChild(ar);
+    visit.setAttribute("aria-label", "네이버 방문자 후기 2,252건 전체 보기 (새 창)");
+    var nl = document.createElement("span");
+    nl.className = "rv-naver-logo";
+    nl.setAttribute("aria-hidden", "true");
+    nl.textContent = "N";
+    var nb = document.createElement("span");
+    nb.className = "rv-naver-body";
+    var nbst = document.createElement("strong");
+    nbst.textContent = "네이버 방문자 후기 2,252건 전체 보기";
+    var nbsm = document.createElement("small");
+    nbsm.textContent = "네이버 플레이스에 등록된 실제 방문자 후기입니다.";
+    nb.appendChild(nbst);
+    nb.appendChild(nbsm);
+    var nar = document.createElement("span");
+    nar.className = "rv-naver-arrow";
+    nar.setAttribute("aria-hidden", "true");
+    nar.textContent = "↗";
+    visit.appendChild(nl);
+    visit.appendChild(nb);
+    visit.appendChild(nar);
     modalReviews.appendChild(visit);
 
     var links = document.createElement("div");
