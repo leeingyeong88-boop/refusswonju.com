@@ -171,11 +171,11 @@
       {
         type: "clip",
         badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 02 · 총 7회 관리 과정",
+        title: "CASE 02 · 파고드는 내성발톱 · 총 7회 관리",
         desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
         src: "assets/records/case-02.mp4",
         poster: "assets/records/case-02-poster.jpg",
-        recordTitle: "CASE 02 · 총 7회 관리 과정",
+        recordTitle: "CASE 02 · 파고드는 내성발톱 · 총 7회 관리",
         recordDesc: "관리 전 → 회차별 기록 → 관리 후"
       }
     ],
@@ -230,7 +230,14 @@
         alt: "꾸준한 발톱 관리 과정 안내 네이버 블로그 썸네일"
       }
     ],
-    callus: [],
+    callus: [
+      {
+        href: "https://m.blog.naver.com/refuss-wonju/224536542152",
+        thumb: "assets/quick/quick-03.png",
+        title: "원주 발각질 관리, 크림을 발라도 뒤꿈치 각질이 사라지지 않았던 이유",
+        alt: "원주 발각질 관리 네이버 블로그 글 썸네일"
+      }
+    ],
     insole: []
   };
 
