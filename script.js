@@ -42,6 +42,60 @@
     });
   }
 
+  /* ---------- 글자 크게 3단계 토글 (기본 1배 → 2배 크게 → 3배 크게 → 기본) ---------- */
+  var textScaleBtn = document.getElementById("text-scale-btn");
+  var textScaleLabel = document.getElementById("text-scale-label");
+  var TEXT_SCALE_KEY = "refuss_text_scale";
+  var TEXT_SCALE_ORDER = ["", "lg", "xl"];
+  var TEXT_SCALE_META = {
+    "": { label: "글자 크게", aria: "글자 크기를 2배 크게 바꿉니다. 현재 기본 크기" },
+    lg: { label: "3배 크게", aria: "글자 크기를 3배 크게 바꿉니다. 현재 2배 크게" },
+    xl: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크게" }
+  };
+  var TEXT_SCALE_TOAST = {
+    "": "글자 크기를 기본 크기로 되돌렸습니다",
+    lg: "글자 크기를 2배 크게 바꿨습니다",
+    xl: "글자 크기를 3배 크게 바꿨습니다"
+  };
+
+  function getTextScale() {
+    var v = document.documentElement.getAttribute("data-text-scale");
+    return v === "lg" || v === "xl" ? v : "";
+  }
+
+  function paintTextScaleBtn(value) {
+    if (!textScaleBtn) return;
+    var meta = TEXT_SCALE_META[value] || TEXT_SCALE_META[""];
+    if (textScaleLabel) textScaleLabel.textContent = meta.label;
+    textScaleBtn.setAttribute("aria-label", meta.aria);
+    textScaleBtn.setAttribute("data-scale-state", value || "default");
+  }
+
+  function applyTextScale(value, announce) {
+    var next = value === "lg" || value === "xl" ? value : "";
+    if (next) {
+      document.documentElement.setAttribute("data-text-scale", next);
+    } else {
+      document.documentElement.removeAttribute("data-text-scale");
+    }
+    try {
+      if (next) window.localStorage.setItem(TEXT_SCALE_KEY, next);
+      else window.localStorage.removeItem(TEXT_SCALE_KEY);
+    } catch (e) { /* 저장이 막힌 환경에서도 토글 자체는 동작하게 */ }
+    paintTextScaleBtn(next);
+    if (announce) showToast(TEXT_SCALE_TOAST[next]);
+  }
+
+  if (textScaleBtn) {
+    paintTextScaleBtn(getTextScale());
+    textScaleBtn.addEventListener("click", function () {
+      var cur = getTextScale();
+      var idx = TEXT_SCALE_ORDER.indexOf(cur);
+      var next = TEXT_SCALE_ORDER[(idx + 1) % TEXT_SCALE_ORDER.length];
+      applyTextScale(next, true);
+    });
+  }
+
   /* ---------- 아코디언 (FAQ) ---------- */
   function toggleAccordion(btn) {
     var panelId = btn.getAttribute("aria-controls");
