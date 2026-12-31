@@ -3784,7 +3784,7 @@ button:focus-visible {
     font-size: clamp(24px, 6.6vw, 30px);
     line-height: 1.24;
   }
-  .hero-sub { font-size: 15.5px; margin-bottom: 16px; }
+  .hero-sub { font-size: 15.5px; margin-bottom: 4px; }
   .hero-trust { margin-bottom: 0; padding: 7px 13px; font-size: 13.5px; }
   .hero-actions { gap: 10px; }
   .hero-actions .btn { padding: 14px 22px; font-size: 15.5px; }
