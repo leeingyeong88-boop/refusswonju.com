@@ -32,12 +32,11 @@
       </a>
 
       <nav class="desktop-nav" aria-label="주요 메뉴">
-        <a class="nav-link" href="#services">관리·가격</a>
-        <a class="nav-link" href="#records">관리 기록</a>
+        <a class="nav-link" href="#quick-menu">관리·가격</a>
         <a class="nav-link" href="#senior">출장 방문</a>
         <a class="nav-link" href="#first">첫 방문</a>
         <a class="nav-link" href="#space">매장 둘러보기</a>
-        <a class="nav-link" href="#media">유튜브·블로그</a>
+        <a class="nav-link" href="#faq">자주 묻는 질문</a>
         <a class="nav-link" href="#visit">오시는 길</a>
         <a class="nav-cta" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">예약</a>
       </nav>
@@ -45,12 +44,10 @@
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">메뉴</button>
 
       <nav class="menu-panel" id="site-menu" aria-label="사이트 메뉴" hidden>
-        <a href="#services" data-menu-link><strong>관리·가격</strong><span>내성발톱 · 스케일링 · 각질 · 맞춤 인솔 · 출장 방문</span></a>
-        <a href="#records" data-menu-link><strong>관리 기록</strong><span>CARE RECORD · 실제 고객 관리 과정</span></a>
+        <a href="#quick-menu" data-menu-link><strong>관리·가격</strong><span>내성발톱 · 두꺼운 발톱 · 발 각질 · 맞춤 인솔</span></a>
+        <a href="#senior" data-menu-link><strong>출장 방문</strong><span>노인요양원·노인요양시설 전용 출장</span></a>
         <a href="#first" data-menu-link><strong>첫 방문</strong><span>관리 전 발 상태 확인 3단계</span></a>
         <a href="#space" data-menu-link><strong>매장 둘러보기</strong><span>OUR SPACE · 편안함까지 생각한 공간</span></a>
-        <a href="#senior" data-menu-link><strong>출장 방문</strong><span>노인요양원·노인요양시설 전용 출장</span></a>
-        <a href="#media" data-menu-link><strong>유튜브·블로그</strong><span>영상과 글로 먼저 만나보세요</span></a>
         <a href="#faq" data-menu-link><strong>자주 묻는 질문</strong><span>방문 전 확인하세요</span></a>
         <a href="#visit" data-menu-link><strong>오시는 길</strong><span>주차 · 영업시간 · 상담 안내</span></a>
         <div class="menu-panel-cta">
@@ -73,7 +70,7 @@
           <a class="hero-trust" href="https://m.place.naver.com/nailshop/1178461799/review/visitor" target="_blank" rel="noopener">네이버 방문자 리뷰 <strong>2,252건</strong> <span aria-hidden="true">↗</span></a>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약하기</a>
-            <a class="btn btn-outline" href="#services">관리·가격 보기</a>
+            <a class="btn btn-outline" href="#quick-menu">관리·가격 보기</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -102,7 +99,7 @@
       </div>
     </section>
 
-    <!-- ───────────── 1.5 어디가 불편하세요? 빠른 메뉴 (2×2) ─────────────
+    <!-- ───────────── 2. 어디가 불편하세요? 빠른 메뉴 (2×2) + 3. N 네이버 예약하기 ─────────────
          카드를 누르면 #photo-modal 이 열리며 해당 메뉴의 가격표와 관리 전·후 사진을 함께 보여줍니다.
          카드 이미지(assets/quick/quick-01..04.png)는 모서리 여백·그림자를 걷어낸 카드 본체 크롭본입니다. -->
     <section class="section quick-section" id="quick-menu" aria-labelledby="quick-title">
@@ -113,16 +110,16 @@
         </div>
 
         <div class="quick-grid">
-          <button class="quick-card" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="내성발톱 — 가격표와 관리 전·후 사진 보기">
+          <button class="quick-card" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="내성발톱 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-01.png" alt="내성발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
           </button>
-          <button class="quick-card" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="두꺼운 발톱(발톱 스케일링) — 가격표와 관리 전·후 사진 보기">
+          <button class="quick-card" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="두꺼운 발톱(발톱 스케일링) — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-02.png" alt="두꺼운 발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
           </button>
-          <button class="quick-card" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="발 각질 — 가격표와 관리 전·후 사진 보기">
+          <button class="quick-card" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="발 각질 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-03.png" alt="발 각질 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
           </button>
-          <button class="quick-card" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="맞춤 인솔 — 가격표와 제작 과정 및 사례 보기">
+          <button class="quick-card" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="맞춤 인솔 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-04.png" alt="맞춤 인솔 적용 전·후 사진" width="696" height="510" loading="eager" decoding="async">
           </button>
         </div>
@@ -137,207 +134,26 @@
       </div>
     </section>
 
-    <!-- ───────────── 2. 요약 바 ───────────── -->
-    <section class="summary-bar" aria-label="매장 요약">
-      <div class="summary-inner">
-        <div class="summary-item">
-          <strong>무실 롯데시네마 건물 3층</strong>
-          <span>지하주차장 3시간 무료</span>
-        </div>
-        <div class="summary-item">
-          <strong>관리 전 비용 안내</strong>
-          <span>관리 범위와 비용을 먼저 확인</span>
-        </div>
-        <div class="summary-item">
-          <strong>예약제 운영</strong>
-          <a href="#first">첫 방문 절차 보기</a>
-        </div>
+    <!-- ───────────── 4. 요양원 출장 방문 (상단 요약 카드 1장) ─────────────
+         메인에는 사진 · 문구 · 버튼만 두고, 상세 조건은 #senior-modal 팝업에서 보여줍니다. -->
+    <section class="section senior-card-section" id="senior" aria-labelledby="senior-title">
+      <div class="section-inner senior-card-inner">
+        <article class="senior-card">
+          <div class="senior-card-media">
+            <img src="assets/space/space-01.jpg" alt="따뜻한 우드 벽과 상담 데스크가 있는 레푸스 원주점 상담실" width="1280" height="720" loading="lazy" decoding="async">
+          </div>
+          <div class="senior-card-body">
+            <p class="eyebrow">요양원 출장 방문</p>
+            <h2 id="senior-title">요양원에 계신 부모님의 발톱,<br class="senior-card-br"> 직접 관리해 드리기 어려우신가요?</h2>
+            <p class="senior-card-sub">레푸스가 요양시설로 직접 찾아갑니다.</p>
+            <button class="btn btn-primary senior-card-btn" type="button" data-senior-open aria-haspopup="dialog" aria-controls="senior-modal">출장 방문 자세히 보기 <span class="senior-card-arrow" aria-hidden="true">›</span></button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ───────────── 3. 관리 프로그램 및 가격 ───────────── -->
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="section-inner">
-        <div class="section-head center">
-          <p class="eyebrow">관리 프로그램 · 가격</p>
-          <h2 id="services-title">관리 프로그램 및 가격</h2>
-          <p class="section-desc">상태에 따라 달라지는 비용은 관리 전에 먼저 안내합니다.<br>필요한 관리와 예상 비용을 아래에서 확인해 보세요.</p>
-        </div>
+    <!-- ───────────── 5. 첫 방문 관리 절차 ───────────── -->
 
-        <div class="program-list">
-          <!-- 01. 내성발톱 관리 -->
-          <article class="program-card">
-            <div class="program-head">
-              <span class="program-num" aria-hidden="true">01</span>
-              <div class="program-titles">
-                <h3 class="program-title">내성발톱 관리 <span class="program-unit">발톱 1개 기준 · 기본 발톱 정리 포함</span></h3>
-                <p class="program-sub">발톱이 살을 파고들어요</p>
-              </div>
-            </div>
-            <ul class="price-rows">
-              <li class="price-row"><span class="price-name">포도픽스</span><span class="price-val">80,000원</span></li>
-              <li class="price-row"><span class="price-name">스트립</span><span class="price-val">90,000원</span></li>
-              <li class="price-row"><span class="price-name">콤비패드</span><span class="price-val">100,000원</span></li>
-              <li class="price-row"><span class="price-name">3TO 최초 관리(새 제품)</span><span class="price-val">160,000원</span></li>
-              <li class="price-row"><span class="price-name">3TO 재관리</span><span class="price-val">90,000원</span></li>
-            </ul>
-            <p class="price-note">발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 3TO 최초 관리는 새 제품 기준 160,000원, 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다.</p>
-            <button class="photo-btn" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal">
-              <span class="photo-btn-text">
-                <span class="photo-btn-kicker">BEFORE · AFTER</span>
-                <span class="photo-btn-label">관리사진 보러가기</span>
-              </span>
-              <span class="photo-btn-arrow" aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <!-- 02. 발톱 스케일링 -->
-          <article class="program-card">
-            <div class="program-head">
-              <span class="program-num" aria-hidden="true">02</span>
-              <div class="program-titles">
-                <h3 class="program-title">발톱 스케일링 <span class="program-unit">발톱 1개 기준</span></h3>
-                <p class="program-sub">발톱이 두꺼워서 깎기 어려워요</p>
-              </div>
-            </div>
-            <ul class="price-rows">
-              <li class="price-row"><span class="price-name">엄지발톱 (1개)</span><span class="price-val">50,000~150,000원</span></li>
-              <li class="price-row"><span class="price-name">작은 발톱</span><span class="price-val">10,000~30,000원</span></li>
-            </ul>
-            <p class="price-note">발톱의 두께와 변형 정도, 관리가 필요한 발톱의 개수에 따라 총비용이 달라집니다. 여러 발톱을 함께 관리하는 경우 관리 전 예상 총비용을 안내해 드리며, 고객님께서 동의하신 범위에서 관리를 진행합니다. 홈케어 제품은 별도입니다.</p>
-            <details class="price-details">
-              <summary class="price-details-summary">
-                <span>여러 개의 발톱을 관리하면 얼마인가요?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="price-details-body">
-                <p>관리가 필요한 발톱의 개수와 두께, 변형 정도에 따라 비용이 달라집니다.</p>
-                <ul class="price-details-list">
-                  <li>엄지발톱 1개 · 5~15만 원</li>
-                  <li>양쪽 엄지발톱 · 10~30만 원</li>
-                  <li>엄지 1개와 작은 발톱 2개 · 7~21만 원</li>
-                </ul>
-                <p>관리 전 발 상태를 함께 확인하고 전체 예상 비용을 안내한 후 동의하신 범위에서 진행합니다.</p>
-              </div>
-            </details>
-            <button class="photo-btn" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal">
-              <span class="photo-btn-text">
-                <span class="photo-btn-kicker">BEFORE · AFTER</span>
-                <span class="photo-btn-label">관리사진 보러가기</span>
-              </span>
-              <span class="photo-btn-arrow" aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <!-- 03. 발바닥 각질 관리 -->
-          <article class="program-card">
-            <div class="program-head">
-              <span class="program-num" aria-hidden="true">03</span>
-              <div class="program-titles">
-                <h3 class="program-title">발바닥 각질 관리 <span class="program-unit">양발 기준</span></h3>
-                <p class="program-sub">뒤꿈치와 발바닥이 거칠어요</p>
-              </div>
-            </div>
-            <ul class="price-rows">
-              <li class="price-row"><span class="price-name">문제성 발 각질 관리</span><span class="price-val">100,000원~</span></li>
-            </ul>
-            <p class="price-note">굳은살의 두께와 넓이 등에 따라 비용이 달라질 수 있어 사전 상담 후 안내해 드립니다.</p>
-            <button class="photo-btn" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal">
-              <span class="photo-btn-text">
-                <span class="photo-btn-kicker">BEFORE · AFTER</span>
-                <span class="photo-btn-label">관리사진 보러가기</span>
-              </span>
-              <span class="photo-btn-arrow" aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <!-- 04. 맞춤 인솔 -->
-          <article class="program-card">
-            <div class="program-head">
-              <span class="program-num" aria-hidden="true">04</span>
-              <div class="program-titles">
-                <h3 class="program-title">맞춤 인솔 <span class="program-unit">발 측정 및 상담 포함</span></h3>
-                <p class="program-sub">오래 걷거나 서 있으면 발이 불편해요</p>
-              </div>
-            </div>
-            <ul class="price-rows">
-              <li class="price-row"><span class="price-name">맞춤 인솔 1세트</span><span class="price-val">260,000원</span></li>
-            </ul>
-            <p class="price-note">발 모양과 체중이 실리는 부위를 확인하고 개인의 발을 본떠 수작업으로 제작합니다. 가격에는 발 측정 및 상담이 포함됩니다.</p>
-            <button class="photo-btn" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal">
-              <span class="photo-btn-text">
-                <span class="photo-btn-kicker">CUSTOM INSOLE</span>
-                <span class="photo-btn-label">제작 과정 및 사례 보기</span>
-              </span>
-              <span class="photo-btn-arrow" aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <!-- 05. 출장 방문 -->
-          <article class="program-card program-card-wide">
-            <div class="program-head">
-              <span class="program-num" aria-hidden="true">05</span>
-              <div class="program-titles">
-                <h3 class="program-title">출장 방문 <span class="program-unit">노인요양원·노인요양시설 전용 · 요양병원 등 의료기관·개인 가정 방문 불가</span></h3>
-                <p class="program-sub">요양원에 계신 어르신께 찾아가는 출장 관리</p>
-              </div>
-            </div>
-            <p class="card-desc">노인요양원·노인요양시설에 계신 어르신께 찾아가는 출장 방문 서비스입니다. 거동이 불편하신 분들께서 휠체어에 앉아 계신 상태 그대로 편안하게 발톱 손질과 기본 발 관리를 받으실 수 있습니다. 요양병원 등 의료기관과 개인 가정 방문은 진행하지 않습니다.</p>
-            <dl class="detail-rows">
-              <div class="detail-row"><dt>출장 대상</dt><dd><strong class="detail-em">노인요양원·노인요양시설 전용 (요양병원 등 의료기관·개인 가정 방문 불가)</strong></dd></div>
-              <div class="detail-row"><dt>서비스 상태</dt><dd>예약 가능 (전화·카카오톡 사전 상담 후 예약)</dd></div>
-              <div class="detail-row"><dt>최소 인원</dt><dd>원주 지역 <strong class="detail-em">최소 1명부터</strong> · 원주 외 인근 지역(횡성·제천 등) 최소 3명 이상</dd></div>
-              <div class="detail-row"><dt>동행 조건</dt><dd><strong class="detail-em">보호자 또는 요양보호사님 동반 필수</strong></dd></div>
-              <div class="detail-row"><dt>관리 범위</dt><dd>관리하기 어려운 발톱 스케일링을 도와드립니다.</dd></div>
-              <div class="detail-row"><dt>방문 가능 지역</dt><dd>원주 · 횡성 · 제천 등 (그 외 지역 문의)</dd></div>
-              <div class="detail-row"><dt>출장비</dt><dd><strong class="detail-em">출장비 별도 없음 · 매장 가격과 동일</strong></dd></div>
-              <div class="detail-row"><dt>관리 내용</dt><dd>휠체어에 앉아 계신 상태 그대로 발톱 손질·기본 위생 관리 진행</dd></div>
-            </dl>
-            <p class="price-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다.</p>
-            <div class="consult-actions">
-              <a class="btn btn-primary" href="tel:01065983511">전화 상담 010-6598-3511</a>
-              <a class="btn btn-outline" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카카오톡 사진 상담 <span class="ext" aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-
-        <p class="services-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
-      </div>
-    </section>
-
-    <!-- ───────────── 4. 실제 고객 관리 기록 (CARE RECORD) ───────────── -->
-    <section class="section records-section" id="records" aria-labelledby="records-title">
-      <div class="section-inner">
-        <div class="section-head center">
-          <p class="eyebrow">CARE RECORD</p>
-          <h2 id="records-title">한 번의 변화보다,<br>꾸준한 관리의 과정을 보여드립니다.</h2>
-          <p class="section-desc">처음 방문하신 날부터 회차별로 기록한<br>레푸스 원주점의 실제 고객 관리 사례입니다.</p>
-        </div>
-
-        <div class="records-grid" role="list">
-          <article class="record-card" role="listitem">
-            <button class="record-media" type="button" data-record-src="assets/records/case-01.mp4" data-record-poster="assets/records/case-01-poster.jpg" data-record-title="CASE 01 · 변형된 엄지발톱 · 8회 관리" data-record-desc="총 8회 관리 과정" aria-label="CASE 01 변형된 엄지발톱 8회 관리 과정 영상 재생">
-              <img class="record-poster" src="assets/records/case-01-poster.jpg" alt="CASE 01 변형된 엄지발톱 총 8회 관리 과정 보기" width="540" height="960" loading="lazy" decoding="async">
-            </button>
-          </article>
-
-          <article class="record-card" role="listitem">
-            <button class="record-media" type="button" data-record-src="assets/records/case-02.mp4" data-record-poster="assets/records/case-02-poster.jpg" data-record-title="CASE 02 · 두꺼워진 엄지발톱 · 7회 관리" data-record-desc="총 7회 관리 과정" aria-label="CASE 02 두꺼워진 엄지발톱 7회 관리 과정 영상 재생">
-              <img class="record-poster" src="assets/records/case-02-poster.jpg" alt="CASE 02 두꺼워진 엄지발톱 총 7회 관리 과정 보기" width="540" height="960" loading="lazy" decoding="async">
-            </button>
-          </article>
-        </div>
-
-        <div class="records-reassure">
-          <p class="records-reassure-title">모든 고객님께 같은 횟수의 관리가 필요한 것은 아닙니다.</p>
-          <p class="records-reassure-desc">발톱 상태와 관리 범위에 따라 필요한 관리 횟수와 비용은 달라집니다. 매 방문 시 발 상태를 확인하고 필요한 관리와 예상 비용을 먼저 안내해 드립니다.</p>
-        </div>
-
-        <p class="records-notice">고객 동의를 받아 공개한 개별 사례이며, 개인의 발톱 상태와 성장 속도에 따라 관리 기간 및 결과는 달라질 수 있습니다.</p>
-      </div>
-    </section>
-
-    <!-- ───────────── 5. 첫 방문 ───────────── -->
     <section class="section first-section" id="first" aria-labelledby="first-title">
       <div class="section-inner narrow">
         <p class="eyebrow">첫 방문</p>
@@ -449,125 +265,8 @@
       </div>
     </section>
 
-    <!-- ───────────── 7. 어르신·출장 방문 관리 ───────────── -->
-    <section class="section senior-section" id="senior" aria-labelledby="senior-title">
-      <div class="section-inner">
-        <div class="senior-head">
-          <p class="eyebrow">원주점의 세심한 동행</p>
-          <h2 id="senior-title">요양원에 계신 부모님의 발톱 관리,<br class="senior-br"> 직접 해드리기 어려우셨나요?</h2>
-          <p class="senior-desc">두꺼워져 손질하기 어려운 발톱부터 혼자 관리하기 힘든 발까지. 레푸스 원주점은 노인요양원·노인요양시설 전용 출장으로 어르신께 찾아갑니다. 요양병원 등 의료기관과 개인 가정 방문은 진행하지 않으며, 보호자 또는 요양보호사님이 함께 계신 상태에서 편안하게 관리받으실 수 있습니다.</p>
-        </div>
+    <!-- ───────────── 7. 자주 묻는 질문 ───────────── -->
 
-        <ul class="senior-facts" aria-label="출장 방문 기준">
-          <li><span>출장 대상</span><strong>노인요양원·노인요양시설 전용 · 요양병원 등 의료기관·개인 가정 불가</strong></li>
-          <li><span>최소 인원</span><strong>원주 최소 1명부터 · 원주 외 인근 지역 최소 3명</strong></li>
-          <li><span>출장비</span><strong>별도 없음 · 매장 가격과 동일</strong></li>
-          <li><span>동행 조건</span><strong>보호자 또는 요양보호사님 동반 필수</strong></li>
-          <li><span>방문 가능 지역</span><strong>원주 · 횡성 · 제천 등 (그 외 지역 문의)</strong></li>
-          <li><span>관리 범위</span><strong>관리하기 어려운 발톱 스케일링을 도와드립니다</strong></li>
-        </ul>
-
-        <ul class="senior-grid">
-          <li class="senior-item">
-            <span class="senior-check" aria-hidden="true">✓</span>
-            <div>
-              <strong>노인요양원·노인요양시설 전용 출장 (요양병원 등 의료기관·개인 가정 방문 불가)</strong>
-              <p>노인요양원·노인요양시설에 계신 어르신께 찾아가는 출장 관리입니다. 요양병원 등 의료기관과 개인 가정 방문은 진행하지 않습니다.</p>
-            </div>
-          </li>
-          <li class="senior-item">
-            <span class="senior-check" aria-hidden="true">✓</span>
-            <div>
-              <strong>원주 최소 1명부터 · 원주 외 인근 지역 최소 3명</strong>
-              <p>원주 지역은 한 분부터 방문 가능하며, 원주 외 인근 지역(횡성·제천 등)은 최소 3명부터 출장 가능합니다. 그 외 지역은 별도 문의해 주세요.</p>
-            </div>
-          </li>
-          <li class="senior-item">
-            <span class="senior-check" aria-hidden="true">✓</span>
-            <div>
-              <strong>보호자 또는 요양보호사님 동반 필수</strong>
-              <p>출장 관리는 보호자 또는 요양보호사님이 함께 계신 상태에서 진행합니다.</p>
-            </div>
-          </li>
-          <li class="senior-item">
-            <span class="senior-check" aria-hidden="true">✓</span>
-            <div>
-              <strong>출장비 별도 없음 · 매장 가격과 동일</strong>
-              <p>관리하기 어려운 발톱 스케일링을 도와드립니다. 휠체어에 앉아 계신 상태 그대로 편안하게 관리받으실 수 있도록 방문 전 전화·카카오톡으로 먼저 상담해 주세요.</p>
-            </div>
-          </li>
-        </ul>
-
-        <div class="senior-actions">
-          <a class="btn btn-senior-primary" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">부모님 발톱 관리 상담하기 <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-senior-outline" href="tel:01065983511">전화 상담 010-6598-3511</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────── 8. 유튜브 · 블로그 ───────────── -->
-    <section class="section media-section" id="media" aria-labelledby="media-title">
-      <div class="section-inner">
-        <div class="section-head center">
-          <p class="eyebrow">유튜브 · 블로그</p>
-          <h2 id="media-title">영상과 글로 먼저 만나보세요</h2>
-          <p class="section-desc">쩍쩍 갈라진 발바닥 각질, 두꺼워진 발톱 스케일링, 안으로 말린 내성발톱까지<br class="media-br"> 영상과 글로 차분하게 확인해 보세요.</p>
-        </div>
-
-        <div class="media-grid">
-          <!-- YouTube 1 -->
-          <article class="media-card media-card-yt">
-            <button class="media-thumb" type="button" data-video-embed="x5QsRCDQsYM" data-video-title="쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장" aria-haspopup="dialog" aria-controls="videoModal" aria-label="영상 재생: 쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장">
-              <img src="assets/media/yt-01.jpg" alt="쩍쩍 갈라진 발바닥 각질 관리 유튜브 썸네일" width="1080" height="1080" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path d="M8 5.2v13.6L19.4 12z"/></svg>
-              </span>
-            </button>
-            <h3 class="media-title">쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장</h3>
-            <a class="media-link" href="https://www.youtube.com/watch?v=x5QsRCDQsYM" target="_blank" rel="noopener">YouTube에서 보기 <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <!-- YouTube 2 -->
-          <article class="media-card media-card-yt">
-            <button class="media-thumb" type="button" data-video-embed="YdAK-aTxZfA" data-video-title="두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장" aria-haspopup="dialog" aria-controls="videoModal" aria-label="영상 재생: 두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장">
-              <img src="assets/media/yt-02.jpg" alt="두꺼워진 발톱 스케일링 관리 유튜브 썸네일" width="1080" height="1080" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path d="M8 5.2v13.6L19.4 12z"/></svg>
-              </span>
-            </button>
-            <h3 class="media-title">두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장</h3>
-            <a class="media-link" href="https://www.youtube.com/watch?v=YdAK-aTxZfA" target="_blank" rel="noopener">YouTube에서 보기 <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <!-- Naver Blog 1 -->
-          <a class="media-card media-card-blog" href="https://m.blog.naver.com/refuss-wonju/224518675252" target="_blank" rel="noopener">
-            <span class="media-frame">
-              <img class="media-photo" src="assets/media/blog-01.jpg" alt="꾸준한 발톱 관리 과정 안내 네이버 블로그 썸네일" width="1080" height="1080" loading="lazy" decoding="async">
-            </span>
-            <h3 class="media-title">원주 발톱무좀, 꾸준히 관리하면 어떤 변화가 있을까요?</h3>
-            <span class="media-link">블로그 글 보기 <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <!-- Naver Blog 2 -->
-          <a class="media-card media-card-blog" href="https://m.blog.naver.com/refuss-wonju/224502976350" target="_blank" rel="noopener">
-            <span class="media-frame">
-              <img class="media-photo" src="assets/media/blog-02.jpg" alt="안으로 말린 내성발톱 관리 후기 네이버 블로그 썸네일" width="1080" height="1080" loading="lazy" decoding="async">
-            </span>
-            <h3 class="media-title">원주 내성발톱 관리 후기, 말려 있던 발톱의 변화 과정</h3>
-            <span class="media-link">블로그 글 보기 <span aria-hidden="true">↗</span></span>
-          </a>
-        </div>
-
-        <div class="media-links">
-          <a class="link-btn" href="https://www.youtube.com/@refusswonju1585" target="_blank" rel="noopener">유튜브 채널 보기 <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="link-btn" href="https://blog.naver.com/refuss-wonju" target="_blank" rel="noopener">블로그 전체 보기 <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="link-btn" href="https://www.instagram.com/refuss_wonju" target="_blank" rel="noopener">인스타그램 @refuss_wonju <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="link-btn" href="https://m.place.naver.com/nailshop/1178461799/review/visitor" target="_blank" rel="noopener">네이버 리뷰 2,252건 보기 <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────── 9. 자주 묻는 질문 ───────────── -->
     <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="section-inner">
         <div class="section-head">
@@ -694,7 +393,7 @@
       </div>
     </section>
 
-    <!-- ───────────── 10. 위치·주차·예약 (오시는 길) ───────────── -->
+    <!-- ───────────── 8. 위치·주차·예약 (오시는 길) ───────────── -->
     <span class="section-anchor" id="location" aria-hidden="true"></span>
     <section class="section visit-section" id="visit" aria-labelledby="visit-title">
       <div class="section-inner narrow">
@@ -761,92 +460,150 @@
     <a href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약</a>
   </div>
 
-  <!-- ───────────── 관리 전·후 사진 모달 ─────────────
-       실제 사례 갤러리 (assets/cases/{카테고리}-{01..}.jpg):
-         내성발톱      assets/cases/ingrown-01.jpg ~ ingrown-08.jpg  (8장)
-         발톱 스케일링 assets/cases/scaling-01.jpg ~ scaling-06.jpg  (6장)
-         발바닥 각질   assets/cases/callus-01.jpg  ~ callus-06.jpg   (6장)
-         맞춤 인솔     assets/cases/insole-01.jpg  ~ insole-02.jpg   (2장)
-       (사진이 없는 카테고리(count 0)는 자리표시 카드(ba-compare)를 보여줍니다:
-         assets/ba-insole-before.jpg / assets/ba-insole-after.jpg) -->
+  <!-- ───────────── 메뉴 상세 모달 (4탭: 관리·비용 / 전후 사진 / 관리 영상 / 관리 후기) ─────────────
+       어디가 불편하세요? 카드(내성발톱 · 두꺼운 발톱 · 발 각질 · 맞춤 인솔)를 누르면 열립니다.
+       탭 내용은 script.js 의 PHOTO_MENUS · MENU_VIDEOS · MENU_REVIEWS 에서 채웁니다.
+       실제 사례 사진: assets/cases/{카테고리}-{01..}.jpg
+         내성발톱 8장 / 발톱 스케일링 6장 / 발바닥 각질 6장 / 맞춤 인솔 2장 -->
   <div class="photo-modal" id="photo-modal" hidden>
     <div class="photo-modal-backdrop" data-photo-close></div>
     <div class="photo-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title" aria-describedby="photo-modal-desc" tabindex="-1">
-      <div class="photo-modal-head">
-        <div>
-          <p class="photo-modal-eyebrow" id="photo-modal-eyebrow">관리 전 · 관리 후</p>
-          <h3 class="photo-modal-title" id="photo-modal-title">관리사진</h3>
-        </div>
-        <button class="photo-modal-close" type="button" aria-label="닫기" data-photo-close>×</button>
-      </div>
-      <p class="photo-modal-desc" id="photo-modal-desc"></p>
-
-      <!-- 선택한 메뉴의 가격표 (#services 가격 문구를 그대로 표시) -->
-      <div class="modal-price" id="modal-price">
-        <div class="modal-price-head">
-          <h4 class="modal-price-title" id="modal-price-title"></h4>
-          <span class="modal-price-unit" id="modal-price-unit"></span>
-        </div>
-        <ul class="price-rows" id="modal-price-rows"></ul>
-        <p class="price-note" id="modal-price-note"></p>
-        <div class="modal-price-extra" id="modal-price-extra" hidden></div>
-      </div>
-
-      <!-- 실제 관리 전·후 사례 갤러리 (내성발톱 · 발톱 스케일링 · 발바닥 각질 · 맞춤 인솔) -->
-      <div class="case-gallery" id="case-gallery" hidden>
-        <div class="case-stage">
-          <figure class="case-frame" id="case-frame">
-            <div class="case-photo">
-              <img class="case-img" id="case-img" src="" alt="">
-            </div>
-            <figcaption class="case-caption">
-              <span class="case-cap-before"><em>BEFORE</em> 관리 전</span>
-              <span class="case-cap-after"><em>AFTER</em> 관리 후</span>
-            </figcaption>
-            <div class="case-caption-single" aria-hidden="true">제작 과정 · 맞춤 인솔 사례</div>
-          </figure>
-        </div>
-        <div class="case-counter-row">
-          <button class="case-nav" type="button" id="case-prev" aria-label="이전 사진">←</button>
-          <p class="case-counter" aria-live="polite"><span id="case-index">1</span> / <span id="case-total">1</span></p>
-          <button class="case-nav" type="button" id="case-next" aria-label="다음 사진">→</button>
-        </div>
-        <div class="case-thumbs" id="case-thumbs" role="group" aria-label="사례 사진 고르기"></div>
-      </div>
-
-      <!-- 맞춤 인솔: 사진 준비 전 자리표시 카드 -->
-      <div class="ba-compare" id="ba-compare">
-        <figure class="ba-card">
-          <div class="ba-frame">
-            <img class="ba-img" data-ba-img="before" alt="" hidden>
-            <div class="ba-placeholder" data-ba-placeholder="before">
-              <span class="ba-tag">BEFORE</span>
-              <strong>관리 전 사진 자리</strong>
-              <span class="ba-note">추후 실제 사진 추가</span>
-            </div>
+      <div class="photo-modal-scroll" id="photo-modal-scroll">
+        <div class="photo-modal-head">
+          <div>
+            <p class="photo-modal-eyebrow" id="photo-modal-eyebrow">관리 메뉴 상세</p>
+            <h3 class="photo-modal-title" id="photo-modal-title">관리 메뉴</h3>
           </div>
-          <figcaption class="ba-caption">관리 전</figcaption>
-        </figure>
-        <figure class="ba-card">
-          <div class="ba-frame">
-            <img class="ba-img" data-ba-img="after" alt="" hidden>
-            <div class="ba-placeholder ba-placeholder-after" data-ba-placeholder="after">
-              <span class="ba-tag">AFTER</span>
-              <strong>관리 후 사진 자리</strong>
-              <span class="ba-note">추후 실제 사진 추가</span>
+          <button class="photo-modal-close" type="button" aria-label="닫기" data-photo-close>×</button>
+        </div>
+        <p class="photo-modal-desc" id="photo-modal-desc"></p>
+
+        <!-- 탭 -->
+        <div class="menu-tabs" role="tablist" aria-label="메뉴 상세 정보">
+          <button class="menu-tab is-active" type="button" role="tab" id="menu-tab-cost" aria-controls="menu-panel-cost" aria-selected="true" data-menu-tab="cost">관리·비용</button>
+          <button class="menu-tab" type="button" role="tab" id="menu-tab-photo" aria-controls="menu-panel-photo" aria-selected="false" tabindex="-1" data-menu-tab="photo">전후 사진</button>
+          <button class="menu-tab" type="button" role="tab" id="menu-tab-video" aria-controls="menu-panel-video" aria-selected="false" tabindex="-1" data-menu-tab="video">관리 영상</button>
+          <button class="menu-tab" type="button" role="tab" id="menu-tab-review" aria-controls="menu-panel-review" aria-selected="false" tabindex="-1" data-menu-tab="review">관리 후기</button>
+        </div>
+
+        <!-- 탭 1: 관리·비용 (기존 관리 프로그램·가격 내용 그대로) -->
+        <div class="tab-panel" id="menu-panel-cost" role="tabpanel" aria-labelledby="menu-tab-cost">
+          <p class="modal-cost-sub" id="modal-cost-sub"></p>
+          <div class="modal-price" id="modal-price">
+            <div class="modal-price-head">
+              <h4 class="modal-price-title" id="modal-price-title"></h4>
+              <span class="modal-price-unit" id="modal-price-unit"></span>
             </div>
+            <ul class="price-rows" id="modal-price-rows"></ul>
+            <p class="price-note" id="modal-price-note"></p>
+            <div class="modal-price-extra" id="modal-price-extra" hidden></div>
           </div>
-          <figcaption class="ba-caption">관리 후</figcaption>
-        </figure>
+          <p class="modal-cost-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+        </div>
+
+        <!-- 탭 2: 전후 사진 (실제 사례 갤러리) -->
+        <div class="tab-panel" id="menu-panel-photo" role="tabpanel" aria-labelledby="menu-tab-photo" hidden>
+          <div class="case-gallery" id="case-gallery" hidden>
+            <div class="case-stage">
+              <figure class="case-frame" id="case-frame">
+                <div class="case-photo">
+                  <img class="case-img" id="case-img" src="" alt="">
+                </div>
+                <figcaption class="case-caption">
+                  <span class="case-cap-before"><em>BEFORE</em> 관리 전</span>
+                  <span class="case-cap-after"><em>AFTER</em> 관리 후</span>
+                </figcaption>
+                <div class="case-caption-single" aria-hidden="true">제작 과정 · 맞춤 인솔 사례</div>
+              </figure>
+            </div>
+            <div class="case-counter-row">
+              <button class="case-nav" type="button" id="case-prev" aria-label="이전 사진">←</button>
+              <p class="case-counter" aria-live="polite"><span id="case-index">1</span> / <span id="case-total">1</span></p>
+              <button class="case-nav" type="button" id="case-next" aria-label="다음 사진">→</button>
+            </div>
+            <div class="case-thumbs" id="case-thumbs" role="group" aria-label="사례 사진 고르기"></div>
+          </div>
+
+          <!-- 사진이 없는 카테고리용 자리표시 카드 (현재 4개 메뉴 모두 실제 사진 보유) -->
+          <div class="ba-compare" id="ba-compare" hidden>
+            <figure class="ba-card">
+              <div class="ba-frame">
+                <img class="ba-img" data-ba-img="before" alt="" hidden>
+                <div class="ba-placeholder" data-ba-placeholder="before">
+                  <span class="ba-tag">BEFORE</span>
+                  <strong>관리 전 사진 자리</strong>
+                  <span class="ba-note">추후 실제 사진 추가</span>
+                </div>
+              </div>
+              <figcaption class="ba-caption">관리 전</figcaption>
+            </figure>
+            <figure class="ba-card">
+              <div class="ba-frame">
+                <img class="ba-img" data-ba-img="after" alt="" hidden>
+                <div class="ba-placeholder ba-placeholder-after" data-ba-placeholder="after">
+                  <span class="ba-tag">AFTER</span>
+                  <strong>관리 후 사진 자리</strong>
+                  <span class="ba-note">추후 실제 사진 추가</span>
+                </div>
+              </div>
+              <figcaption class="ba-caption">관리 후</figcaption>
+            </figure>
+          </div>
+
+          <p class="photo-modal-note">관리 전·후 사진은 본인 동의를 받은 사진만 게시하며, 발 상태와 관리 방법에 따라 결과는 사람마다 다를 수 있습니다.</p>
+        </div>
+
+        <!-- 탭 3: 관리 영상 (실제 보유한 원주점 세로형 클립 · 유튜브 영상만 연결) -->
+        <div class="tab-panel" id="menu-panel-video" role="tabpanel" aria-labelledby="menu-tab-video" hidden>
+          <div class="mv-list" id="modal-videos"></div>
+        </div>
+
+        <!-- 탭 4: 관리 후기 (실제 블로그 글 · 네이버 방문자 후기 링크) -->
+        <div class="tab-panel" id="menu-panel-review" role="tabpanel" aria-labelledby="menu-tab-review" hidden>
+          <div class="rv-list" id="modal-reviews"></div>
+        </div>
       </div>
 
-      <p class="photo-modal-note">관리 전·후 사진은 본인 동의를 받은 사진만 게시하며, 발 상태와 관리 방법에 따라 결과는 사람마다 다를 수 있습니다.</p>
-
-      <div class="photo-modal-actions">
+      <!-- 하단 고정 액션 바: 어떤 탭을 보든 항상 예약 · 카카오톡 상담 버튼 노출 -->
+      <div class="photo-modal-sticky">
         <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn-outline" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카카오톡 사진 상담 <span class="ext" aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline" href="tel:01065983511">전화 상담 (010-6598-3511)</a>
-        <a class="btn btn-outline" href="https://m.place.naver.com/nailshop/1178461799/photo" target="_blank" rel="noopener">네이버 플레이스 사진 보기 <span class="ext" aria-hidden="true">↗</span></a>
+        <a class="btn btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 요양원 출장 방문 상세 팝업 (#senior 카드에서 열림) ───────────── -->
+  <div class="photo-modal senior-modal" id="senior-modal" hidden>
+    <div class="photo-modal-backdrop" data-senior-close></div>
+    <div class="photo-modal-dialog senior-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="senior-modal-title" tabindex="-1">
+      <div class="photo-modal-scroll" id="senior-modal-scroll">
+        <div class="photo-modal-head">
+          <div>
+            <p class="photo-modal-eyebrow">요양원 출장 방문</p>
+            <h3 class="photo-modal-title" id="senior-modal-title">요양원에 계신 부모님의 발톱, 직접 관리해 드리기 어려우신가요?</h3>
+          </div>
+          <button class="photo-modal-close" type="button" aria-label="닫기" data-senior-close>×</button>
+        </div>
+        <p class="senior-modal-desc">두꺼워져 손질하기 어려운 발톱부터 혼자 관리하기 힘든 발까지. 레푸스 원주점은 노인요양원·노인요양시설 전용 출장으로 어르신께 찾아갑니다. 요양병원 등 의료기관과 개인 가정 방문은 진행하지 않으며, 보호자 또는 요양보호사님이 함께 계신 상태에서 편안하게 관리받으실 수 있습니다.</p>
+
+        <dl class="detail-rows senior-modal-rows">
+          <div class="detail-row"><dt>출장 대상</dt><dd><strong class="detail-em">노인요양원 전용 (요양병원·가정 방문 불가)</strong></dd></div>
+          <div class="detail-row"><dt>최소 인원</dt><dd><strong class="detail-em">원주 지역 최소 인원 1명부터</strong> · 횡성·제천 등 타지역 최소 3명 이상</dd></div>
+          <div class="detail-row"><dt>방문 가능 지역</dt><dd>원주 · 횡성 · 제천 등 (그 외 지역 문의)</dd></div>
+          <div class="detail-row"><dt>출장비</dt><dd><strong class="detail-em">출장비 별도 없음 · 매장 가격과 동일</strong></dd></div>
+          <div class="detail-row"><dt>동행 조건</dt><dd><strong class="detail-em">보호자 또는 요양보호사님 동행 필요</strong></dd></div>
+          <div class="detail-row"><dt>관리 범위</dt><dd>관리하기 어려운 발톱 스케일링을 도와드립니다.</dd></div>
+          <div class="detail-row"><dt>관리 내용</dt><dd>휠체어에 앉아 계신 상태 그대로 발톱 손질·기본 위생 관리 진행</dd></div>
+          <div class="detail-row"><dt>예약 방법</dt><dd>전화·카카오톡 사진 상담 후 예약 (방문 전 발 상태 확인)</dd></div>
+        </dl>
+
+        <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+      </div>
+
+      <div class="photo-modal-sticky senior-modal-sticky">
+        <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn btn-outline" href="tel:01065983511">전화 상담</a>
       </div>
     </div>
   </div>

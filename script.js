@@ -1,4 +1,4 @@
-/* 레푸스 원주점 — 메뉴 패널 · FAQ 아코디언 · OUR SPACE 슬라이드 · 유튜브 16:9 재생 모달 · CARE RECORD 9:16 모달 */
+/* 레푸스 원주점 — 메뉴 패널 · FAQ 아코디언 · OUR SPACE 슬라이드 · 4탭 메뉴 상세 모달 · 요양원 출장 상세 팝업 · 유튜브 16:9 · 9:16 클립 재생 모달 */
 (function () {
   "use strict";
 
@@ -81,19 +81,20 @@
     });
   }
 
-  /* ---------- 관리 전·후 사례 갤러리 모달 ----------
+  /* ---------- 메뉴 상세 모달 (4탭: 관리·비용 / 전후 사진 / 관리 영상 / 관리 후기) ----------
      실제 사례 사진: assets/cases/{ingrown|scaling|callus|insole}-{01..}.jpg (count 장)
-     count가 0인 카테고리는 자리표시 카드(ba-compare)를 보여주고,
-     assets/ba-{카테고리}-before.jpg / -after.jpg 파일이 들어오면 자동 표시됩니다. */
+     count가 0인 카테고리는 자리표시 카드(ba-compare)를 보여줍니다.
+     영상·후기는 실제로 보유한 원주점 자료만 연결합니다. (추측 링크·창작 후기 없음) */
   var PHOTO_MENUS = {
     ingrown: {
       title: "내성발톱",
-      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 전·후 상태를 함께 살펴보세요.",
+      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 비용과 전·후 사진, 영상, 후기를 탭으로 나누어 확인해 보세요.",
       file: "ba-ingrown",
       count: 8,
       price: {
         title: "내성발톱 관리",
         unit: "발톱 1개 기준 · 기본 발톱 정리 포함",
+        sub: "발톱이 살을 파고들어요",
         rows: [
           ["포도픽스", "80,000원"],
           ["스트립", "90,000원"],
@@ -106,12 +107,13 @@
     },
     scaling: {
       title: "발톱 스케일링",
-      desc: "두꺼워지거나 표면이 고르지 않은 발톱을 정리한 전·후 모습입니다.",
+      desc: "두꺼워지거나 표면이 고르지 않은 발톱을 정리한 뒤의 모습을 전·후 사진과 영상으로 확인해 보세요.",
       file: "ba-scaling",
       count: 6,
       price: {
         title: "발톱 스케일링",
         unit: "발톱 1개 기준",
+        sub: "발톱이 두꺼워서 깎기 어려워요",
         rows: [
           ["엄지발톱 (1개)", "50,000~150,000원"],
           ["작은 발톱", "10,000~30,000원"]
@@ -136,6 +138,7 @@
       price: {
         title: "발바닥 각질 관리",
         unit: "양발 기준",
+        sub: "뒤꿈치와 발바닥이 거칠어요",
         rows: [
           ["문제성 발 각질 관리", "100,000원~"]
         ],
@@ -150,6 +153,7 @@
       price: {
         title: "맞춤 인솔",
         unit: "발 측정 및 상담 포함",
+        sub: "오래 걷거나 서 있으면 발이 불편해요",
         rows: [
           ["맞춤 인솔 1세트", "260,000원"]
         ],
@@ -158,21 +162,146 @@
     }
   };
 
+  /* 실제 보유 원주점 영상만 연결
+     - 세로형 클립: assets/records/case-01.mp4(변형된 엄지발톱 · 총 8회 → 발톱 스케일링),
+                    assets/records/case-02.mp4(관리 1회차 와이어 장치 · 총 7회 → 내성발톱)
+     - 유튜브: YdAK-aTxZfA(두꺼운 발톱 스케일링), x5QsRCDQsYM(발바닥 각질) — oEmbed 제목으로 확인 */
+  var MENU_VIDEOS = {
+    ingrown: [
+      {
+        type: "clip",
+        badge: "세로형 클립 · 짧게 보는 관리 과정",
+        title: "CASE 02 · 총 7회 관리 과정",
+        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
+        src: "assets/records/case-02.mp4",
+        poster: "assets/records/case-02-poster.jpg",
+        recordTitle: "CASE 02 · 총 7회 관리 과정",
+        recordDesc: "관리 전 → 회차별 기록 → 관리 후"
+      }
+    ],
+    scaling: [
+      {
+        type: "clip",
+        badge: "세로형 클립 · 짧게 보는 관리 과정",
+        title: "CASE 01 · 변형된 엄지발톱 · 총 8회 관리",
+        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
+        src: "assets/records/case-01.mp4",
+        poster: "assets/records/case-01-poster.jpg",
+        recordTitle: "CASE 01 · 변형된 엄지발톱 · 총 8회 관리",
+        recordDesc: "총 8회 관리 과정"
+      },
+      {
+        type: "youtube",
+        badge: "유튜브 · 자세히 보는 관리 과정",
+        title: "두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장",
+        desc: "가로형 영상 · 버튼을 누르면 팝업에서 재생됩니다.",
+        id: "YdAK-aTxZfA",
+        thumb: "assets/media/yt-02.jpg"
+      }
+    ],
+    callus: [
+      {
+        type: "youtube",
+        badge: "유튜브 · 자세히 보는 관리 과정",
+        title: "쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장",
+        desc: "가로형 영상 · 버튼을 누르면 팝업에서 재생됩니다.",
+        id: "x5QsRCDQsYM",
+        thumb: "assets/media/yt-01.jpg"
+      }
+    ],
+    insole: []
+  };
+
+  /* 실제 원주점 블로그 글 (제목은 기존 사이트 표기 그대로) */
+  var MENU_REVIEWS = {
+    ingrown: [
+      {
+        href: "https://m.blog.naver.com/refuss-wonju/224502976350",
+        thumb: "assets/media/blog-02.jpg",
+        title: "원주 내성발톱 관리 후기, 말려 있던 발톱의 변화 과정",
+        alt: "안으로 말린 내성발톱 관리 후기 네이버 블로그 썸네일"
+      }
+    ],
+    scaling: [
+      {
+        href: "https://m.blog.naver.com/refuss-wonju/224518675252",
+        thumb: "assets/media/blog-01.jpg",
+        title: "원주 발톱무좀, 꾸준히 관리하면 어떤 변화가 있을까요?",
+        alt: "꾸준한 발톱 관리 과정 안내 네이버 블로그 썸네일"
+      }
+    ],
+    callus: [],
+    insole: []
+  };
+
+  var WONJU_LINKS = {
+    review: "https://m.place.naver.com/nailshop/1178461799/review/visitor",
+    place: "https://m.place.naver.com/nailshop/1178461799",
+    photo: "https://m.place.naver.com/nailshop/1178461799/photo",
+    blog: "https://blog.naver.com/refuss-wonju",
+    youtube: "https://www.youtube.com/@refusswonju1585",
+    kakao: "http://pf.kakao.com/_Qenwxj/chat"
+  };
+
   var photoModal = document.getElementById("photo-modal");
   var photoDialog = photoModal ? photoModal.querySelector(".photo-modal-dialog") : null;
+  var photoScroll = document.getElementById("photo-modal-scroll");
   var photoEyebrow = photoModal ? document.getElementById("photo-modal-eyebrow") : null;
   var photoTitle = photoModal ? document.getElementById("photo-modal-title") : null;
   var photoDesc = photoModal ? document.getElementById("photo-modal-desc") : null;
   var photoTrigger = null;
 
+  var menuTabs = photoModal ? Array.prototype.slice.call(photoModal.querySelectorAll("[data-menu-tab]")) : [];
+  var menuPanels = {
+    cost: document.getElementById("menu-panel-cost"),
+    photo: document.getElementById("menu-panel-photo"),
+    video: document.getElementById("menu-panel-video"),
+    review: document.getElementById("menu-panel-review")
+  };
+
+  var modalCostSub = document.getElementById("modal-cost-sub");
   var modalPrice = document.getElementById("modal-price");
   var modalPriceTitle = document.getElementById("modal-price-title");
   var modalPriceUnit = document.getElementById("modal-price-unit");
   var modalPriceRows = document.getElementById("modal-price-rows");
   var modalPriceNote = document.getElementById("modal-price-note");
   var modalPriceExtra = document.getElementById("modal-price-extra");
+  var modalVideos = document.getElementById("modal-videos");
+  var modalReviews = document.getElementById("modal-reviews");
 
-  /* 모달 상단에 선택한 메뉴의 가격표(#services 와 동일한 문구·가격)를 채웁니다. */
+  function setMenuTab(name, focusTab) {
+    menuTabs.forEach(function (tab) {
+      var on = tab.getAttribute("data-menu-tab") === name;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focusTab) tab.focus();
+    });
+    Object.keys(menuPanels).forEach(function (k) {
+      var panel = menuPanels[k];
+      if (panel) panel.hidden = k !== name;
+    });
+    if (photoScroll) photoScroll.scrollTop = 0;
+  }
+
+  menuTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      setMenuTab(tab.getAttribute("data-menu-tab"));
+    });
+    tab.addEventListener("keydown", function (e) {
+      var idx = i;
+      if (e.key === "ArrowRight") idx = (i + 1) % menuTabs.length;
+      else if (e.key === "ArrowLeft") idx = (i - 1 + menuTabs.length) % menuTabs.length;
+      else if (e.key === "Home") idx = 0;
+      else if (e.key === "End") idx = menuTabs.length - 1;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      setMenuTab(menuTabs[idx].getAttribute("data-menu-tab"), true);
+    });
+  });
+
+  /* 탭 1: 선택한 메뉴의 가격표 (기존 관리 프로그램·가격 문구 그대로) */
   function renderModalPrice(menu) {
     if (!modalPrice) return;
     var price = menu.price;
@@ -181,6 +310,10 @@
       return;
     }
     modalPrice.hidden = false;
+    if (modalCostSub) {
+      modalCostSub.textContent = price.sub || "";
+      modalCostSub.hidden = !price.sub;
+    }
     if (modalPriceTitle) modalPriceTitle.textContent = price.title;
     if (modalPriceUnit) modalPriceUnit.textContent = price.unit || "";
     if (modalPriceUnit) modalPriceUnit.hidden = !price.unit;
@@ -227,6 +360,192 @@
         modalPriceExtra.hidden = true;
       }
     }
+  }
+
+  /* 탭 3: 관리 영상 */
+  function renderMenuVideos(key) {
+    if (!modalVideos) return;
+    modalVideos.innerHTML = "";
+    var items = MENU_VIDEOS[key] || [];
+    if (!items.length) {
+      var empty = document.createElement("div");
+      empty.className = "mv-empty";
+      var et = document.createElement("strong");
+      et.textContent = "영상 준비 중입니다.";
+      var ep = document.createElement("p");
+      ep.textContent = "더 많은 관리 과정은 유튜브·블로그에서 보실 수 있어요. 궁금한 점은 네이버 플레이스나 카카오톡 상담으로 문의해 주세요.";
+      var links = document.createElement("div");
+      links.className = "mv-empty-links";
+      [
+        ["유튜브 채널 보기", WONJU_LINKS.youtube],
+        ["블로그 보기", WONJU_LINKS.blog],
+        ["네이버 플레이스 보기", WONJU_LINKS.place],
+        ["카카오톡 상담", WONJU_LINKS.kakao]
+      ].forEach(function (pair) {
+        var a = document.createElement("a");
+        a.href = pair[1];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = pair[0] + " <span aria-hidden=\"true\">↗</span>";
+        links.appendChild(a);
+      });
+      empty.appendChild(et);
+      empty.appendChild(ep);
+      empty.appendChild(links);
+      modalVideos.appendChild(empty);
+      return;
+    }
+
+    items.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var isClip = item.type === "clip";
+      btn.className = "mv-card " + (isClip ? "is-clip" : "is-youtube");
+
+      var thumb = document.createElement("span");
+      thumb.className = "mv-thumb";
+      var img = document.createElement("img");
+      img.src = isClip ? item.poster : item.thumb;
+      img.alt = item.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      thumb.appendChild(img);
+
+      var body = document.createElement("span");
+      body.className = "mv-body";
+      var badge = document.createElement("span");
+      badge.className = "mv-badge";
+      badge.textContent = item.badge;
+      var title = document.createElement("span");
+      title.className = "mv-title";
+      title.textContent = item.title;
+      var desc = document.createElement("span");
+      desc.className = "mv-desc";
+      desc.textContent = item.desc;
+      var cta = document.createElement("span");
+      cta.className = "mv-cta";
+      cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> " + (isClip ? "영상 보기" : "YouTube에서 재생");
+
+      body.appendChild(badge);
+      body.appendChild(title);
+      body.appendChild(desc);
+      body.appendChild(cta);
+      btn.appendChild(thumb);
+      btn.appendChild(body);
+
+      if (isClip) {
+        btn.setAttribute("data-record-src", item.src);
+        btn.setAttribute("data-record-poster", item.poster);
+        btn.setAttribute("data-record-title", item.recordTitle);
+        btn.setAttribute("data-record-desc", item.recordDesc);
+        btn.setAttribute("aria-label", item.title + " 영상 재생");
+        btn.addEventListener("click", function () {
+          openRecordModal(btn);
+        });
+      } else {
+        btn.setAttribute("data-video-embed", item.id);
+        btn.setAttribute("data-video-title", item.title);
+        btn.setAttribute("aria-label", "영상 재생: " + item.title);
+        btn.addEventListener("click", function () {
+          openVideoModal(item.id, item.title, btn);
+        });
+      }
+      modalVideos.appendChild(btn);
+    });
+  }
+
+  /* 탭 4: 관리 후기 */
+  function renderMenuReviews(key) {
+    if (!modalReviews) return;
+    modalReviews.innerHTML = "";
+    var menu = PHOTO_MENUS[key];
+    var blogs = MENU_REVIEWS[key] || [];
+
+    if (blogs.length) {
+      var bh = document.createElement("p");
+      bh.className = "rv-heading";
+      bh.textContent = "관련 블로그 글";
+      modalReviews.appendChild(bh);
+      blogs.forEach(function (post) {
+        var a = document.createElement("a");
+        a.className = "rv-blog";
+        a.href = post.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        var th = document.createElement("span");
+        th.className = "rv-blog-thumb";
+        var im = document.createElement("img");
+        im.src = post.thumb;
+        im.alt = post.alt || post.title;
+        im.loading = "lazy";
+        im.decoding = "async";
+        th.appendChild(im);
+        var bd = document.createElement("span");
+        bd.className = "rv-blog-body";
+        var tt = document.createElement("span");
+        tt.className = "rv-blog-title";
+        tt.textContent = post.title;
+        var lk = document.createElement("span");
+        lk.className = "rv-blog-link";
+        lk.innerHTML = "블로그 글 보기 <span aria-hidden=\"true\">↗</span>";
+        bd.appendChild(tt);
+        bd.appendChild(lk);
+        a.appendChild(th);
+        a.appendChild(bd);
+        modalReviews.appendChild(a);
+      });
+    } else {
+      var empty = document.createElement("div");
+      empty.className = "rv-empty";
+      var es = document.createElement("strong");
+      es.textContent = (menu ? menu.title : "") + " 관련 블로그 후기 글은 준비 중입니다.";
+      var ep = document.createElement("p");
+      ep.textContent = "아래 네이버 방문자 후기에서 실제 고객님들의 후기를 바로 확인해 보실 수 있어요.";
+      empty.appendChild(es);
+      empty.appendChild(ep);
+      modalReviews.appendChild(empty);
+    }
+
+    var vh = document.createElement("p");
+    vh.className = "rv-heading";
+    vh.textContent = "실제 고객 방문 후기";
+    modalReviews.appendChild(vh);
+
+    var visit = document.createElement("a");
+    visit.className = "rv-visit";
+    visit.href = WONJU_LINKS.review;
+    visit.target = "_blank";
+    visit.rel = "noopener";
+    var vs = document.createElement("span");
+    var vst = document.createElement("strong");
+    vst.textContent = "네이버 방문자 후기 2,252건 보기";
+    var vsm = document.createElement("small");
+    vsm.textContent = "네이버 플레이스에 등록된 실제 방문자 후기입니다.";
+    vs.appendChild(vst);
+    vs.appendChild(vsm);
+    var ar = document.createElement("span");
+    ar.className = "rv-arrow";
+    ar.setAttribute("aria-hidden", "true");
+    ar.textContent = "↗";
+    visit.appendChild(vs);
+    visit.appendChild(ar);
+    modalReviews.appendChild(visit);
+
+    var links = document.createElement("div");
+    links.className = "rv-links";
+    [
+      ["네이버 플레이스 보기", WONJU_LINKS.place],
+      ["블로그 전체 보기", WONJU_LINKS.blog],
+      ["유튜브 채널 보기", WONJU_LINKS.youtube]
+    ].forEach(function (pair) {
+      var a = document.createElement("a");
+      a.href = pair[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = pair[0] + " <span aria-hidden=\"true\">↗</span>";
+      links.appendChild(a);
+    });
+    modalReviews.appendChild(links);
   }
 
   var caseGallery = document.getElementById("case-gallery");
@@ -330,11 +649,12 @@
     photoTrigger = trigger || document.activeElement;
     var isInsole = key === "insole";
 
-    /* 맞춤 인솔은 관리 전·후가 아닌 제작 과정·사례 모달로 보여줍니다 */
-    if (photoEyebrow) photoEyebrow.textContent = isInsole ? "맞춤 인솔" : "관리 전 · 관리 후";
-    if (photoTitle) photoTitle.textContent = isInsole ? "제작 과정 및 사례" : menu.title;
+    if (photoEyebrow) photoEyebrow.textContent = "관리 메뉴 상세";
+    if (photoTitle) photoTitle.textContent = menu.title;
     if (photoDesc) photoDesc.textContent = menu.desc;
     renderModalPrice(menu);
+    renderMenuVideos(key);
+    renderMenuReviews(key);
     if (caseGallery) caseGallery.classList.toggle("is-insole", isInsole);
 
     if (menu.count > 0 && caseGallery) {
@@ -354,12 +674,11 @@
       loadBaImage("after", menu);
     }
 
+    setMenuTab("cost");
     photoModal.hidden = false;
     document.body.classList.add("modal-open");
-    if (photoDialog) {
-      photoDialog.scrollTop = 0;
-      photoDialog.focus();
-    }
+    if (photoScroll) photoScroll.scrollTop = 0;
+    if (photoDialog) photoDialog.focus();
   }
 
   function closePhotoModal() {
@@ -368,6 +687,28 @@
     document.body.classList.remove("modal-open");
     if (photoTrigger && typeof photoTrigger.focus === "function") {
       photoTrigger.focus();
+    }
+  }
+
+  /* 모달 안에서 보이는 포커스 가능 요소만 (숨긴 탭의 요소는 제외) */
+  function visibleFocusables(dialog) {
+    if (!dialog) return [];
+    return Array.prototype.slice.call(dialog.querySelectorAll('a[href], button:not([disabled]), video[controls]')).filter(function (el) {
+      return !el.closest("[hidden]");
+    });
+  }
+
+  function trapFocus(e, dialog) {
+    var focusables = visibleFocusables(dialog);
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   }
 
@@ -397,28 +738,70 @@
 
     document.addEventListener("keydown", function (e) {
       if (photoModal.hidden) return;
+      /* 영상 팝업(#recordModal · #videoModal)이 위에 떠 있으면 그쪽에서 처리 */
+      if (recordModal && !recordModal.hidden) return;
+      if (videoModal && !videoModal.hidden) return;
       if (e.key === "Escape") {
         e.preventDefault();
         closePhotoModal();
         return;
       }
-      if (caseState.menu && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      var photoTabVisible = menuPanels.photo && !menuPanels.photo.hidden;
+      if (photoTabVisible && caseState.menu && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         e.preventDefault();
         showCase(caseState.index + (e.key === "ArrowRight" ? 1 : -1));
         return;
       }
       if (e.key === "Tab" && photoDialog) {
-        var focusables = photoDialog.querySelectorAll('a[href], button:not([disabled])');
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (e.shiftKey && (document.activeElement === first || document.activeElement === photoDialog)) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        trapFocus(e, photoDialog);
+      }
+    });
+  }
+
+  /* ---------- 요양원 출장 방문 상세 팝업 ---------- */
+  var seniorModal = document.getElementById("senior-modal");
+  var seniorDialog = seniorModal ? seniorModal.querySelector(".senior-modal-dialog") : null;
+  var seniorScroll = document.getElementById("senior-modal-scroll");
+  var seniorTrigger = null;
+
+  function openSeniorModal(trigger) {
+    if (!seniorModal) return;
+    seniorTrigger = trigger || document.activeElement;
+    seniorModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (seniorScroll) seniorScroll.scrollTop = 0;
+    if (seniorDialog) seniorDialog.focus();
+  }
+
+  function closeSeniorModal() {
+    if (!seniorModal || seniorModal.hidden) return;
+    seniorModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (seniorTrigger && typeof seniorTrigger.focus === "function") seniorTrigger.focus();
+  }
+
+  if (seniorModal) {
+    document.querySelectorAll("[data-senior-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openSeniorModal(btn);
+      });
+    });
+
+    seniorModal.querySelectorAll("[data-senior-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeSeniorModal();
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (seniorModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSeniorModal();
+        return;
+      }
+      if (e.key === "Tab" && seniorDialog) {
+        trapFocus(e, seniorDialog);
       }
     });
   }
@@ -710,7 +1093,7 @@
     if (!videoModal || videoModal.hidden) return;
     videoModal.hidden = true;
     if (videoFrame) videoFrame.innerHTML = ""; /* iframe 을 비워 소리를 즉시 멈춤 */
-    document.body.classList.remove("modal-open");
+    if (!photoModal || photoModal.hidden) document.body.classList.remove("modal-open");
     if (videoTrigger && typeof videoTrigger.focus === "function") videoTrigger.focus();
   }
 
@@ -794,7 +1177,7 @@
       recordVideo.load();
     }
     recordModal.hidden = true;
-    document.body.classList.remove("modal-open");
+    if (!photoModal || photoModal.hidden) document.body.classList.remove("modal-open");
     if (recordTrigger && typeof recordTrigger.focus === "function") recordTrigger.focus();
   }
 
