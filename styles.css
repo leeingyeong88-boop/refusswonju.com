@@ -3327,6 +3327,44 @@ body.modal-open { overflow: hidden; }
   .visit-map-frame { height: 210px; }
 }
 .visit-maplink { margin-top: 10px; font-size: calc(14.5px * var(--ts, 1)); }
+.visit-navi-row {
+  max-width: 640px;
+  margin: 12px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.navi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 10px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: calc(13.5px * var(--ts, 1));
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(26, 25, 24, 0.04);
+}
+.navi-btn:hover { background: #F8F3EC; }
+.navi-ico {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.navi-naver .navi-ico { background: #03C75A; }
+.navi-kakao .navi-ico { background: #FEE500; }
+.navi-tmap .navi-ico { background: #0064FF; color: #fff; font-family: Arial, sans-serif; font-size: 16px; font-weight: 900; }
+html[data-text-scale] .visit-navi-row { grid-template-columns: 1fr; }
+html[data-text-scale] .navi-btn { padding: 16px 14px; font-size: 32px; }
 .visit-actions {
   display: flex;
   flex-direction: column;
