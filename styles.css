@@ -2362,7 +2362,7 @@ body.modal-open { overflow: hidden; }
 }
 .comfort-checks li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 1.35em;
   font-size: calc(13.5px * var(--ts, 1));
   font-weight: 600;
   color: #4F453E;
