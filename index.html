@@ -102,6 +102,41 @@
       </div>
     </section>
 
+    <!-- ───────────── 1.5 어디가 불편하세요? 빠른 메뉴 (2×2) ─────────────
+         카드를 누르면 #photo-modal 이 열리며 해당 메뉴의 가격표와 관리 전·후 사진을 함께 보여줍니다.
+         카드 이미지(assets/quick/quick-01..04.png)는 모서리 여백·그림자를 걷어낸 카드 본체 크롭본입니다. -->
+    <section class="section quick-section" id="quick-menu" aria-labelledby="quick-title">
+      <div class="section-inner quick-inner">
+        <div class="quick-head">
+          <h2 id="quick-title">어디가 불편하세요<span class="quick-q">?</span></h2>
+          <p class="quick-sub">사진을 누르면 관리 방법과 비용을 자세히 보실 수 있습니다.</p>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="내성발톱 — 가격표와 관리 전·후 사진 보기">
+            <img src="assets/quick/quick-01.png" alt="내성발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
+          </button>
+          <button class="quick-card" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="두꺼운 발톱(발톱 스케일링) — 가격표와 관리 전·후 사진 보기">
+            <img src="assets/quick/quick-02.png" alt="두꺼운 발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
+          </button>
+          <button class="quick-card" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="발 각질 — 가격표와 관리 전·후 사진 보기">
+            <img src="assets/quick/quick-03.png" alt="발 각질 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
+          </button>
+          <button class="quick-card" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="맞춤 인솔 — 가격표와 제작 과정 및 사례 보기">
+            <img src="assets/quick/quick-04.png" alt="맞춤 인솔 적용 전·후 사진" width="696" height="510" loading="eager" decoding="async">
+          </button>
+        </div>
+
+        <a class="btn btn-primary quick-book" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener"><span class="quick-book-n" aria-hidden="true">N</span> 네이버 예약하기</a>
+
+        <p class="quick-links">
+          <a href="#first">첫 방문 안내</a>
+          <span class="quick-sep" aria-hidden="true">|</span>
+          <a href="#location">오시는 길</a>
+        </p>
+      </div>
+    </section>
+
     <!-- ───────────── 2. 요약 바 ───────────── -->
     <section class="summary-bar" aria-label="매장 요약">
       <div class="summary-inner">
@@ -660,6 +695,7 @@
     </section>
 
     <!-- ───────────── 10. 위치·주차·예약 (오시는 길) ───────────── -->
+    <span class="section-anchor" id="location" aria-hidden="true"></span>
     <section class="section visit-section" id="visit" aria-labelledby="visit-title">
       <div class="section-inner narrow">
         <p class="eyebrow">오시는 길</p>
@@ -744,6 +780,17 @@
         <button class="photo-modal-close" type="button" aria-label="닫기" data-photo-close>×</button>
       </div>
       <p class="photo-modal-desc" id="photo-modal-desc"></p>
+
+      <!-- 선택한 메뉴의 가격표 (#services 가격 문구를 그대로 표시) -->
+      <div class="modal-price" id="modal-price">
+        <div class="modal-price-head">
+          <h4 class="modal-price-title" id="modal-price-title"></h4>
+          <span class="modal-price-unit" id="modal-price-unit"></span>
+        </div>
+        <ul class="price-rows" id="modal-price-rows"></ul>
+        <p class="price-note" id="modal-price-note"></p>
+        <div class="modal-price-extra" id="modal-price-extra" hidden></div>
+      </div>
 
       <!-- 실제 관리 전·후 사례 갤러리 (내성발톱 · 발톱 스케일링 · 발바닥 각질 · 맞춤 인솔) -->
       <div class="case-gallery" id="case-gallery" hidden>

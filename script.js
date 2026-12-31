@@ -90,25 +90,71 @@
       title: "내성발톱",
       desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 전·후 상태를 함께 살펴보세요.",
       file: "ba-ingrown",
-      count: 8
+      count: 8,
+      price: {
+        title: "내성발톱 관리",
+        unit: "발톱 1개 기준 · 기본 발톱 정리 포함",
+        rows: [
+          ["포도픽스", "80,000원"],
+          ["스트립", "90,000원"],
+          ["콤비패드", "100,000원"],
+          ["3TO 최초 관리(새 제품)", "160,000원"],
+          ["3TO 재관리", "90,000원"]
+        ],
+        note: "발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 3TO 최초 관리는 새 제품 기준 160,000원, 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
+      }
     },
     scaling: {
       title: "발톱 스케일링",
       desc: "두꺼워지거나 표면이 고르지 않은 발톱을 정리한 전·후 모습입니다.",
       file: "ba-scaling",
-      count: 6
+      count: 6,
+      price: {
+        title: "발톱 스케일링",
+        unit: "발톱 1개 기준",
+        rows: [
+          ["엄지발톱 (1개)", "50,000~150,000원"],
+          ["작은 발톱", "10,000~30,000원"]
+        ],
+        note: "발톱의 두께와 변형 정도, 관리가 필요한 발톱의 개수에 따라 총비용이 달라집니다. 여러 발톱을 함께 관리하는 경우 관리 전 예상 총비용을 안내해 드리며, 고객님께서 동의하신 범위에서 관리를 진행합니다. 홈케어 제품은 별도입니다.",
+        extra: {
+          title: "여러 개의 발톱을 관리하면 얼마인가요?",
+          items: [
+            "엄지발톱 1개 · 5~15만 원",
+            "양쪽 엄지발톱 · 10~30만 원",
+            "엄지 1개와 작은 발톱 2개 · 7~21만 원"
+          ],
+          text: "관리가 필요한 발톱의 개수와 두께, 변형 정도에 따라 비용이 달라집니다. 관리 전 발 상태를 함께 확인하고 전체 예상 비용을 안내한 후 동의하신 범위에서 진행합니다."
+        }
+      }
     },
     callus: {
       title: "발바닥 각질",
       desc: "뒤꿈치 각질과 발바닥 굳은살을 상태에 맞게 정리한 전·후 모습입니다.",
       file: "ba-callus",
-      count: 6
+      count: 6,
+      price: {
+        title: "발바닥 각질 관리",
+        unit: "양발 기준",
+        rows: [
+          ["문제성 발 각질 관리", "100,000원~"]
+        ],
+        note: "굳은살의 두께와 넓이 등에 따라 비용이 달라질 수 있어 사전 상담 후 안내해 드립니다."
+      }
     },
     insole: {
       title: "맞춤 인솔",
       desc: "발 모양을 본떠 수작업으로 제작한 맞춤 인솔의 제작 과정과 적용 후 변화를 확인해 보세요.",
       file: "ba-insole",
-      count: 2
+      count: 2,
+      price: {
+        title: "맞춤 인솔",
+        unit: "발 측정 및 상담 포함",
+        rows: [
+          ["맞춤 인솔 1세트", "260,000원"]
+        ],
+        note: "발 모양과 체중이 실리는 부위를 확인하고 개인의 발을 본떠 수작업으로 제작합니다. 가격에는 발 측정 및 상담이 포함됩니다."
+      }
     }
   };
 
@@ -118,6 +164,70 @@
   var photoTitle = photoModal ? document.getElementById("photo-modal-title") : null;
   var photoDesc = photoModal ? document.getElementById("photo-modal-desc") : null;
   var photoTrigger = null;
+
+  var modalPrice = document.getElementById("modal-price");
+  var modalPriceTitle = document.getElementById("modal-price-title");
+  var modalPriceUnit = document.getElementById("modal-price-unit");
+  var modalPriceRows = document.getElementById("modal-price-rows");
+  var modalPriceNote = document.getElementById("modal-price-note");
+  var modalPriceExtra = document.getElementById("modal-price-extra");
+
+  /* 모달 상단에 선택한 메뉴의 가격표(#services 와 동일한 문구·가격)를 채웁니다. */
+  function renderModalPrice(menu) {
+    if (!modalPrice) return;
+    var price = menu.price;
+    if (!price) {
+      modalPrice.hidden = true;
+      return;
+    }
+    modalPrice.hidden = false;
+    if (modalPriceTitle) modalPriceTitle.textContent = price.title;
+    if (modalPriceUnit) modalPriceUnit.textContent = price.unit || "";
+    if (modalPriceUnit) modalPriceUnit.hidden = !price.unit;
+    if (modalPriceRows) {
+      modalPriceRows.innerHTML = "";
+      (price.rows || []).forEach(function (row) {
+        var li = document.createElement("li");
+        li.className = "price-row";
+        var name = document.createElement("span");
+        name.className = "price-name";
+        name.textContent = row[0];
+        var val = document.createElement("span");
+        val.className = "price-val";
+        val.textContent = row[1];
+        li.appendChild(name);
+        li.appendChild(val);
+        modalPriceRows.appendChild(li);
+      });
+    }
+    if (modalPriceNote) modalPriceNote.textContent = price.note || "";
+    if (modalPriceNote) modalPriceNote.hidden = !price.note;
+    if (modalPriceExtra) {
+      modalPriceExtra.innerHTML = "";
+      if (price.extra) {
+        var strong = document.createElement("strong");
+        strong.textContent = price.extra.title;
+        modalPriceExtra.appendChild(strong);
+        if (price.extra.items && price.extra.items.length) {
+          var ul = document.createElement("ul");
+          price.extra.items.forEach(function (it) {
+            var li = document.createElement("li");
+            li.textContent = it;
+            ul.appendChild(li);
+          });
+          modalPriceExtra.appendChild(ul);
+        }
+        if (price.extra.text) {
+          var p = document.createElement("p");
+          p.textContent = price.extra.text;
+          modalPriceExtra.appendChild(p);
+        }
+        modalPriceExtra.hidden = false;
+      } else {
+        modalPriceExtra.hidden = true;
+      }
+    }
+  }
 
   var caseGallery = document.getElementById("case-gallery");
   var caseImg = document.getElementById("case-img");
@@ -224,6 +334,7 @@
     if (photoEyebrow) photoEyebrow.textContent = isInsole ? "맞춤 인솔" : "관리 전 · 관리 후";
     if (photoTitle) photoTitle.textContent = isInsole ? "제작 과정 및 사례" : menu.title;
     if (photoDesc) photoDesc.textContent = menu.desc;
+    renderModalPrice(menu);
     if (caseGallery) caseGallery.classList.toggle("is-insole", isInsole);
 
     if (menu.count > 0 && caseGallery) {

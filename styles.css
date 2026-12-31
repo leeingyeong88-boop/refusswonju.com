@@ -473,6 +473,113 @@ button.hero-dot:focus-visible {
 .summary-item a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .summary-item a:hover { color: var(--red); text-decoration-color: var(--red); }
 
+/* ---------- 어디가 불편하세요? 빠른 메뉴 (2×2 카드) ---------- */
+
+.section.quick-section {
+  background: var(--cream);
+  padding: 56px 20px 48px;
+}
+.quick-inner { max-width: 620px; margin: 0 auto; }
+.quick-head { text-align: left; }
+.quick-head h2 {
+  margin-top: 0;
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.quick-q { color: var(--red); }
+.quick-sub {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.quick-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.quick-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 18px rgba(26, 25, 24, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.quick-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 696 / 510;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.quick-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(26, 25, 24, 0.22); }
+.quick-card:active { transform: translateY(1px); }
+
+.quick-book {
+  display: flex;
+  width: 100%;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--red);
+  color: #fff;
+  font-size: clamp(17px, 2vw, 19px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 12px 26px rgba(198, 32, 56, 0.28);
+}
+.quick-book:hover { background: var(--red-dark); }
+.quick-book-n {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.25em;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.quick-links {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.quick-links a {
+  padding: 4px 4px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.quick-links a:hover { color: var(--red); }
+.quick-sep { color: #C9BFB5; font-weight: 400; }
+
+.section-anchor { display: block; height: 0; }
+
+@media (min-width: 821px) {
+  .quick-card { border-radius: 20px; }
+}
+
 /* ---------- 관리 프로그램 및 가격 ---------- */
 
 .services-section { background: #fff; }
@@ -975,6 +1082,94 @@ body.modal-open { overflow: hidden; }
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.6;
+}
+
+/* 모달 상단 가격표 박스 (전·후 사진 위) */
+.modal-price {
+  margin-top: 14px;
+  padding: 15px 18px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.modal-price-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.modal-price-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.modal-price-unit {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.modal-price .price-rows {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.modal-price .price-row {
+  padding: 8px 0;
+  font-size: 14.5px;
+}
+.modal-price .price-val {
+  color: var(--red);
+  font-size: 15.5px;
+}
+.modal-price .price-note {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.modal-price-extra {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.modal-price-extra[hidden] { display: none; }
+.modal-price-extra strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.modal-price-extra ul {
+  margin: 4px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.modal-price-extra li {
+  position: relative;
+  padding-left: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.modal-price-extra li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--red);
 }
 
 .ba-compare {
@@ -2482,7 +2677,7 @@ button:focus-visible {
     background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.86) 12%, rgba(251, 245, 238, 0) 48%);
   }
   .hero-visual::after {
-    background: linear-gradient(180deg, rgba(251, 245, 238, 0) 76%, #fff 100%);
+    background: linear-gradient(180deg, rgba(251, 245, 238, 0) 76%, var(--cream) 100%);
   }
   .hero-dots {
     right: 10px;
@@ -2492,6 +2687,22 @@ button:focus-visible {
     width: 34px;
     height: 40px;
   }
+
+  /* 어디가 불편하세요? 2×2 빠른 메뉴 (모바일에서도 2×2 유지) */
+  .section.quick-section { padding: 30px 16px 34px; }
+  .quick-head h2 { font-size: 30px; }
+  .quick-sub { margin-top: 8px; font-size: 15px; }
+  .quick-grid { margin-top: 16px; gap: 10px; }
+  .quick-card { border-radius: 12px; box-shadow: 0 5px 12px rgba(26, 25, 24, 0.16); }
+  .quick-book { margin-top: 14px; padding: 15px 16px; border-radius: 14px; font-size: 17px; }
+  .quick-links { margin-top: 12px; font-size: 14.5px; gap: 10px; }
+
+  /* 모달 가격표: 모바일 컴팩트 */
+  .modal-price { margin-top: 10px; padding: 12px 14px 11px; border-radius: 16px; }
+  .modal-price-title { font-size: 15.5px; }
+  .modal-price .price-row { padding: 6px 0; font-size: 13.5px; }
+  .modal-price .price-val { font-size: 14.5px; }
+  .modal-price .price-note { margin-top: 7px; font-size: 12px; line-height: 1.55; }
 
   /* 요약 바: 3열 유지, 컴팩트하게 */
   .summary-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
