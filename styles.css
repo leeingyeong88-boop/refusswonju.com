@@ -3307,6 +3307,25 @@ body.modal-open { overflow: hidden; }
   font-size: calc(15px * var(--ts, 1));
   font-weight: 400;
 }
+.visit-map-card {
+  max-width: 640px;
+  margin: 18px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #F4EFE8;
+  box-shadow: 0 2px 10px rgba(26, 25, 24, 0.04);
+}
+.visit-map-frame {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+  filter: saturate(0.45) contrast(0.95) brightness(1.03);
+}
+@media (max-width: 820px) {
+  .visit-map-frame { height: 210px; }
+}
 .visit-maplink { margin-top: 10px; font-size: calc(14.5px * var(--ts, 1)); }
 .visit-actions {
   display: flex;
