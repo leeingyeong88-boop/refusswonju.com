@@ -42,19 +42,19 @@
     });
   }
 
-  /* ---------- 글자 크게 3단계 토글 (기본 1배 → 2배 크게 → 3배 크게 → 기본) ---------- */
+  /* ---------- 글자 크게 2단계 토글 (기본 1배 ↔ 3배 크게) ---------- */
   var textScaleBtn = document.getElementById("text-scale-btn");
   var textScaleLabel = document.getElementById("text-scale-label");
   var TEXT_SCALE_KEY = "refuss_text_scale";
-  var TEXT_SCALE_ORDER = ["", "lg", "xl"];
+  var TEXT_SCALE_ORDER = ["", "xl"];
   var TEXT_SCALE_META = {
-    "": { label: "글자 크게", aria: "글자 크기를 2배 크게 바꿉니다. 현재 기본 크기" },
-    lg: { label: "2배 중", aria: "글자 크기를 3배 크게 바꿉니다. 현재 2배 크기" },
-    xl: { label: "3배 중", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크기" }
+    "": { label: "글자 크게", aria: "글자 크기를 3배 크게 바꿉니다. 현재 기본 크기" },
+    lg: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 큰 글씨" },
+    xl: { label: "기본 크기", aria: "글자 크기를 기본 크기로 되돌립니다. 현재 3배 크기" }
   };
   var TEXT_SCALE_TOAST = {
     "": "글자 크기를 기본 크기로 되돌렸습니다",
-    lg: "글자 크기를 2배 크게 바꿨습니다",
+    lg: "글자 크기를 3배 크게 바꿨습니다",
     xl: "글자 크기를 3배 크게 바꿨습니다"
   };
 
