@@ -247,8 +247,60 @@
     photo: "https://m.place.naver.com/nailshop/1178461799/photo",
     blog: "https://blog.naver.com/refuss-wonju",
     youtube: "https://www.youtube.com/@refusswonju1585",
-    kakao: "http://pf.kakao.com/_Qenwxj/chat"
+    kakao: "http://pf.kakao.com/_Qenwxj/chat",
+    tel: "tel:01065983511",
+    sms: "sms:01065983511",
+    /* 네이버 톡톡: 원주점 톡톡 주소를 확인하면 이 값만 채우면 모든 톡톡 버튼이 바로 링크로 전환됩니다. 빈 값이면 "연결 준비 중" 안내만 표시 */
+    talktalk: ""
   };
+
+  /* ---------- 네이버 톡톡 버튼: 주소가 있으면 링크로 전환, 없으면 준비 중 안내 ---------- */
+  var TALKTALK_PENDING_MSG = "네이버 톡톡 연결 준비 중입니다. 카카오톡·전화·문자로 문의해 주세요.";
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  var toastHideTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    window.clearTimeout(toastHideTimer);
+    /* 숨김 상태에서 다시 표시할 때 전환 효과가 살아나도록 한 프레임 넘김 */
+    void toastEl.offsetWidth;
+    toastEl.classList.add("is-show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("is-show");
+      toastHideTimer = window.setTimeout(function () {
+        toastEl.hidden = true;
+      }, 220);
+    }, 2800);
+  }
+
+  if (WONJU_LINKS.talktalk) {
+    document.querySelectorAll("[data-talktalk]").forEach(function (btn) {
+      var link = document.createElement("a");
+      link.className = btn.className;
+      link.href = WONJU_LINKS.talktalk;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", "네이버 톡톡 상담");
+      link.innerHTML = btn.innerHTML;
+      /* 모바일 드로어 안의 톡톡 버튼을 누르면 메뉴를 닫음(기존 링크와 동일 동작) */
+      if (btn.closest && btn.closest("#site-menu")) {
+        link.addEventListener("click", function () {
+          setMenu(false);
+        });
+      }
+      btn.parentNode.replaceChild(link, btn);
+    });
+  } else {
+    document.querySelectorAll("[data-talktalk-pending]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showToast(TALKTALK_PENDING_MSG);
+      });
+    });
+  }
 
   var photoModal = document.getElementById("photo-modal");
   var photoDialog = photoModal ? photoModal.querySelector(".photo-modal-dialog") : null;

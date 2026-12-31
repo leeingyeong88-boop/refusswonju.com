@@ -1334,26 +1334,44 @@ body.modal-open { overflow: hidden; }
   line-height: 1.6;
 }
 
-/* 하단 고정 액션 바 */
+/* 하단 고정 액션 바: 네이버 예약 버튼 + 상담 아이콘 버튼 바(카카오톡 · 네이버 톡톡 · 전화 · 문자) */
 .photo-modal-sticky {
   flex: none;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
   padding: 12px 26px 14px;
   background: var(--cream);
   border-top: 1px solid var(--line);
 }
-.photo-modal-sticky .btn {
-  padding: 14px 12px;
-  font-size: 15.5px;
+.sticky-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 58px;
+  padding: 10px 22px;
   border-radius: 14px;
+  background: var(--red);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
-.btn-kakao { background: #FEE500; color: #1A1918; }
-.btn-kakao:hover { background: #F5DC00; }
-.senior-modal-sticky { grid-template-columns: 1.1fr 1fr 0.82fr; }
-.senior-modal-sticky .btn { font-size: 14.5px; padding: 14px 8px; }
+.sticky-book:hover { background: var(--red-dark); }
+.sticky-book:active { transform: translateY(1px); }
+.sticky-book-n {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.25em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
 
 /* 탭 3: 관리 영상 카드 */
 .mv-list { display: flex; flex-direction: column; gap: 10px; }
@@ -2325,10 +2343,12 @@ body.modal-open { overflow: hidden; }
 .visit-maplink { margin-top: 10px; font-size: 14.5px; }
 .visit-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
   margin: 28px 0 38px;
 }
+.visit-actions .visit-book { align-self: flex-start; }
 
 .info-block {
   border-left: 3px solid var(--red);
@@ -2912,6 +2932,101 @@ a.media-card:focus-visible .media-title { color: var(--red); }
   text-align: center;
 }
 
+/* ---------- 상담 아이콘 버튼 바 (카카오톡 · 네이버 톡톡 · 전화 · 문자) ---------- */
+
+.contact-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.contact-bar-quick { margin-top: 10px; }
+.contact-bar-drawer { margin-top: 2px; gap: 6px; }
+.contact-bar-sticky { gap: 8px; }
+.contact-bar-visit { width: 100%; max-width: 470px; gap: 8px; }
+
+.icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 8px 4px 7px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, filter 0.15s ease;
+}
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.icon-btn-ico svg { display: block; width: 100%; height: 100%; }
+.icon-btn-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn-kakao { background: #FEE500; color: #191919; }
+.icon-btn-kakao:hover { background: #F5DC00; }
+.icon-btn-talktalk { background: #03C75A; color: #fff; }
+.icon-btn-talktalk:hover { background: #02B351; }
+.icon-btn-talktalk[aria-disabled="true"] { cursor: pointer; }
+.icon-btn-tel { background: #2B2724; color: #fff; }
+.icon-btn-tel:hover { background: #1A1918; }
+.icon-btn-sms { background: #fff; color: var(--ink); border-color: #DCD3C9; }
+.icon-btn-sms:hover { border-color: var(--ink); }
+
+@media (min-width: 821px) {
+  .contact-bar-quick { max-width: 620px; margin-left: auto; margin-right: auto; }
+}
+
+/* 네이버 톡톡 연결 준비 중 안내 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  transform: translate(-50%, 8px);
+  width: max-content;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(26, 25, 24, 0.94);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(26, 25, 24, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast[hidden] { display: none; }
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+/* 모달이 열려 있으면 하단 고정 액션 바 위로 띄움 */
+body.modal-open .toast { bottom: 104px; }
+
 /* ---------- 포커스 ---------- */
 
 a:focus-visible,
@@ -3132,8 +3247,8 @@ button:focus-visible {
     border-radius: 24px 24px 0 0;
   }
   .photo-modal-scroll { padding: 18px 16px 14px; }
-  .photo-modal-sticky { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
-  .photo-modal-sticky .btn { padding: 13px 10px; font-size: 15px; }
+  .photo-modal-sticky { grid-template-columns: 1fr; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .sticky-book { min-height: 46px; padding: 9px 14px; font-size: 15px; }
   .menu-tabs { margin-top: 12px; }
   .menu-tab { padding: 9px 2px; font-size: 13px; }
   .tab-panel { margin-top: 12px; }
@@ -3148,8 +3263,7 @@ button:focus-visible {
   .rv-blog-title { font-size: 14px; }
   .rv-visit { padding: 14px 14px; border-radius: 16px; }
   .rv-visit span strong { font-size: 14.5px; }
-  .senior-modal-sticky { grid-template-columns: 1.05fr 0.95fr 0.78fr; }
-  .senior-modal-sticky .btn { padding: 13px 6px; font-size: 13.5px; }
+  .senior-modal-sticky { grid-template-columns: 1fr; }
   .senior-modal .detail-row { flex-direction: column; gap: 2px; padding: 10px 0; }
   .senior-modal .detail-row dt { flex: none; color: var(--muted); font-size: 12.5px; }
   .senior-card-section { padding: 34px 16px; }
@@ -3258,6 +3372,16 @@ button:focus-visible {
 
   .visit-actions { margin: 24px 0 32px; gap: 10px; }
   .visit-actions .btn { padding: 14px 20px; font-size: 15px; }
+  .visit-actions .visit-book { align-self: stretch; }
+  .contact-bar-visit { max-width: none; }
+
+  /* 상담 아이콘 버튼: 390px에서도 4열 한 줄 */
+  .contact-bar { gap: 6px; }
+  .contact-bar-quick { margin-top: 8px; gap: 6px; }
+  .icon-btn { min-height: 54px; padding: 7px 2px 6px; border-radius: 12px; font-size: 12px; gap: 3px; }
+  .icon-btn-ico { width: 20px; height: 20px; }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 13.5px; padding: 11px 16px; }
+  body.modal-open .toast { bottom: calc(168px + env(safe-area-inset-bottom)); }
 
   .site-footer { padding: 44px 20px 36px; }
   .footer-info { grid-template-columns: 1fr; gap: 12px; }
