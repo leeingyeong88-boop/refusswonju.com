@@ -3604,7 +3604,7 @@ button:focus-visible {
     min-height: 0;
   }
   .hero-copy {
-    padding: 40px 24px 20px;
+    padding: 36px 24px 12px;
     display: block;
   }
   .hero .eyebrow { font-size: 14px; }
@@ -3614,7 +3614,7 @@ button:focus-visible {
     line-height: 1.24;
   }
   .hero-sub { font-size: 15.5px; margin-bottom: 16px; }
-  .hero-trust { margin-bottom: 22px; padding: 7px 13px; font-size: 13.5px; }
+  .hero-trust { margin-bottom: 0; padding: 7px 13px; font-size: 13.5px; }
   .hero-actions { gap: 10px; }
   .hero-actions .btn { padding: 14px 22px; font-size: 15.5px; }
 
@@ -3633,7 +3633,7 @@ button:focus-visible {
   .hero-slide[data-slide="2"] img { object-position: 50% 50%; }
   .hero-slide[data-slide="3"] img { object-position: center top; }
   .hero-visual::before {
-    background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.86) 12%, rgba(251, 245, 238, 0) 48%);
+    background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 245, 238, 0.72) 6%, rgba(251, 245, 238, 0) 18%);
   }
   .hero-visual::after {
     background: linear-gradient(180deg, rgba(251, 245, 238, 0) 76%, var(--cream) 100%);
