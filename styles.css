@@ -533,30 +533,8 @@ button.hero-dot:focus-visible {
 .quick-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(26, 25, 24, 0.22); }
 .quick-card:active { transform: translateY(1px); }
 
-.quick-book {
-  display: flex;
-  width: 100%;
-  margin-top: 18px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: var(--red);
-  color: #fff;
-  font-size: clamp(17px, 2vw, 19px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  box-shadow: 0 12px 26px rgba(198, 32, 56, 0.28);
-}
-.quick-book:hover { background: var(--red-dark); }
-.quick-book-n {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1.25em;
-  font-weight: 900;
-  letter-spacing: 0;
-  line-height: 1;
-}
-
 .quick-links {
-  margin-top: 16px;
+  margin-top: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1285,11 +1263,21 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- 메뉴 상세 모달: 4탭 + 하단 고정 액션 바 ---------- */
 
+/* 상단 고정 섹션 바로가기 바 (탭 숨김 대신 4개 섹션으로 부드럽게 스크롤 이동) */
+.menu-jump {
+  position: sticky;
+  /* 스크롤 컨테이너 위쪽 패딩(24px)만큼 위로 당겨 모달 상단에 딱 붙게 함(위로 지나가는 내용이 비쳐 보이지 않도록) */
+  top: -24px;
+  z-index: 7;
+  margin: 14px -26px 0;
+  padding: 10px 26px 12px;
+  background: var(--cream);
+  box-shadow: 0 6px 14px rgba(26, 25, 24, 0.06);
+}
 .menu-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  margin-top: 14px;
   padding: 4px;
   background: #fff;
   border: 1px solid var(--line);
@@ -1298,6 +1286,9 @@ body.modal-open { overflow: hidden; }
 .menu-tab {
   appearance: none;
   -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
   padding: 10px 4px;
@@ -1308,15 +1299,42 @@ body.modal-open { overflow: hidden; }
   letter-spacing: -0.02em;
   line-height: 1.3;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .menu-tab:hover { color: var(--ink); }
 .menu-tab.is-active,
-.menu-tab[aria-selected="true"] { background: var(--red); color: #fff; }
+.menu-tab[aria-selected="true"],
+.menu-tab[aria-current="true"] { background: var(--red); color: #fff; }
 
-.tab-panel { margin-top: 14px; }
+/* 연속 스크롤 섹션: 관리·비용 → 전후 사진 → 관리 영상 → 관리 후기 */
+.tab-panel { margin-top: 20px; scroll-margin-top: 64px; }
 .tab-panel[hidden] { display: none; }
+.tab-panel + .tab-panel {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.menu-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.menu-section-title::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--red);
+}
 
 .modal-cost-sub {
   margin-top: 2px;
@@ -1386,6 +1404,7 @@ body.modal-open { overflow: hidden; }
   border-radius: 18px;
   text-align: left;
   color: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
@@ -1401,7 +1420,9 @@ body.modal-open { overflow: hidden; }
   background: #7B142B;
 }
 .mv-card.is-clip .mv-thumb { aspect-ratio: 9 / 16; }
-.mv-card.is-youtube .mv-thumb { aspect-ratio: 1 / 1; }
+/* 유튜브 썸네일(1080 × 1080 정사각형)은 잘리지 않게 1:1 그대로, 카드 안에서 크게 보여줍니다 */
+.mv-card.is-youtube .mv-thumb { width: 124px; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: 0 6px 16px rgba(26, 25, 24, 0.12); }
+.mv-card.is-youtube .mv-thumb img { object-fit: contain; }
 .mv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mv-body {
   flex: 1 1 auto;
@@ -1442,6 +1463,39 @@ body.modal-open { overflow: hidden; }
   line-height: 1.4;
 }
 .mv-cta-icon { font-size: 10px; line-height: 1; }
+/* 유튜브 카드: "YouTube에서 보기 ↗" 빨간 배지로 클립 카드와 명확히 구분 */
+.mv-card.is-youtube .mv-cta {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #FF0000;
+  color: #fff;
+  font-size: 12.5px;
+}
+.mv-card.is-youtube .mv-cta-ext { font-size: 12px; line-height: 1; font-weight: 700; }
+.mv-cta-ext { font-size: 12px; line-height: 1; }
+
+/* 영상이 없는 메뉴: 원주점 공식 YouTube 채널로 바로 연결 */
+.mv-empty-yt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #FF0000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.mv-empty-yt:hover { background: #D90000; }
+.mv-empty-yt .mv-cta-icon { font-size: 10px; }
 .mv-empty,
 .rv-empty {
   padding: 20px 18px;
@@ -3160,7 +3214,6 @@ a.media-card:focus-visible .media-title { color: var(--red); }
   gap: 8px;
   min-width: 0;
 }
-.contact-bar-quick { margin-top: 10px; }
 .contact-bar-drawer { margin-top: 2px; gap: 6px; }
 .contact-bar-sticky { gap: 8px; }
 .contact-bar-visit { width: 100%; max-width: 470px; gap: 8px; }
@@ -3214,10 +3267,6 @@ a.media-card:focus-visible .media-title { color: var(--red); }
 .icon-btn-tel:hover { background: #1A1918; }
 .icon-btn-sms { background: #fff; color: var(--ink); border-color: #DCD3C9; }
 .icon-btn-sms:hover { border-color: var(--ink); }
-
-@media (min-width: 821px) {
-  .contact-bar-quick { max-width: 620px; margin-left: auto; margin-right: auto; }
-}
 
 /* 네이버 톡톡 연결 준비 중 안내 토스트 */
 .toast {
@@ -3364,8 +3413,7 @@ button:focus-visible {
   .quick-sub { margin-top: 8px; font-size: 15px; }
   .quick-grid { margin-top: 16px; gap: 10px; }
   .quick-card { border-radius: 12px; box-shadow: 0 5px 12px rgba(26, 25, 24, 0.16); }
-  .quick-book { margin-top: 14px; padding: 15px 16px; border-radius: 14px; font-size: 17px; }
-  .quick-links { margin-top: 12px; font-size: 14.5px; gap: 10px; }
+  .quick-links { margin-top: 16px; font-size: 14.5px; gap: 10px; }
 
   /* 모달 가격표: 모바일 컴팩트 */
   .modal-price { margin-top: 10px; padding: 12px 14px 11px; border-radius: 16px; }
@@ -3469,12 +3517,17 @@ button:focus-visible {
   .photo-modal-scroll { padding: 18px 16px 14px; }
   .photo-modal-sticky { grid-template-columns: 1fr; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
   .sticky-book { min-height: 46px; padding: 9px 14px; font-size: 15px; }
-  .menu-tabs { margin-top: 12px; }
+  .menu-jump { margin: 12px -16px 0; padding: 8px 16px 10px; top: -18px; }
   .menu-tab { padding: 9px 2px; font-size: 13px; }
-  .tab-panel { margin-top: 12px; }
+  .tab-panel { margin-top: 16px; scroll-margin-top: 56px; }
+  .tab-panel + .tab-panel { margin-top: 18px; padding-top: 18px; }
+  .menu-section-title { font-size: 15.5px; margin-bottom: 8px; }
+  .menu-section-title::before { height: 14px; }
   .modal-cost-sub { font-size: 14.5px; }
   .mv-card { gap: 12px; padding: 10px; border-radius: 16px; }
   .mv-thumb { width: 88px; border-radius: 10px; }
+  .mv-card.is-youtube .mv-thumb { width: 100px; border-radius: 12px; }
+  .mv-card.is-youtube .mv-cta { padding: 7px 11px; font-size: 12px; }
   .mv-title { font-size: 14.5px; }
   .mv-desc { font-size: 12.5px; }
   .mv-empty, .rv-empty { padding: 16px 14px; border-radius: 16px; font-size: 13.5px; }
@@ -3618,7 +3671,6 @@ button:focus-visible {
 
   /* 상담 아이콘 버튼: 390px에서도 4열 한 줄 */
   .contact-bar { gap: 6px; }
-  .contact-bar-quick { margin-top: 8px; gap: 6px; }
   .icon-btn { min-height: 54px; padding: 7px 2px 6px; border-radius: 12px; font-size: 12px; gap: 3px; }
   .icon-btn-ico { width: 20px; height: 20px; }
   .toast { bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 13.5px; padding: 11px 16px; }

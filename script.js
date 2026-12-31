@@ -194,9 +194,10 @@
         type: "youtube",
         badge: "유튜브 · 자세히 보는 관리 과정",
         title: "두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장",
-        desc: "가로형 영상 · 버튼을 누르면 팝업에서 재생됩니다.",
+        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
         id: "YdAK-aTxZfA",
-        thumb: "assets/media/yt-02.jpg"
+        thumb: "assets/media/yt-02.jpg",
+        thumbAlt: "두꺼워진 발톱 스케일링 YouTube 영상 썸네일 (레푸스 원주점)"
       }
     ],
     callus: [
@@ -204,9 +205,10 @@
         type: "youtube",
         badge: "유튜브 · 자세히 보는 관리 과정",
         title: "쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장",
-        desc: "가로형 영상 · 버튼을 누르면 팝업에서 재생됩니다.",
+        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
         id: "x5QsRCDQsYM",
-        thumb: "assets/media/yt-01.jpg"
+        thumb: "assets/media/yt-01.jpg",
+        thumbAlt: "쩍쩍 갈라진 발바닥 각질 YouTube 영상 썸네일 (레푸스 원주점)"
       }
     ],
     insole: []
@@ -310,13 +312,18 @@
   var photoDesc = photoModal ? document.getElementById("photo-modal-desc") : null;
   var photoTrigger = null;
 
-  var menuTabs = photoModal ? Array.prototype.slice.call(photoModal.querySelectorAll("[data-menu-tab]")) : [];
+  /* 4개 섹션을 탭 숨김 없이 세로로 연속 스크롤: 상단 바로가기 바는 해당 섹션으로 부드럽게 이동,
+     스크롤 위치에 따라 현재 보고 있는 섹션을 바로가기 바에 강조 표시합니다. */
+  var menuTabs = photoModal ? Array.prototype.slice.call(photoModal.querySelectorAll("[data-menu-jump]")) : [];
   var menuPanels = {
     cost: document.getElementById("menu-panel-cost"),
     photo: document.getElementById("menu-panel-photo"),
     video: document.getElementById("menu-panel-video"),
     review: document.getElementById("menu-panel-review")
   };
+  var menuOrder = ["cost", "photo", "video", "review"];
+  var menuActive = "cost";
+  var menuSpyTimer = null;
 
   var modalCostSub = document.getElementById("modal-cost-sub");
   var modalPrice = document.getElementById("modal-price");
@@ -328,37 +335,59 @@
   var modalVideos = document.getElementById("modal-videos");
   var modalReviews = document.getElementById("modal-reviews");
 
-  function setMenuTab(name, focusTab) {
+  function setMenuActive(name) {
+    menuActive = name;
     menuTabs.forEach(function (tab) {
-      var on = tab.getAttribute("data-menu-tab") === name;
+      var on = tab.getAttribute("data-menu-jump") === name;
       tab.classList.toggle("is-active", on);
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-      tab.tabIndex = on ? 0 : -1;
-      if (on && focusTab) tab.focus();
+      if (on) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
     });
-    Object.keys(menuPanels).forEach(function (k) {
-      var panel = menuPanels[k];
-      if (panel) panel.hidden = k !== name;
-    });
-    if (photoScroll) photoScroll.scrollTop = 0;
   }
 
-  menuTabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () {
-      setMenuTab(tab.getAttribute("data-menu-tab"));
+  function menuJumpOffset() {
+    var jump = photoModal ? photoModal.querySelector(".menu-jump") : null;
+    return (jump ? jump.offsetHeight : 0) + 6;
+  }
+
+  function jumpToMenuSection(name, smooth) {
+    var panel = menuPanels[name];
+    if (!panel || !photoScroll) return;
+    var top = panel.getBoundingClientRect().top - photoScroll.getBoundingClientRect().top + photoScroll.scrollTop - menuJumpOffset();
+    setMenuActive(name);
+    photoScroll.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+  }
+
+  function updateMenuSpy() {
+    if (!photoScroll || !menuTabs.length) return;
+    var line = menuJumpOffset() + 18;
+    var scrollRect = photoScroll.getBoundingClientRect();
+    var cur = menuOrder[0];
+    menuOrder.forEach(function (k) {
+      var p = menuPanels[k];
+      if (!p) return;
+      if (p.getBoundingClientRect().top - scrollRect.top <= line) cur = k;
     });
-    tab.addEventListener("keydown", function (e) {
-      var idx = i;
-      if (e.key === "ArrowRight") idx = (i + 1) % menuTabs.length;
-      else if (e.key === "ArrowLeft") idx = (i - 1 + menuTabs.length) % menuTabs.length;
-      else if (e.key === "Home") idx = 0;
-      else if (e.key === "End") idx = menuTabs.length - 1;
-      else return;
+    /* 맨 아래까지 내리면 마지막 섹션(관리 후기)을 현재 섹션으로 */
+    if (photoScroll.scrollTop + photoScroll.clientHeight >= photoScroll.scrollHeight - 4) {
+      cur = menuOrder[menuOrder.length - 1];
+    }
+    if (cur !== menuActive) setMenuActive(cur);
+  }
+
+  menuTabs.forEach(function (tab) {
+    tab.addEventListener("click", function (e) {
       e.preventDefault();
-      e.stopPropagation();
-      setMenuTab(menuTabs[idx].getAttribute("data-menu-tab"), true);
+      jumpToMenuSection(tab.getAttribute("data-menu-jump"), true);
     });
   });
+
+  if (photoScroll) {
+    photoScroll.addEventListener("scroll", function () {
+      window.clearTimeout(menuSpyTimer);
+      menuSpyTimer = window.setTimeout(updateMenuSpy, 70);
+    }, { passive: true });
+  }
 
   /* 탭 1: 선택한 메뉴의 가격표 (기존 관리 프로그램·가격 문구 그대로) */
   function renderModalPrice(menu) {
@@ -421,7 +450,8 @@
     }
   }
 
-  /* 탭 3: 관리 영상 */
+  /* 섹션 3: 관리 영상 — 세로형 클립(case-01/02.mp4)은 #recordModal 재생,
+     유튜브 영상은 실제 썸네일과 함께 youtu.be 새 창으로 바로 연결합니다. */
   function renderMenuVideos(key) {
     if (!modalVideos) return;
     modalVideos.innerHTML = "";
@@ -432,14 +462,18 @@
       var et = document.createElement("strong");
       et.textContent = "영상 준비 중입니다.";
       var ep = document.createElement("p");
-      ep.textContent = "더 많은 관리 과정은 유튜브·블로그에서 보실 수 있어요. 궁금한 점은 네이버 플레이스나 카카오톡 상담으로 문의해 주세요.";
+      ep.textContent = "이 메뉴의 관리 영상은 아직 준비 중입니다. 더 많은 관리 과정은 레푸스 원주점 공식 YouTube 채널에서 먼저 보실 수 있어요.";
+      var yt = document.createElement("a");
+      yt.className = "mv-empty-yt";
+      yt.href = WONJU_LINKS.youtube;
+      yt.target = "_blank";
+      yt.rel = "noopener";
+      yt.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> 원주점 공식 YouTube 채널 바로가기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
       var links = document.createElement("div");
       links.className = "mv-empty-links";
       [
-        ["유튜브 채널 보기", WONJU_LINKS.youtube],
         ["블로그 보기", WONJU_LINKS.blog],
-        ["네이버 플레이스 보기", WONJU_LINKS.place],
-        ["카카오톡 상담", WONJU_LINKS.kakao]
+        ["네이버 플레이스 보기", WONJU_LINKS.place]
       ].forEach(function (pair) {
         var a = document.createElement("a");
         a.href = pair[1];
@@ -450,22 +484,32 @@
       });
       empty.appendChild(et);
       empty.appendChild(ep);
+      empty.appendChild(yt);
       empty.appendChild(links);
       modalVideos.appendChild(empty);
       return;
     }
 
     items.forEach(function (item) {
-      var btn = document.createElement("button");
-      btn.type = "button";
       var isClip = item.type === "clip";
-      btn.className = "mv-card " + (isClip ? "is-clip" : "is-youtube");
+      var card;
+      if (isClip) {
+        card = document.createElement("button");
+        card.type = "button";
+      } else {
+        /* 유튜브 카드: 새 창으로 YouTube 바로 열기 */
+        card = document.createElement("a");
+        card.href = "https://youtu.be/" + item.id;
+        card.target = "_blank";
+        card.rel = "noopener";
+      }
+      card.className = "mv-card " + (isClip ? "is-clip" : "is-youtube");
 
       var thumb = document.createElement("span");
       thumb.className = "mv-thumb";
       var img = document.createElement("img");
       img.src = isClip ? item.poster : item.thumb;
-      img.alt = item.title;
+      img.alt = isClip ? item.title : (item.thumbAlt || item.title);
       img.loading = "lazy";
       img.decoding = "async";
       thumb.appendChild(img);
@@ -483,33 +527,33 @@
       desc.textContent = item.desc;
       var cta = document.createElement("span");
       cta.className = "mv-cta";
-      cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> " + (isClip ? "영상 보기" : "YouTube에서 재생");
+      if (isClip) {
+        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> 영상 보기";
+      } else {
+        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> YouTube에서 보기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
+      }
 
       body.appendChild(badge);
       body.appendChild(title);
       body.appendChild(desc);
       body.appendChild(cta);
-      btn.appendChild(thumb);
-      btn.appendChild(body);
+      card.appendChild(thumb);
+      card.appendChild(body);
 
       if (isClip) {
-        btn.setAttribute("data-record-src", item.src);
-        btn.setAttribute("data-record-poster", item.poster);
-        btn.setAttribute("data-record-title", item.recordTitle);
-        btn.setAttribute("data-record-desc", item.recordDesc);
-        btn.setAttribute("aria-label", item.title + " 영상 재생");
-        btn.addEventListener("click", function () {
-          openRecordModal(btn);
+        card.setAttribute("data-record-src", item.src);
+        card.setAttribute("data-record-poster", item.poster);
+        card.setAttribute("data-record-title", item.recordTitle);
+        card.setAttribute("data-record-desc", item.recordDesc);
+        card.setAttribute("aria-label", item.title + " 영상 재생");
+        card.addEventListener("click", function () {
+          openRecordModal(card);
         });
       } else {
-        btn.setAttribute("data-video-embed", item.id);
-        btn.setAttribute("data-video-title", item.title);
-        btn.setAttribute("aria-label", "영상 재생: " + item.title);
-        btn.addEventListener("click", function () {
-          openVideoModal(item.id, item.title, btn);
-        });
+        card.setAttribute("data-youtube-id", item.id);
+        card.setAttribute("aria-label", item.title + " — YouTube에서 보기 (새 창)");
       }
-      modalVideos.appendChild(btn);
+      modalVideos.appendChild(card);
     });
   }
 
@@ -733,10 +777,10 @@
       loadBaImage("after", menu);
     }
 
-    setMenuTab("cost");
     photoModal.hidden = false;
     document.body.classList.add("modal-open");
     if (photoScroll) photoScroll.scrollTop = 0;
+    setMenuActive("cost");
     if (photoDialog) photoDialog.focus();
   }
 
@@ -805,8 +849,8 @@
         closePhotoModal();
         return;
       }
-      var photoTabVisible = menuPanels.photo && !menuPanels.photo.hidden;
-      if (photoTabVisible && caseState.menu && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      var photoSectionInView = !!menuPanels.photo && menuActive === "photo";
+      if (photoSectionInView && caseState.menu && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         e.preventDefault();
         showCase(caseState.index + (e.key === "ArrowRight" ? 1 : -1));
         return;
