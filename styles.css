@@ -2452,19 +2452,23 @@ body.modal-open { overflow: hidden; }
   }
   .step.step-card {
     flex-direction: row;
-    align-items: stretch;
+    align-items: center;
     border-radius: 16px;
   }
+  /* 사진은 본문이 길어져도 늘어나지 않게 정사각형을 카드 세로 가운데에 고정 */
   .step-media {
-    flex: 0 0 116px;
-    aspect-ratio: auto;
-    min-height: 116px;
+    flex: 0 0 112px;
+    aspect-ratio: 1 / 1;
+    align-self: center;
+    min-height: 0;
+    margin-left: 10px;
+    border-radius: 12px;
   }
   .step-badge {
     top: 8px;
     left: 8px;
-    padding: 4px 8px;
-    font-size: 10px;
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
   .step-body {
     flex: 1 1 auto;
@@ -2472,15 +2476,15 @@ body.modal-open { overflow: hidden; }
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 14px 14px 14px 13px;
+    padding: 13px 14px 13px 12px;
   }
   .step.step-card h3 {
-    font-size: 15.5px;
+    font-size: 18px;
     margin-bottom: 5px;
   }
   .step.step-card p {
-    font-size: 12.8px;
-    line-height: 1.5;
+    font-size: 14.5px;
+    line-height: 1.55;
   }
 }
 .step {
@@ -3994,18 +3998,23 @@ button:focus-visible {
   html { scroll-padding-top: 76px; }
 
   .section { padding: 64px 20px; }
+  .section h2 { font-size: 31px; }
+  .section-desc { font-size: 16px; line-height: 1.7; }
 
   .site-header-inner { padding: 0 20px; height: 62px; }
-  .brand { font-size: 17.5px; gap: 8px; }
-  .brand-sep { height: 16px; }
+  .brand { font-size: 19px; gap: 8px; }
+  .brand-sep { height: 17px; }
   .desktop-nav { display: none; }
   .menu-btn {
     display: inline-flex;
     align-items: center;
-    padding: 8px 15px;
-    font-size: 14.5px;
+    padding: 9px 16px;
+    font-size: 15.5px;
     border-radius: 11px;
   }
+  .menu-panel > a strong { font-size: 17px; }
+  .menu-panel > a span { font-size: 14px; }
+  .menu-panel-cta .btn { font-size: 15.5px; }
   .menu-panel {
     left: 16px;
     right: 16px;
@@ -4025,16 +4034,16 @@ button:focus-visible {
     padding: 36px 24px 12px;
     display: block;
   }
-  .hero .eyebrow { font-size: 14px; }
+  .hero .eyebrow { font-size: 15px; }
   .hero h1 {
     margin: 16px 0 16px;
-    font-size: clamp(24px, 6.6vw, 30px);
-    line-height: 1.24;
+    font-size: clamp(27px, 7.6vw, 33px);
+    line-height: 1.22;
   }
-  .hero-sub { font-size: 15.5px; margin-bottom: 4px; }
-  .hero-trust { margin-bottom: 0; padding: 7px 13px; font-size: 13.5px; }
+  .hero-sub { font-size: 16.5px; margin-bottom: 4px; }
+  .hero-trust { margin-bottom: 0; padding: 7px 13px; font-size: 14.5px; }
   .hero-actions { gap: 10px; }
-  .hero-actions .btn { padding: 14px 22px; font-size: 15.5px; }
+  .hero-actions .btn { padding: 15px 22px; font-size: 16.5px; }
 
   .hero-visual {
     position: relative;
@@ -4067,18 +4076,21 @@ button:focus-visible {
 
   /* 어디가 불편하세요? 2×2 빠른 메뉴 (모바일에서도 2×2 유지) */
   .section.quick-section { padding: 30px 16px 34px; }
-  .quick-head h2 { font-size: 30px; }
+  .quick-head h2 { font-size: 32px; }
   .quick-sub { margin-top: 8px; font-size: 15px; }
   .quick-grid { margin-top: 16px; gap: 10px; }
   .quick-card { border-radius: 14px; box-shadow: 0 4px 0 rgba(155, 29, 44, 0.12), 0 8px 16px rgba(26, 25, 24, 0.12); }
-  .quick-links { margin-top: 16px; font-size: 14.5px; gap: 10px; }
+  .quick-card-cta { padding: 10px 4px; font-size: clamp(12.8px, 3.6vw, 14px); gap: 3px; }
+  .quick-cta-arrow { width: 19px; height: 19px; font-size: 11.5px; }
+  .quick-links { margin-top: 16px; font-size: 15.5px; gap: 10px; }
 
   /* 모달 가격표: 모바일 컴팩트 */
   .modal-price { margin-top: 10px; padding: 12px 14px 11px; border-radius: 16px; }
-  .modal-price-title { font-size: 15.5px; }
-  .modal-price .price-row { padding: 6px 0; font-size: 13.5px; }
-  .modal-price .price-val { font-size: 14.5px; }
-  .modal-price .price-note { margin-top: 7px; font-size: 12px; line-height: 1.55; }
+  .modal-price-title { font-size: 17px; }
+  .modal-price-unit { font-size: 12.5px; }
+  .modal-price .price-row { padding: 7px 0; font-size: 15px; }
+  .modal-price .price-val { font-size: 16px; }
+  .modal-price .price-note { margin-top: 7px; font-size: 13px; line-height: 1.6; }
 
   /* 내성발톱 교정기 카드 가격표: 모바일 컴팩트 (사진 78px · 설명 3줄 안에) */
   .modal-price.is-braces { padding-left: 10px; padding-right: 10px; }
@@ -4086,11 +4098,11 @@ button:focus-visible {
   .brace-card { gap: 8px; padding: 7px 8px 7px 7px; border-radius: 13px; }
   .brace-thumb { width: 78px; height: 78px; border-radius: 12px; }
   .brace-name,
-  .brace-price { font-size: 14px; }
-  .brace-subprice { font-size: 11px; }
-  .brace-desc { margin-top: 3px; font-size: 12px; line-height: 1.45; }
-  .modal-price.is-braces .price-note.brace-note { margin-top: 9px; padding-top: 8px; font-size: 11.5px; line-height: 1.5; }
-  .brace-note strong { font-size: 12.5px; }
+  .brace-price { font-size: 15.5px; }
+  .brace-subprice { font-size: 12px; }
+  .brace-desc { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
+  .modal-price.is-braces .price-note.brace-note { margin-top: 9px; padding-top: 8px; font-size: 13px; line-height: 1.55; }
+  .brace-note strong { font-size: 14px; }
   .brace-lightbox { padding: 16px; }
   .brace-lightbox-dialog { padding: 14px 16px 16px; border-radius: 20px; }
   /* 요약 바: 3열 유지, 컴팩트하게 */
@@ -4187,57 +4199,74 @@ button:focus-visible {
   }
   .photo-modal-scroll { padding: 18px 16px 14px; }
   .photo-modal-sticky { grid-template-columns: 1fr; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
-  .sticky-book { min-height: 46px; padding: 9px 14px; font-size: 15px; }
+  .sticky-book { min-height: 48px; padding: 10px 14px; font-size: 16.5px; }
   .menu-jump { margin: 12px -16px 0; padding: 8px 16px 10px; top: -18px; }
-  .menu-tab { padding: 9px 2px; font-size: 13px; }
+  .menu-tab { padding: 10px 2px; font-size: 14px; }
   .tab-panel { margin-top: 16px; scroll-margin-top: 56px; }
   .tab-panel + .tab-panel { margin-top: 18px; padding-top: 18px; }
-  .menu-section-title { font-size: 20px; margin-bottom: 10px; }
-  .menu-section-title::before { width: 5px; height: 18px; }
-  .modal-cost-sub { font-size: 14.5px; }
+  .menu-section-title { font-size: 21px; margin-bottom: 10px; }
+  .menu-section-title::before { width: 5px; height: 19px; }
+  .modal-cost-sub { font-size: 16px; }
+  .modal-cost-notice { font-size: 13.5px; }
   .mv-card { gap: 12px; padding: 10px; border-radius: 16px; }
   .mv-thumb { width: 88px; border-radius: 10px; }
   .mv-card.is-youtube .mv-thumb { width: 100%; border-radius: 12px; }
-  .mv-card.is-youtube .mv-cta { width: 100%; justify-content: center; padding: 11px 14px; font-size: 13px; }
-  .mv-title { font-size: 14.5px; }
-  .mv-desc { font-size: 12.5px; }
-  .mv-empty, .rv-empty { padding: 16px 14px; border-radius: 16px; font-size: 13.5px; }
+  .mv-card.is-youtube .mv-cta { width: 100%; justify-content: center; padding: 11px 14px; font-size: 14.5px; }
+  .mv-title { font-size: 16px; }
+  .mv-desc { font-size: 14px; }
+  .mv-cta { font-size: 15px; }
+  .mv-cta-icon { font-size: 11px; }
+  .mv-cta-ext { font-size: 13px; }
+  .mv-empty, .rv-empty { padding: 16px 14px; border-radius: 16px; font-size: 15px; }
+  .rv-heading { font-size: 18.5px; }
+  .rv-sub { font-size: 14px; }
   .rv-blog { gap: 12px; padding: 10px; border-radius: 16px; }
   .rv-blog-thumb { width: 80px; border-radius: 10px; }
-  .rv-blog-title { font-size: 14px; }
-  .rv-quote { padding: 13px 13px 12px; border-radius: 13px; }
-  .rv-quote-text { font-size: 14px; line-height: 1.6; }
-  .rv-quote-meta { font-size: 11.5px; }
-  .rv-quote-tag { font-size: 11px; padding: 3px 7px; }
-  .rv-naver-banner { padding: 12px 12px; border-radius: 14px; gap: 10px; }
-  .rv-naver-body strong { font-size: 14.5px; }
-  .rv-naver-body small { font-size: 11px; }
-  .rv-naver-logo { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; }
+  .rv-blog-title { font-size: 15.5px; }
+  .rv-blog-link { font-size: 14px; }
+  .rv-quote { padding: 14px 14px 13px; border-radius: 13px; }
+  .rv-quote-text { font-size: 15.5px; line-height: 1.7; }
+  .rv-quote-meta { font-size: 13px; }
+  .rv-quote-stars { font-size: 14px; }
+  .rv-quote-score { font-size: 13.5px; }
+  .rv-quote-tag { font-size: 12.5px; padding: 4px 8px; }
+  .rv-naver-banner { padding: 13px 13px; border-radius: 14px; gap: 11px; }
+  .rv-naver-body strong { font-size: 16px; }
+  .rv-naver-body small { font-size: 12.5px; }
+  .rv-naver-logo { width: 38px; height: 38px; border-radius: 11px; font-size: 20px; }
+  .rv-naver-arrow { width: 32px; height: 32px; font-size: 15px; }
+  .rv-brand-icon { width: 40px; height: 40px; }
+  .rv-brand-label { font-size: 14.5px; }
+  .rv-brand-sub { font-size: 12px; }
   .senior-modal-sticky { grid-template-columns: 1fr; }
+  .senior-modal-desc { font-size: 15.5px; }
+  .senior-modal-note { font-size: 14px; }
   .senior-cases { margin-top: 14px; }
-  .senior-cases-title { font-size: 15px; }
+  .senior-cases-title { font-size: 17px; }
   .senior-case { margin-top: 10px; padding: 8px 8px 0; border-radius: 16px; }
   .senior-case + .senior-case { margin-top: 10px; }
-  .senior-case-name { font-size: 12px; padding: 3px 10px; }
-  .senior-case-cap { margin: 8px -8px 0; font-size: 12px; }
+  .senior-case-name { font-size: 13px; padding: 4px 11px; }
+  .senior-case-cap { margin: 8px -8px 0; font-size: 13.5px; }
   .senior-case-cap span { padding: 9px 4px 10px; gap: 4px; }
-  .senior-case-cap em { font-size: 10.5px; }
-  .senior-cases-note { margin-top: 10px; font-size: 12px; }
-  .senior-modal .detail-row { flex-direction: column; gap: 2px; padding: 10px 0; }
-  .senior-modal .detail-row dt { flex: none; color: var(--muted); font-size: 12.5px; }
+  .senior-case-cap em { font-size: 11.5px; }
+  .senior-cases-note { margin-top: 10px; font-size: 13.5px; }
+  .senior-modal .detail-row { flex-direction: column; gap: 2px; padding: 11px 0; font-size: 15.5px; }
+  .senior-modal .detail-row dt { flex: none; color: var(--muted); font-size: 13.5px; }
   .senior-card-section { padding: 34px 16px; }
   .senior-card { grid-template-columns: 1fr; border-radius: 20px; }
   .senior-card-media { aspect-ratio: auto; padding: 14px 14px 0; }
   .senior-card-media img { border-radius: 14px; }
   .senior-card-body { padding: 20px 18px 22px; }
-  .senior-card-body h2 { font-size: 20px; }
-  .senior-card-sub { font-size: 15px; }
-  .senior-card-checks { margin-top: 12px; gap: 6px; }
-  .senior-card-checks li { font-size: 14px; }
-  .senior-check { width: 18px; height: 18px; font-size: 10.5px; }
-  .senior-card-btn { width: 100%; margin-top: 16px; padding: 14px 18px; font-size: 15.5px; }
+  .senior-card-body h2 { font-size: 22px; }
+  .senior-card-sub { font-size: 16px; }
+  .senior-card-checks { margin-top: 12px; gap: 7px; }
+  .senior-card-checks li { font-size: 15.5px; }
+  .senior-check { width: 19px; height: 19px; font-size: 11.5px; }
+  .senior-card-btn { width: 100%; margin-top: 16px; padding: 15px 18px; font-size: 16.5px; }
   .photo-modal-close { width: 38px; height: 38px; }
-  .photo-modal-desc { font-size: 14px; }
+  .photo-modal-eyebrow { font-size: 13.5px; }
+  .photo-modal-title { font-size: 23.5px; }
+  .photo-modal-desc { font-size: 15.5px; }
   .ba-compare { gap: 10px; margin-top: 16px; }
   .ba-frame { border-radius: 16px; }
   .ba-placeholder { padding: 8px; gap: 6px; }
@@ -4248,13 +4277,14 @@ button:focus-visible {
   .case-gallery { margin-top: 14px; }
   .case-stage { max-width: none; }
   .case-frame { border-radius: 16px; padding: 8px 8px 0; }
-  .case-caption { margin: 8px -8px 0; font-size: 12px; }
+  .case-caption { margin: 8px -8px 0; font-size: 13.5px; }
   .case-caption span { padding: 9px 4px 10px; gap: 4px; }
-  .case-caption em { font-size: 10.5px; }
-  .case-caption-single { margin: 8px -8px 0; padding: 9px 4px 10px; font-size: 12px; }
+  .case-caption em { font-size: 11.5px; }
+  .case-caption-single { margin: 8px -8px 0; padding: 9px 4px 10px; font-size: 13.5px; }
   .case-counter-row { margin-top: 10px; gap: 14px; }
   .case-nav { width: 38px; height: 38px; font-size: 17px; }
-  .case-counter { margin-top: 0; font-size: 13.5px; }
+  .case-counter { margin-top: 0; font-size: 14.5px; }
+  .photo-modal-note { font-size: 14px; }
   .case-thumbs { gap: 5px; margin-top: 10px; }
   .case-thumb { width: 36px; height: 36px; border-radius: 8px; }
 
@@ -4270,14 +4300,16 @@ button:focus-visible {
   .space-view-arrow { width: 40px; height: 40px; font-size: 26px; }
   .space-view-prev { left: 8px; }
   .space-view-next { right: 8px; }
-  .space-view-count { left: 10px; bottom: 10px; padding: 5px 10px; font-size: 12px; }
-  .space-view-hint { right: 10px; bottom: 10px; padding: 5px 10px; font-size: 11.5px; }
-  .space-view-hint svg { width: 12px; height: 12px; }
+  .space-view-count { left: 10px; bottom: 10px; padding: 6px 11px; font-size: 13px; }
+  .space-view-hint { right: 10px; bottom: 10px; padding: 6px 11px; font-size: 12.5px; }
+  .space-view-hint svg { width: 13px; height: 13px; }
   .space-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
   .space-thumb { border-width: 2px; border-radius: 10px; }
   .space-thumb.is-active, .space-thumb[aria-current="true"] { box-shadow: 0 0 0 2px rgba(198, 32, 56, 0.16); }
 
   .about-video { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px; border-radius: 20px; }
+  .about-video-copy h3 { font-size: 22px; }
+  .about-video-desc { font-size: 16px; line-height: 1.7; }
   .about-video-player { max-width: 260px; }
 
   .shop-lightbox { padding: 0; align-items: flex-end; }
@@ -4288,7 +4320,7 @@ button:focus-visible {
     padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
   }
   .shop-lightbox-img { max-height: calc(100vh - 270px); border-radius: 14px; }
-  .shop-lightbox-caption { font-size: 14px; }
+  .shop-lightbox-caption { font-size: 15.5px; }
 
   .first-facts { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; }
   .first-facts li { padding: 13px 15px; border-radius: 14px; }
@@ -4296,15 +4328,15 @@ button:focus-visible {
   .first-actions { margin-top: 20px; }
   .first-notes { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
   .first-note { padding: 18px 18px 16px; border-radius: 16px; }
-  .first-note h3 { font-size: 16px; }
-  .first-note p { font-size: 14px; }
+  .first-note h3 { font-size: 18.5px; }
+  .first-note p { font-size: 15.5px; line-height: 1.72; }
   .first-note-comfort {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .comfort-copy h3 { font-size: 17.5px; }
-  .first-note p.comfort-lead { font-size: 15px; margin-top: 8px; }
-  .comfort-checks li { font-size: 13px; }
+  .comfort-copy h3 { font-size: 20px; }
+  .first-note p.comfort-lead { font-size: 16.5px; margin-top: 8px; }
+  .comfort-checks li { font-size: 14.5px; }
 
   .steps { margin-top: 30px; }
   .step { gap: 14px; padding: 22px 0; }
@@ -4313,8 +4345,10 @@ button:focus-visible {
   .step p { font-size: 15px; }
 
   .callout { padding: 20px; gap: 16px; border-radius: 16px; }
+  .callout-title { font-size: 19px; }
+  .callout-text { font-size: 16px; line-height: 1.7; }
   .callout-actions { width: 100%; flex-direction: column; }
-  .callout .btn { width: 100%; }
+  .callout .btn { width: 100%; font-size: 16px; }
 
   /* 유튜브·블로그: 모바일 2열 */
   .media-br { display: none; }
@@ -4346,23 +4380,36 @@ button:focus-visible {
   .review-text { font-size: 15px; }
 
   .faq-list { margin-top: 28px; }
-  .faq-btn { padding: 19px 0; }
+  .faq-btn { padding: 20px 0; }
+  .faq-label { font-size: 14.5px; }
+  .faq-q { font-size: 18px; }
+  .faq-a { font-size: 16px; }
+
+  .visit-address { font-size: 18px; }
+  .visit-address span { font-size: 16px; }
+  .visit-maplink { font-size: 16px; }
+  .info-block h3 { font-size: 18.5px; }
+  .info-block p { font-size: 16px; }
 
   .visit-actions { margin: 24px 0 32px; gap: 10px; }
-  .visit-actions .btn { padding: 14px 20px; font-size: 15px; }
+  .visit-actions .btn { padding: 15px 20px; font-size: 16.5px; }
   .visit-actions .visit-book { align-self: stretch; }
   .contact-bar-visit { max-width: none; }
 
   /* 상담 아이콘 버튼: 390px에서도 4열 한 줄 */
   .contact-bar { gap: 6px; }
-  .icon-btn { min-height: 54px; padding: 7px 2px 6px; border-radius: 12px; font-size: 12px; gap: 3px; }
-  .icon-btn-ico { width: 20px; height: 20px; }
-  .toast { bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 13.5px; padding: 11px 16px; }
+  .icon-btn { min-height: 56px; padding: 8px 2px 7px; border-radius: 12px; font-size: 13px; gap: 3px; }
+  .icon-btn-ico { width: 21px; height: 21px; }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 14.5px; padding: 12px 17px; }
   body.modal-open .toast { bottom: calc(168px + env(safe-area-inset-bottom)); }
 
   .site-footer { padding: 44px 20px 36px; }
-  .footer-info { grid-template-columns: 1fr; gap: 12px; }
+  .footer-info { grid-template-columns: 1fr; gap: 13px; font-size: 14.5px; }
   .footer-info .wide { grid-column: auto; }
+  .footer-info dt { font-size: 13.5px; }
+  .footer-links { font-size: 15px; }
+  .footer-note { font-size: 14px; }
+  .footer-copy { font-size: 13px; }
 
   /* 하단 고정 예약 버튼 */
   body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -4383,10 +4430,10 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 15px;
+    padding: 16px;
     background: var(--red);
     color: #fff;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     border-radius: 14px;
     text-decoration: none;
@@ -4395,7 +4442,6 @@ button:focus-visible {
 }
 
 @media (max-width: 380px) {
-  .hero h1 { font-size: 22px; }
   .summary-item strong { font-size: 12px; }
   .summary-item span, .summary-item a { font-size: 10.5px; }
   .media-title { font-size: 13px; }
