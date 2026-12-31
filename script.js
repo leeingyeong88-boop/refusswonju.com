@@ -81,6 +81,237 @@
     });
   }
 
+  /* ---------- 관리 전·후 사례 갤러리 모달 ----------
+     실제 사례 사진: assets/cases/{ingrown|scaling|callus|insole}-{01..}.jpg (count 장)
+     count가 0인 카테고리는 자리표시 카드(ba-compare)를 보여주고,
+     assets/ba-{카테고리}-before.jpg / -after.jpg 파일이 들어오면 자동 표시됩니다. */
+  var PHOTO_MENUS = {
+    ingrown: {
+      title: "내성발톱",
+      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 전·후 상태를 함께 살펴보세요.",
+      file: "ba-ingrown",
+      count: 8
+    },
+    scaling: {
+      title: "발톱 스케일링",
+      desc: "두꺼워지거나 표면이 고르지 않은 발톱을 정리한 전·후 모습입니다.",
+      file: "ba-scaling",
+      count: 6
+    },
+    callus: {
+      title: "발바닥 각질",
+      desc: "뒤꿈치 각질과 발바닥 굳은살을 상태에 맞게 정리한 전·후 모습입니다.",
+      file: "ba-callus",
+      count: 6
+    },
+    insole: {
+      title: "맞춤 인솔",
+      desc: "발 모양을 본떠 수작업으로 제작한 맞춤 인솔의 제작 과정과 적용 후 변화를 확인해 보세요.",
+      file: "ba-insole",
+      count: 2
+    }
+  };
+
+  var photoModal = document.getElementById("photo-modal");
+  var photoDialog = photoModal ? photoModal.querySelector(".photo-modal-dialog") : null;
+  var photoEyebrow = photoModal ? document.getElementById("photo-modal-eyebrow") : null;
+  var photoTitle = photoModal ? document.getElementById("photo-modal-title") : null;
+  var photoDesc = photoModal ? document.getElementById("photo-modal-desc") : null;
+  var photoTrigger = null;
+
+  var caseGallery = document.getElementById("case-gallery");
+  var caseImg = document.getElementById("case-img");
+  var casePrev = document.getElementById("case-prev");
+  var caseNext = document.getElementById("case-next");
+  var caseIndexEl = document.getElementById("case-index");
+  var caseTotalEl = document.getElementById("case-total");
+  var caseThumbs = document.getElementById("case-thumbs");
+  var baCompare = document.getElementById("ba-compare");
+
+  var caseState = { key: null, menu: null, index: 0 };
+
+  function caseSrc(key, i) {
+    var n = String(i + 1);
+    if (n.length < 2) n = "0" + n;
+    return "assets/cases/" + key + "-" + n + ".jpg";
+  }
+
+  function showCase(index) {
+    var menu = caseState.menu;
+    var key = caseState.key;
+    if (!menu || !menu.count || !key) return;
+    var total = menu.count;
+    var i = ((index % total) + total) % total;
+    caseState.index = i;
+
+    if (caseImg) {
+      caseImg.src = caseSrc(key, i);
+      var altLabel = key === "insole" ? "맞춤 인솔 제작 과정 및 사례 사진" : menu.title + " 관리 전·후 사진";
+      caseImg.alt = altLabel + " " + (i + 1) + " / " + total;
+    }
+    if (caseIndexEl) caseIndexEl.textContent = String(i + 1);
+    if (caseTotalEl) caseTotalEl.textContent = String(total);
+    if (caseThumbs) {
+      caseThumbs.querySelectorAll(".case-thumb").forEach(function (btn, idx) {
+        if (idx === i) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+    }
+
+    var pre = new Image();
+    pre.src = caseSrc(key, (i + 1) % total);
+  }
+
+  function buildCaseThumbs(key, menu) {
+    if (!caseThumbs) return;
+    caseThumbs.innerHTML = "";
+    for (var i = 0; i < menu.count; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-thumb";
+      b.setAttribute("aria-label", (i + 1) + "번째 사진 보기");
+      var im = document.createElement("img");
+      im.src = caseSrc(key, i);
+      im.alt = "";
+      im.loading = "lazy";
+      b.appendChild(im);
+      (function (idx) {
+        b.addEventListener("click", function () {
+          showCase(idx);
+        });
+      })(i);
+      caseThumbs.appendChild(b);
+    }
+  }
+
+  function loadBaImage(kind, menu) {
+    if (!photoModal) return;
+    var img = photoModal.querySelector('[data-ba-img="' + kind + '"]');
+    var placeholder = photoModal.querySelector('[data-ba-placeholder="' + kind + '"]');
+    if (!img || !placeholder) return;
+
+    img.hidden = true;
+    placeholder.hidden = false;
+    img.alt = menu.title + (kind === "before" ? " 관리 전 사진" : " 관리 후 사진");
+
+    img.onload = function () {
+      if (img.naturalWidth > 0) {
+        img.hidden = false;
+        placeholder.hidden = true;
+      }
+    };
+    img.onerror = function () {
+      img.hidden = true;
+      placeholder.hidden = false;
+    };
+
+    img.removeAttribute("src");
+    img.src = "assets/" + menu.file + "-" + kind + ".jpg";
+
+    if (img.complete && img.naturalWidth > 0) {
+      img.hidden = false;
+      placeholder.hidden = true;
+    }
+  }
+
+  function openPhotoModal(key, trigger) {
+    var menu = PHOTO_MENUS[key];
+    if (!menu || !photoModal) return;
+    photoTrigger = trigger || document.activeElement;
+    var isInsole = key === "insole";
+
+    /* 맞춤 인솔은 관리 전·후가 아닌 제작 과정·사례 모달로 보여줍니다 */
+    if (photoEyebrow) photoEyebrow.textContent = isInsole ? "맞춤 인솔" : "관리 전 · 관리 후";
+    if (photoTitle) photoTitle.textContent = isInsole ? "제작 과정 및 사례" : menu.title;
+    if (photoDesc) photoDesc.textContent = menu.desc;
+    if (caseGallery) caseGallery.classList.toggle("is-insole", isInsole);
+
+    if (menu.count > 0 && caseGallery) {
+      caseState.key = key;
+      caseState.menu = menu;
+      caseState.index = 0;
+      if (baCompare) baCompare.hidden = true;
+      caseGallery.hidden = false;
+      buildCaseThumbs(key, menu);
+      showCase(0);
+    } else {
+      caseState.key = null;
+      caseState.menu = null;
+      if (caseGallery) caseGallery.hidden = true;
+      if (baCompare) baCompare.hidden = false;
+      loadBaImage("before", menu);
+      loadBaImage("after", menu);
+    }
+
+    photoModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (photoDialog) {
+      photoDialog.scrollTop = 0;
+      photoDialog.focus();
+    }
+  }
+
+  function closePhotoModal() {
+    if (!photoModal || photoModal.hidden) return;
+    photoModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (photoTrigger && typeof photoTrigger.focus === "function") {
+      photoTrigger.focus();
+    }
+  }
+
+  if (photoModal) {
+    document.querySelectorAll("[data-photo]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openPhotoModal(btn.getAttribute("data-photo"), btn);
+      });
+    });
+
+    photoModal.querySelectorAll("[data-photo-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closePhotoModal();
+      });
+    });
+
+    if (casePrev) {
+      casePrev.addEventListener("click", function () {
+        showCase(caseState.index - 1);
+      });
+    }
+    if (caseNext) {
+      caseNext.addEventListener("click", function () {
+        showCase(caseState.index + 1);
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (photoModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePhotoModal();
+        return;
+      }
+      if (caseState.menu && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        showCase(caseState.index + (e.key === "ArrowRight" ? 1 : -1));
+        return;
+      }
+      if (e.key === "Tab" && photoDialog) {
+        var focusables = photoDialog.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === photoDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   /* ---------- 매장 사진 크게 보기 (라이트박스) ----------
      [data-lightbox="shop"] 요소를 모아 한 그룹으로 넘겨 봅니다. (data-key 가 같은 항목은 한 번만 담음) */
   var shopLightbox = document.getElementById("shop-lightbox");
