@@ -95,14 +95,36 @@
         title: "내성발톱 관리",
         unit: "발톱 1개 기준 · 기본 발톱 정리 포함",
         sub: "발톱이 살을 파고들어요",
-        rows: [
-          ["포도픽스", "80,000원"],
-          ["스트립", "90,000원"],
-          ["콤비패드", "100,000원"],
-          ["3TO 최초 관리(새 제품)", "160,000원"],
-          ["3TO 재관리", "90,000원"]
+        /* 내성발톱 모달 전용 카드형 가격표: 실제 부착 사진 + 이름 + 가격 + 작은 설명 */
+        braces: [
+          {
+            src: "assets/braces/podofix.jpg",
+            name: "포도픽스",
+            price: "80,000원",
+            desc: "발톱 표면에 패드를 붙이고 와이어로 부드럽게 당겨 주는 부착형 관리. 얇은 발톱이나 가볍게 말린 초기·유지 단계에 적합해요."
+          },
+          {
+            src: "assets/braces/podostripe.jpg",
+            name: "스트립",
+            price: "90,000원",
+            desc: "반창고처럼 얇고 티가 거의 안 나는 탄성 밴드형 관리. 발톱 모양에 유연하게 붙어 민감하거나 말린 발톱도 편안하게 관리해요."
+          },
+          {
+            src: "assets/braces/combiped.jpg",
+            name: "콤비패드",
+            price: "100,000원",
+            desc: "한쪽은 와이어로 걸고 반대쪽은 패드로 붙이는 결합형 관리. 한쪽만 유독 말린 발톱이나 조금 더 강한 지지력이 필요할 때 알맞아요."
+          },
+          {
+            src: "assets/braces/3to.jpg",
+            name: "3TO",
+            price: "최초 160,000원",
+            subprice: "재관리 90,000원|(새 제품 사용 시 160,000원)",
+            desc: "접착제 없이 양쪽 발톱 끝에 와이어를 걸어 당겨 주는 가장 강한 지지력의 맞춤 관리. 심하게 말리거나 두꺼운 발톱에 주로 안내해요."
+          }
         ],
-        note: "발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 3TO 최초 관리는 새 제품 기준 160,000원, 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
+        noteStrong: "모든 교정기는 고객님 발 상태에 맞춰서 들어갑니다.",
+        note: "발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
       }
     },
     scaling: {
@@ -476,24 +498,110 @@
     if (modalPriceTitle) modalPriceTitle.textContent = price.title;
     if (modalPriceUnit) modalPriceUnit.textContent = price.unit || "";
     if (modalPriceUnit) modalPriceUnit.hidden = !price.unit;
+    /* 내성발톱만 카드형 가격표(braces). 나머지 메뉴는 기존 행형 가격표 그대로 */
+    var isBraces = !!(price.braces && price.braces.length);
+    modalPrice.classList.toggle("is-braces", isBraces);
     if (modalPriceRows) {
       modalPriceRows.innerHTML = "";
-      (price.rows || []).forEach(function (row) {
-        var li = document.createElement("li");
-        li.className = "price-row";
-        var name = document.createElement("span");
-        name.className = "price-name";
-        name.textContent = row[0];
-        var val = document.createElement("span");
-        val.className = "price-val";
-        val.textContent = row[1];
-        li.appendChild(name);
-        li.appendChild(val);
-        modalPriceRows.appendChild(li);
-      });
+      if (isBraces) {
+        modalPriceRows.className = "price-rows brace-cards";
+        price.braces.forEach(function (brace) {
+          var li = document.createElement("li");
+          li.className = "brace-card";
+
+          var thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "brace-thumb";
+          thumb.setAttribute("aria-label", brace.name + " 부착 사진 크게 보기");
+          var thumbImg = document.createElement("img");
+          thumbImg.src = brace.src;
+          thumbImg.alt = "";
+          thumbImg.width = 360;
+          thumbImg.height = 360;
+          thumbImg.loading = "lazy";
+          thumbImg.decoding = "async";
+          thumb.appendChild(thumbImg);
+          thumb.addEventListener("click", function () {
+            openBraceLightbox(brace, thumb);
+          });
+
+          var body = document.createElement("div");
+          body.className = "brace-body";
+
+          var head = document.createElement("div");
+          head.className = "brace-head";
+          var name = document.createElement("span");
+          name.className = "brace-name";
+          name.textContent = brace.name;
+          var pricing = document.createElement("span");
+          pricing.className = "brace-pricing";
+          var val = document.createElement("span");
+          val.className = "brace-price";
+          val.textContent = brace.price;
+          pricing.appendChild(val);
+          if (brace.subprice) {
+            var sub = document.createElement("span");
+            sub.className = "brace-subprice";
+            /* "|" 로 나뉜 구간은 각각 한 덩어리로 두고, 자리가 좁을 때만 그 사이에서 줄을 바꿉니다. */
+            String(brace.subprice).split("|").forEach(function (part, idx) {
+              if (idx > 0) sub.appendChild(document.createTextNode(" "));
+              var partEl = document.createElement("span");
+              partEl.textContent = part;
+              sub.appendChild(partEl);
+            });
+            pricing.appendChild(sub);
+          }
+          head.appendChild(name);
+          head.appendChild(pricing);
+          body.appendChild(head);
+
+          var desc = document.createElement("p");
+          desc.className = "brace-desc";
+          desc.textContent = brace.desc;
+          body.appendChild(desc);
+
+          li.appendChild(thumb);
+          li.appendChild(body);
+          modalPriceRows.appendChild(li);
+        });
+      } else {
+        modalPriceRows.className = "price-rows";
+        (price.rows || []).forEach(function (row) {
+          var li = document.createElement("li");
+          li.className = "price-row";
+          var name = document.createElement("span");
+          name.className = "price-name";
+          name.textContent = row[0];
+          var val = document.createElement("span");
+          val.className = "price-val";
+          val.textContent = row[1];
+          li.appendChild(name);
+          li.appendChild(val);
+          modalPriceRows.appendChild(li);
+        });
+      }
     }
-    if (modalPriceNote) modalPriceNote.textContent = price.note || "";
-    if (modalPriceNote) modalPriceNote.hidden = !price.note;
+    if (modalPriceNote) {
+      if (isBraces) {
+        modalPriceNote.className = "price-note brace-note";
+        modalPriceNote.innerHTML = "";
+        if (price.noteStrong) {
+          var noteStrong = document.createElement("strong");
+          noteStrong.textContent = price.noteStrong;
+          modalPriceNote.appendChild(noteStrong);
+        }
+        if (price.note) {
+          var noteText = document.createElement("span");
+          noteText.textContent = price.note;
+          modalPriceNote.appendChild(noteText);
+        }
+        modalPriceNote.hidden = !(price.note || price.noteStrong);
+      } else {
+        modalPriceNote.className = "price-note";
+        modalPriceNote.textContent = price.note || "";
+        modalPriceNote.hidden = !price.note;
+      }
+    }
     if (modalPriceExtra) {
       modalPriceExtra.innerHTML = "";
       if (price.extra) {
@@ -1016,6 +1124,8 @@
       /* 영상 팝업(#recordModal · #videoModal)이 위에 떠 있으면 그쪽에서 처리 */
       if (recordModal && !recordModal.hidden) return;
       if (videoModal && !videoModal.hidden) return;
+      /* 교정기 사진 확대 보기(#brace-lightbox)가 위에 떠 있으면 그쪽에서 처리 */
+      if (braceLightbox && !braceLightbox.hidden) return;
       if (e.key === "Escape") {
         e.preventDefault();
         closePhotoModal();
@@ -1198,6 +1308,104 @@
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
           first.focus();
+        }
+      }
+    });
+  }
+
+  /* ---------- 내성발톱 교정기 부착 사진 확대 보기 (#brace-lightbox) ----------
+     내성발톱 모달 관리·비용 카드의 썸네일(.brace-thumb)을 누르면 열립니다.
+     ←/→ 로 4종을 넘겨 보고, ESC · 배경 · × 로 닫습니다. */
+  var braceLightbox = document.getElementById("brace-lightbox");
+  var braceLbImg = document.getElementById("brace-lightbox-img");
+  var braceLbCaption = document.getElementById("brace-lightbox-caption");
+  var braceLbCount = document.getElementById("brace-lightbox-count");
+  var braceLbPrev = document.getElementById("brace-lightbox-prev");
+  var braceLbNext = document.getElementById("brace-lightbox-next");
+  var braceLbDialog = braceLightbox ? braceLightbox.querySelector(".brace-lightbox-dialog") : null;
+  var braceItems = (PHOTO_MENUS.ingrown && PHOTO_MENUS.ingrown.price && PHOTO_MENUS.ingrown.price.braces) || [];
+  var braceIndex = 0;
+  var braceTrigger = null;
+
+  function braceCaptionText(item) {
+    return item.name + " · " + item.price + (item.subprice ? " · " + String(item.subprice).replace(/\s*\|\s*/g, " ") : "");
+  }
+
+  function showBrace(i) {
+    if (!braceItems.length || !braceLightbox) return;
+    var total = braceItems.length;
+    braceIndex = ((i % total) + total) % total;
+    var item = braceItems[braceIndex];
+    if (braceLbImg) {
+      braceLbImg.src = item.src;
+      braceLbImg.alt = item.name + " 부착 사진";
+    }
+    if (braceLbCaption) braceLbCaption.textContent = braceCaptionText(item);
+    if (braceLbCount) braceLbCount.textContent = braceIndex + 1 + " / " + total;
+  }
+
+  function openBraceLightbox(brace, trigger) {
+    if (!braceLightbox || !braceItems.length) return;
+    var idx = braceItems.indexOf(brace);
+    braceTrigger = trigger || document.activeElement;
+    showBrace(idx < 0 ? 0 : idx);
+    braceLightbox.hidden = false;
+    document.body.classList.add("modal-open");
+    if (braceLbDialog) braceLbDialog.focus();
+  }
+
+  function closeBraceLightbox() {
+    if (!braceLightbox || braceLightbox.hidden) return;
+    braceLightbox.hidden = true;
+    /* 내성발톱 모달이 아래에 열려 있으면 모달 스크롤 잠금은 그대로 유지 */
+    if (!photoModal || photoModal.hidden) document.body.classList.remove("modal-open");
+    if (braceTrigger && typeof braceTrigger.focus === "function") braceTrigger.focus();
+  }
+
+  if (braceLightbox) {
+    braceLightbox.querySelectorAll("[data-brace-lightbox-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeBraceLightbox();
+      });
+    });
+    if (braceLbPrev) {
+      braceLbPrev.addEventListener("click", function () {
+        showBrace(braceIndex - 1);
+      });
+    }
+    if (braceLbNext) {
+      braceLbNext.addEventListener("click", function () {
+        showBrace(braceIndex + 1);
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (braceLightbox.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeBraceLightbox();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showBrace(braceIndex - 1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        showBrace(braceIndex + 1);
+        return;
+      }
+      if (e.key === "Tab" && braceLbDialog) {
+        var bFocusables = braceLbDialog.querySelectorAll('a[href], button:not([disabled])');
+        if (!bFocusables.length) return;
+        var bFirst = bFocusables[0];
+        var bLast = bFocusables[bFocusables.length - 1];
+        if (e.shiftKey && (document.activeElement === bFirst || document.activeElement === braceLbDialog)) {
+          e.preventDefault();
+          bLast.focus();
+        } else if (!e.shiftKey && document.activeElement === bLast) {
+          e.preventDefault();
+          bFirst.focus();
         }
       }
     });

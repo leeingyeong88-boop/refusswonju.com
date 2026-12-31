@@ -1208,6 +1208,194 @@ body.modal-open { overflow: hidden; }
   color: var(--red);
 }
 
+/* ---------- 내성발톱 모달 전용: 교정기 4종 카드형 가격표 (사진 + 이름 + 가격 + 설명) ---------- */
+.modal-price.is-braces .price-rows.brace-cards {
+  margin-top: 10px;
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.brace-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px 9px 10px;
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+}
+.brace-thumb {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #EFE5DA;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.brace-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.brace-thumb:hover img,
+.brace-thumb:focus-visible img { transform: scale(1.05); }
+.brace-thumb:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.brace-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.brace-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 2px 8px;
+}
+.brace-name {
+  flex: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brace-pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+}
+.brace-price {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--red);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.brace-subprice {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--red-dark);
+  word-break: keep-all;
+}
+.brace-subprice > span { display: inline-block; white-space: nowrap; }
+.brace-desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5A5049;
+  word-break: keep-all;
+}
+.modal-price.is-braces .price-note.brace-note {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.brace-note strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- 내성발톱 교정기 부착 사진 확대 보기 (#brace-lightbox) ---------- */
+.brace-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.brace-lightbox[hidden] { display: none; }
+.brace-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 25, 24, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.brace-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 30px 80px rgba(26, 25, 24, 0.4);
+  outline: none;
+}
+.brace-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brace-lightbox-count {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.brace-lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+}
+.brace-lightbox-img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #EFE5DA;
+  border: 1px solid var(--line);
+}
+.brace-lightbox-caption {
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.brace-lightbox-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
 .ba-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3833,6 +4021,19 @@ button:focus-visible {
   .modal-price .price-val { font-size: 14.5px; }
   .modal-price .price-note { margin-top: 7px; font-size: 12px; line-height: 1.55; }
 
+  /* 내성발톱 교정기 카드 가격표: 모바일 컴팩트 (사진 78px · 설명 3줄 안에) */
+  .modal-price.is-braces { padding-left: 10px; padding-right: 10px; }
+  .modal-price.is-braces .price-rows.brace-cards { margin-top: 8px; gap: 7px; }
+  .brace-card { gap: 8px; padding: 7px 8px 7px 7px; border-radius: 13px; }
+  .brace-thumb { width: 78px; height: 78px; border-radius: 12px; }
+  .brace-name,
+  .brace-price { font-size: 14px; }
+  .brace-subprice { font-size: 11px; }
+  .brace-desc { margin-top: 3px; font-size: 12px; line-height: 1.45; }
+  .modal-price.is-braces .price-note.brace-note { margin-top: 9px; padding-top: 8px; font-size: 11.5px; line-height: 1.5; }
+  .brace-note strong { font-size: 12.5px; }
+  .brace-lightbox { padding: 16px; }
+  .brace-lightbox-dialog { padding: 14px 16px 16px; border-radius: 20px; }
   /* 요약 바: 3열 유지, 컴팩트하게 */
   .summary-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .summary-item { padding: 14px 10px 14px 12px; gap: 3px; }
