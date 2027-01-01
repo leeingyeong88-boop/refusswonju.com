@@ -142,7 +142,7 @@
   var PHOTO_MENUS = {
     ingrown: {
       title: "내성발톱",
-      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 비용과 전·후 사진, 영상, 후기를 아래로 내려 확인해 보세요.",
+      desc: "발톱이 말린 정도와 눌리는 부위를 확인한 뒤, 관리 비용과 영상, 전·후 사진, 후기를 아래로 내려 확인해 보세요.",
       file: "ba-ingrown",
       count: 8,
       price: {
@@ -177,8 +177,8 @@
             desc: "접착제 없이 양쪽 발톱 끝에 와이어를 걸어 당겨 주는 가장 강한 지지력의 맞춤 관리. 심하게 말리거나 두꺼운 발톱에 주로 안내해요."
           }
         ],
-        noteStrong: "모든 교정기는 고객님 발 상태에 맞춰서 들어갑니다.",
-        note: "발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
+        noteStrong: "보통 3~4주 간격으로 관리합니다. 발 상태에 따라 더 빨라지거나 늦어질 수 있어요.",
+        note: "관리 제품은 고객님 발톱 상태에 맞춰 안내해 드립니다. 발톱의 말림 정도와 눌리는 부위를 확인한 후 적합한 관리 방법을 안내합니다. 관리 방법에 따라 비용과 재방문 주기가 달라질 수 있습니다."
       }
     },
     scaling: {
@@ -243,51 +243,56 @@
                     assets/records/case-02.mp4(관리 1회차 와이어 장치 · 총 7회 → 내성발톱)
      - 유튜브: YdAK-aTxZfA(두꺼운 발톱 스케일링), x5QsRCDQsYM(발바닥 각질) — oEmbed 제목으로 확인 */
   var MENU_VIDEOS = {
-    ingrown: [
+    "ingrown": [
       {
-        type: "clip",
-        badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 02 · 파고드는 내성발톱 · 총 7회 관리",
-        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
-        src: "assets/records/case-02.mp4",
-        poster: "assets/records/case-02-poster.jpg",
-        recordTitle: "CASE 02 · 파고드는 내성발톱 · 총 7회 관리",
-        recordDesc: "관리 전 → 회차별 기록 → 관리 후"
+        "type": "clip",
+        "title": "파고드는 내성발톱",
+        "src": "assets/records/case-02.mp4",
+        "poster": "assets/records/case-02-poster.jpg",
+        "cover": "assets/records/case-02-before.jpg",
+        "ask": "7회 관리 후, 어떻게 달라졌을까요?",
+        "recordTitle": "파고드는 내성발톱 · 7회 관리",
+        "recordDesc": "총 7회 관리 과정",
+        "time": "7회 관리"
       }
     ],
-    scaling: [
+    "scaling": [
       {
-        type: "clip",
-        badge: "세로형 클립 · 짧게 보는 관리 과정",
-        title: "CASE 01 · 변형된 엄지발톱 · 총 8회 관리",
-        desc: "관리 전 → 회차별 기록 → 관리 후 · 세로형 클립 (무음 재생)",
-        src: "assets/records/case-01.mp4",
-        poster: "assets/records/case-01-poster.jpg",
-        recordTitle: "CASE 01 · 변형된 엄지발톱 · 총 8회 관리",
-        recordDesc: "총 8회 관리 과정"
+        "type": "clip",
+        "title": "변형된 엄지발톱",
+        "src": "assets/records/case-01.mp4",
+        "poster": "assets/records/case-01-poster.jpg",
+        "cover": "assets/records/case-01-before.jpg",
+        "ask": "8회 관리 후, 어떻게 달라졌을까요?",
+        "recordTitle": "변형된 엄지발톱 · 8회 관리",
+        "recordDesc": "총 8회 관리 과정",
+        "time": "8회 관리"
       },
       {
-        type: "youtube",
-        badge: "유튜브 · 자세히 보는 관리 과정",
-        title: "두꺼워진 발톱 스케일링, 레푸스 원주점 관리 현장",
-        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
-        id: "YdAK-aTxZfA",
-        thumb: "assets/media/yt-02.jpg",
-        thumbAlt: "두꺼워진 발톱 스케일링 YouTube 영상 썸네일 (레푸스 원주점)"
+        "type": "youtube",
+        "title": "두꺼워진 발톱 스케일링, 원주점 관리 현장",
+        "id": "YdAK-aTxZfA",
+        "thumb": "assets/media/yt-scaling.jpg",
+        "thumbAlt": "두꺼워진 발톱 스케일링 관리 전과 관리 후"
       }
     ],
-    callus: [
+    "callus": [
       {
-        type: "youtube",
-        badge: "유튜브 · 자세히 보는 관리 과정",
-        title: "쩍쩍 갈라진 발바닥 각질, 레푸스 원주점 관리 현장",
-        desc: "가로형 영상 · 카드를 누르면 YouTube에서 바로 열립니다.",
-        id: "x5QsRCDQsYM",
-        thumb: "assets/media/yt-01.jpg",
-        thumbAlt: "쩍쩍 갈라진 발바닥 각질 YouTube 영상 썸네일 (레푸스 원주점)"
+        "type": "youtube",
+        "title": "쩍쩍 갈라진 발바닥 각질, 원주점 관리 현장",
+        "id": "x5QsRCDQsYM",
+        "thumb": "assets/media/yt-callus.jpg",
+        "thumbAlt": "갈라진 발바닥 각질 관리 전과 관리 후"
+      },
+      {
+        "type": "youtube",
+        "title": "거칠어진 뒤꿈치 각질, 원주점 관리 현장",
+        "id": "HZ6WPQDCLv4",
+        "thumb": "assets/media/yt-heel.jpg",
+        "thumbAlt": "거칠어진 뒤꿈치 각질 관리 전과 관리 후"
       }
     ],
-    insole: []
+    "insole": []
   };
 
   /* 실제 원주점 블로그 글 (제목은 기존 사이트 표기 그대로) */
@@ -304,7 +309,7 @@
       {
         href: "https://m.blog.naver.com/refuss-wonju/224518675252",
         thumb: "assets/media/blog-01.jpg",
-        title: "원주 발톱무좀, 꾸준히 관리하면 어떤 변화가 있을까요?",
+        title: "원주 문제성 발톱, 꾸준히 관리하면 어떤 변화가 있을까요?",
         alt: "꾸준한 발톱 관리 과정 안내 네이버 블로그 썸네일"
       }
     ],
@@ -342,6 +347,13 @@
     ],
     scaling: [
       {
+        text: "… 꼼꼼하고 친절하게 관리해주셔서 좋았어요. 과정도 자세히 설명해주시고 편안하게 받을 수 있었어요! 꾸준히 관리받아보려고요 😊",
+        date: "2026.09",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["친절해요", "상담이 자세해요", "손이 빨라요"]
+      },
+      {
         text: "문제성발톱 스케일링 받았는데 꼼꼼하게 잘 해주셨어요! 주기적으로 받아볼 생각입니다!",
         date: "2026.05",
         rating: 5,
@@ -357,6 +369,20 @@
       }
     ],
     callus: [
+      {
+        text: "발이 건조해서 종종 방문하는데 꼼꼼히 관리해 주셔서 좋아요. 관리 후에 확실히 좋은 상태가 오래 유지되어서 좋아요.",
+        date: "2026.11",
+        rating: 5,
+        visit: "3번째 방문",
+        tags: ["관리 효과가 좋아요", "맞춤 케어를 잘해줘요", "손발 케어를 잘해줘요"]
+      },
+      {
+        text: "발 스캔하고 상태 체크 해서 꼼꼼하고 친절하게 상담해주시고 주의사항도 알려주시면서 발 굳은살이 깔끔하게 없어졌어요 굳은살 심한분들 오시면 신세계를 경험하게 될거 같아요 👍",
+        date: "2026.10",
+        rating: 5,
+        visit: "1번째 방문",
+        tags: ["친절해요", "상담이 자세해요", "매장이 청결해요"]
+      },
       {
         text: "발각질 관리 받으러 방문했는데 관리 전 설명도 꼼꼼하게 해주시고 담당 선생님도 정말 친절하셔서 편하게 받고 왔어요👣 매장 분위기도 조용하고 깔끔해서 관리 받는 동안 힐링되는 느낌이었습니당ㅎㅎ … 관리 끝나고 발 만져봤는데 진짜 애기발 된 느낌이라 너무 만족했어요!!",
         date: "2026.05",
@@ -689,13 +715,20 @@
     if (!modalVideos) return;
     modalVideos.innerHTML = "";
     var items = MENU_VIDEOS[key] || [];
+    /* 영상이 있는 항목은 영상 → 사진, 없는 항목은 사진 → 영상 안내 순서 */
+    var first = items.length ? "video" : "photo", second = items.length ? "photo" : "video";
+    menuOrder = ["cost", first, second, "review"];
+    menuPanels[second].before(menuPanels[first]);
+    var tabOf = function (n) { return photoModal.querySelector('[data-menu-jump="' + n + '"]'); };
+    tabOf(second).before(tabOf(first));
+    modalVideos.classList.toggle("has-two", items.filter(function (v) { return v.type === "clip"; }).length > 1);
     if (!items.length) {
       var empty = document.createElement("div");
       empty.className = "mv-empty";
       var et = document.createElement("strong");
-      et.textContent = "영상 준비 중입니다.";
+      et.textContent = "관리 영상은 유튜브에서 보실 수 있어요.";
       var ep = document.createElement("p");
-      ep.textContent = "이 메뉴의 관리 영상은 아직 준비 중입니다. 더 많은 관리 과정은 레푸스 원주점 공식 YouTube 채널에서 먼저 보실 수 있어요.";
+      ep.textContent = "레푸스 원주점 공식 YouTube 채널에서 다양한 발 관리 과정을 확인해 보세요.";
       var yt = document.createElement("a");
       yt.className = "mv-empty-yt";
       yt.href = WONJU_LINKS.youtube;
@@ -741,35 +774,48 @@
       var thumb = document.createElement("span");
       thumb.className = "mv-thumb";
       var img = document.createElement("img");
-      img.src = isClip ? item.poster : item.thumb;
+      img.src = isClip ? item.cover : item.thumb;
       img.alt = isClip ? item.title : (item.thumbAlt || item.title);
       img.loading = "lazy";
       img.decoding = "async";
       thumb.appendChild(img);
+      var chip = document.createElement("span");
+      chip.className = "mv-chip";
+      chip.textContent = isClip ? "관리 전" : "유튜브";
+      thumb.appendChild(chip);
+      var play = document.createElement("span");
+      play.className = "mv-play";
+      play.setAttribute("aria-hidden", "true");
+      play.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.220.68l11-6.800a.8.8 0 0 0 0-1.360l-11-6.800A.8.8 0 0 0 8 5.200z\"/></svg><span>영상 보기</span>";
+      thumb.appendChild(play);
 
       var body = document.createElement("span");
       body.className = "mv-body";
-      var badge = document.createElement("span");
-      badge.className = "mv-badge";
-      badge.textContent = item.badge;
       var title = document.createElement("span");
       title.className = "mv-title";
       title.textContent = item.title;
-      var desc = document.createElement("span");
-      desc.className = "mv-desc";
-      desc.textContent = item.desc;
       var cta = document.createElement("span");
       cta.className = "mv-cta";
-      if (isClip) {
-        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> 영상 보기";
-      } else {
-        cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> YouTube에서 보기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
-      }
+      cta.innerHTML = "<span class=\"mv-cta-icon\" aria-hidden=\"true\">▶</span> YouTube에서 보기 <span class=\"mv-cta-ext\" aria-hidden=\"true\">↗</span>";
 
-      body.appendChild(badge);
-      body.appendChild(title);
-      body.appendChild(desc);
-      body.appendChild(cta);
+      if (isClip) {
+        var ask = document.createElement("span");
+        ask.className = "mv-ask";
+        ask.textContent = item.ask;
+        body.appendChild(ask);
+        var sub = document.createElement("span");
+        sub.className = "mv-sub";
+        var subName = document.createElement("span");
+        subName.textContent = item.title;
+        var subTime = document.createElement("span");
+        subTime.textContent = item.time;
+        sub.appendChild(subName);
+        sub.appendChild(subTime);
+        body.appendChild(sub);
+      } else {
+        body.appendChild(title);
+      }
+      if (!isClip) body.appendChild(cta);
       card.appendChild(thumb);
       card.appendChild(body);
 
@@ -830,16 +876,6 @@
         a.appendChild(bd);
         modalReviews.appendChild(a);
       });
-    } else {
-      var empty = document.createElement("div");
-      empty.className = "rv-empty";
-      var es = document.createElement("strong");
-      es.textContent = (menu ? menu.title : "") + " 관련 블로그 후기 글은 준비 중입니다.";
-      var ep = document.createElement("p");
-      ep.textContent = "아래 네이버 방문자 후기에서 실제 고객님들의 후기를 바로 확인해 보실 수 있어요.";
-      empty.appendChild(es);
-      empty.appendChild(ep);
-      modalReviews.appendChild(empty);
     }
 
     var vh = document.createElement("p");

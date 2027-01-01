@@ -18,6 +18,7 @@
   <!-- 파비콘: 발 모양 로고 없이 R 모노그램만 사용 -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C62038'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
   <!-- 저장된 '글자 크게' 단계(2배·3배)를 첫 화면부터 바로 적용 -->
   <script>try{var s=localStorage.getItem("refuss_text_scale");if(s==="lg"||s==="xl")document.documentElement.setAttribute("data-text-scale",s);}catch(e){}</script>
 </head>
@@ -35,9 +36,9 @@
 
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a class="nav-link" href="#quick-menu">관리·가격</a>
-        <a class="nav-link" href="#senior">출장 방문</a>
         <a class="nav-link" href="#first">첫 방문</a>
-        <a class="nav-link" href="#space">매장 둘러보기</a>
+        <a class="nav-link" href="#senior">출장 방문</a>
+        <a class="nav-link" href="#tour">매장 둘러보기</a>
         <a class="nav-link" href="#faq">자주 묻는 질문</a>
         <a class="nav-link" href="#visit">오시는 길</a>
         <a class="nav-cta" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">예약</a>
@@ -50,15 +51,16 @@
 
       <nav class="menu-panel" id="site-menu" aria-label="사이트 메뉴" hidden>
         <a href="#quick-menu" data-menu-link><strong>관리·가격</strong><span>내성발톱 · 두꺼운 발톱 · 발 각질 · 맞춤 인솔</span></a>
-        <a href="#senior" data-menu-link><strong>출장 방문</strong><span>노인요양원·노인요양시설 전용 출장</span></a>
         <a href="#first" data-menu-link><strong>첫 방문</strong><span>관리 전 발 상태 확인 3단계</span></a>
-        <a href="#space" data-menu-link><strong>매장 둘러보기</strong><span>OUR SPACE · 편안함까지 생각한 공간</span></a>
+        <a href="#senior" data-menu-link><strong>출장 방문</strong><span>노인요양원·노인요양시설 전용 출장</span></a>
+        <a href="#tour" data-menu-link><strong>매장 둘러보기</strong><span>OUR SPACE · 편안함까지 생각한 공간</span></a>
+        <a href="#products" data-menu-link><strong>홈케어 제품</strong><span>증상별 제품과 가격</span></a>
         <a href="#faq" data-menu-link><strong>자주 묻는 질문</strong><span>방문 전 확인하세요</span></a>
-        <a href="#visit" data-menu-link><strong>오시는 길</strong><span>주차 · 영업시간 · 상담 안내</span></a>
+        <a href="#visit" data-menu-link><strong>오시는 길</strong><span>주차 · 영업시간</span></a>
         <div class="menu-panel-cta">
           <a class="btn btn-primary btn-block" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약하기</a>
           <div class="contact-bar contact-bar-drawer" role="group" aria-label="빠른 상담">
-            <a class="icon-btn icon-btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
+            <a class="icon-btn icon-btn-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
               <span class="icon-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 3C6.477 3 2 6.5 2 10.82c0 2.75 1.82 5.17 4.56 6.61-.2.74-.72 2.68-.82 3.09-.13.51.19.5.4.36.17-.11 2.62-1.78 3.68-2.5.7.1 1.42.16 2.18.16 5.523 0 10-3.5 10-7.82S17.523 3 12 3z"/></svg></span>
               <span class="icon-btn-label">카카오톡</span>
             </a>
@@ -85,9 +87,10 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">원주점 · 독일식 발 관리</p>
-          <h1 id="hero-title"><span class="h1-line">발톱 하나로 달라지는 걸음,</span> <span class="h1-line">2,252개 후기가 선택한</span> <span class="h1-line">원주 발 관리<span class="dot">.</span></span></h1>
-          <p class="hero-sub">내성발톱·발톱 스케일링·각질·맞춤 인솔·출장 방문까지,<br>독일식 포도로지로 관리하는 원주 문제성 발 관리 전문점.</p>
+          <p class="eyebrow">발톱 하나로 달라지는 걸음</p>
+          <h1 id="hero-title"><span class="h1-line">원주 내성발톱·두꺼운 발톱·</span> <span class="h1-line">발 각질 관리<span class="dot">.</span></span></h1>
+          <p class="hero-sub">발 상태를 먼저 살펴보고, 비용을 안내한 뒤 관리합니다.<br>부모님 발 사진만 보내주셔도 상담해 드려요.</p>
+          <p class="open-daily"><strong>평일, 주말 상관없이 매일 관리받으실 수 있습니다.</strong><span>매일 10:00 ~ 20:00 · 예약제</span></p>
         </div>
         <div class="hero-visual">
           <!-- 히어로 슬라이드쇼: 실제 매장 사진 4장 · 3초 자동 크로스페이드(0.85s) · 하단 점 인디케이터로 직접 전환 -->
@@ -128,19 +131,19 @@
         <div class="quick-grid">
           <button class="quick-card" type="button" data-photo="ingrown" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="내성발톱 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-01.png?v=2" alt="내성발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="scaling" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="두꺼운 발톱(발톱 스케일링) — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-02.png?v=2" alt="두꺼운 발톱 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="callus" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="발 각질 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-03.png?v=2" alt="발 각질 관리 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
           <button class="quick-card" type="button" data-photo="insole" aria-haspopup="dialog" aria-controls="photo-modal" aria-label="맞춤 인솔 — 비용·전후 사진·관리 영상·후기 보기">
             <img src="assets/quick/quick-04.png?v=2" alt="맞춤 인솔 적용 전·후 사진" width="696" height="510" loading="eager" decoding="async">
-            <span class="quick-card-cta">가격표·전후사진 보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
+            <span class="quick-card-cta">전후사진 · 비용보기 <span class="quick-cta-arrow" aria-hidden="true">→</span></span>
           </button>
         </div>
 
@@ -152,38 +155,25 @@
       </div>
     </section>
 
-    <!-- ───────────── 4. 요양원 출장 방문 (상단 요약 카드 1장) ─────────────
-         메인에는 사진 · 문구 · 버튼만 두고, 상세 조건은 #senior-modal 팝업에서 보여줍니다. -->
-    <section class="section senior-card-section" id="senior" aria-labelledby="senior-title">
-      <div class="section-inner senior-card-inner">
-        <article class="senior-card">
-          <div class="senior-card-media">
-            <img src="assets/senior-visit.jpg" alt="휠체어에 앉아 계신 어르신의 발을 정성껏 살펴보는 레푸스 원주점 요양원 출장 관리 모습" width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="senior-card-body">
-            <p class="eyebrow">요양원 출장 방문</p>
-            <h2 id="senior-title">요양원에 계신 부모님,<br class="senior-card-br"> 발톱 관리가 걱정되세요?</h2>
-            <p class="senior-card-sub">거동이 불편하신 어르신을 위해 레푸스가 요양원으로 직접 찾아갑니다.</p>
-            <ul class="senior-card-checks" aria-label="출장 방문 요약">
-              <li><span class="senior-check" aria-hidden="true">✓</span>원주 지역 1인부터 방문 가능</li>
-              <li><span class="senior-check" aria-hidden="true">✓</span>별도 출장비 없이 매장과 동일한 비용</li>
-            </ul>
-            <button class="btn btn-primary senior-card-btn" type="button" data-senior-open aria-haspopup="dialog" aria-controls="senior-modal">출장 방문 자세히 보기 <span class="senior-card-arrow" aria-hidden="true">›</span></button>
-          </div>
-        </article>
+    <!-- ───────────── 실제 방문 후기 ───────────── -->
+    <section class="voices" id="voices" aria-labelledby="voices-title">
+      <div class="voices-in">
+        <h2 id="voices-title">다녀가신 분들의 이야기</h2>
+        <ul class="voices-list" aria-label="방문 후기 3개">
+          <li class="rv-quote"><strong class="voices-menu">두꺼운 발톱</strong><blockquote class="rv-quote-text"><span class="rv-quote-mark" aria-hidden="true">“</span>문제성발톱 스케일링 받았는데 꼼꼼하게 잘 해주셨어요! 주기적으로 받아볼 생각입니다!<span class="rv-quote-mark rv-quote-mark-end" aria-hidden="true">”</span></blockquote><div class="rv-quote-meta"><span class="rv-quote-stars" aria-label="별점 5점">★★★★★</span><span class="rv-quote-score">5</span><span class="rv-quote-who">네이버 방문자 · 2026.05 · 3번째 방문</span></div><div class="rv-quote-tags"><span class="rv-quote-tag">#친절해요</span><span class="rv-quote-tag">#문제성 관리를 잘해줘요</span></div></li>
+          <li class="rv-quote"><strong class="voices-menu">내성발톱</strong><blockquote class="rv-quote-text"><span class="rv-quote-mark" aria-hidden="true">“</span>내성발톱 때문에 불편함이 계속 있어서 레푸스 원주점에 발관리 받으러 다녀왔어요! 전체적으로 매장이 깔끔하고 프라이빗하게 관리 받을 수 있는 공간이라 편하게 케어 받을 수 있었던 점이 좋았어요 🙂 … 무엇보다 아프지 않게 관리해주셔서 내성발톱 때문에 걱정했던 부분이 많이 줄었어요 👍<span class="rv-quote-mark rv-quote-mark-end" aria-hidden="true">”</span></blockquote><div class="rv-quote-meta"><span class="rv-quote-stars" aria-label="별점 5점">★★★★★</span><span class="rv-quote-score">5</span><span class="rv-quote-who">네이버 방문자 · 2026.04 · 1번째 방문</span></div><div class="rv-quote-tags"><span class="rv-quote-tag">#관리 효과가 좋아요</span><span class="rv-quote-tag">#문제성 관리를 잘해줘요</span><span class="rv-quote-tag">#매장이 청결해요</span></div></li>
+          <li class="rv-quote"><strong class="voices-menu">발 각질</strong><blockquote class="rv-quote-text"><span class="rv-quote-mark" aria-hidden="true">“</span>발이 건조해서 종종 방문하는데 꼼꼼히 관리해 주셔서 좋아요. 관리 후에 확실히 좋은 상태가 오래 유지되어서 좋아요.<span class="rv-quote-mark rv-quote-mark-end" aria-hidden="true">”</span></blockquote><div class="rv-quote-meta"><span class="rv-quote-stars" aria-label="별점 5점">★★★★★</span><span class="rv-quote-score">5</span><span class="rv-quote-who">네이버 방문자 · 2026.11 · 3번째 방문</span></div><div class="rv-quote-tags"><span class="rv-quote-tag">#관리 효과가 좋아요</span><span class="rv-quote-tag">#맞춤 케어를 잘해줘요</span><span class="rv-quote-tag">#손발 케어를 잘해줘요</span></div></li>
+        </ul>
+        <a class="rv-naver-banner" href="https://m.place.naver.com/nailshop/1178461799/review/visitor" target="_blank" rel="noopener" aria-label="네이버 방문자 후기 2,252건 전체 보기 (새 창)"><span class="rv-naver-logo" aria-hidden="true">N</span><span class="rv-naver-body"><strong>네이버 방문자 후기 2,252건 전체 보기</strong><small>네이버 플레이스에 등록된 실제 방문자 후기입니다.</small></span><span class="rv-naver-arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <!-- ───────────── 5. 첫 방문 관리 절차 ───────────── -->
-
+    <!-- ───────────── 첫 방문 안내 ───────────── -->
     <section class="section first-section" id="first" aria-labelledby="first-title">
       <div class="section-inner narrow">
         <p class="eyebrow">첫 방문</p>
         <h2 id="first-title">관리 전, 발 상태부터<br>함께 살펴봅니다.</h2>
-        <div class="first-note first-note-top">
-          <h3>처음이라 어떤 관리를 선택해야 할지 모르시겠다면</h3>
-          <p>예약 전에 전화·문자·카카오톡 등으로 편하게 문의해 주시면, 어떤 관리를 받으시면 좋을지 미리 상담해 드립니다. 관리 전 예상 비용을 충분히 안내하며, 고객님과 상의한 범위에서 관리를 진행합니다.</p>
-        </div>
+        
 
         <ol class="steps steps-visual">
           <li class="step step-card">
@@ -235,92 +225,224 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="callout callout-with-guide">
-          <div class="callout-body">
-            <div>
-              <p class="callout-title">사진으로 미리 상담받아 보세요</p>
-              <p class="callout-text">간단한 사전 상담 및 예상 가격 안내는 전화 또는 카카오톡 사진 상담으로 가능합니다.</p>
-            </div>
-            <figure class="consult-guide-fig" style="margin: 0;">
-              <img src="assets/photo-consult-guide.jpg?v=2" alt="1. 발 사진 찍기, 2. 카톡·문자 전송, 3. 예상 비용 안내" width="1170" height="450" loading="lazy" decoding="async">
-            </figure>
-            <div class="callout-actions">
-              <a class="btn btn-callout-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">
-                <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.21.77-.76 2.8-.87 3.24-.14.55.2.54.42.39.17-.12 2.75-1.87 3.86-2.62.61.09 1.24.13 1.88.13 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
-                카카오톡 사진 상담
-              </a>
-              <a class="btn btn-callout-phone" href="tel:01065983511">
-                <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
-                전화 상담
-              </a>
-            </div>
-          </div>
+    <!-- ───────────── 상담과 예약(상담 안내는 여기 한 곳에만) ───────────── -->
+    <section class="choose" id="choose" aria-labelledby="choose-title">
+      <div class="choose-in choose-chat">
+        <div class="cc-head"><h2 id="choose-title">발 사진으로 예상 비용을 물어보세요</h2><p>카톡과 문자 모두 상담할 수 있어요.</p><p class="cc-num">문자 <a href="sms:01065983511">010-6598-3511</a></p></div>
+<div class="talk" id="talk">
+<div class="talk-tabs" role="group" aria-label="고민별 상담 예시 고르기"><button type="button" data-chat="thick" aria-pressed="true">두꺼운 발톱</button><button type="button" data-chat="ingrown" aria-pressed="false">내성발톱</button><button type="button" data-chat="callus" aria-pressed="false">발 각질</button></div>
+<div class="talk-win"><div class="talk-body">
+<div class="tk-talk" data-talk="thick">
+<p class="tk me" data-at="300">부모님 발톱이 두꺼워서 집에서 깎기 어려워요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/thick-1.jpg" alt="발을 앞에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>위에서</figcaption></figure><figure><img src="assets/chat/thick-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 원주점</b><p>엄지발톱 1개 5만~15만 원, 작은 발톱 1개 1만~3만 원이에요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+<div class="tk-talk" data-talk="ingrown" data-off>
+<p class="tk me" data-at="300">엄지발톱이 파고들어서 걸을 때 불편해요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/ingrown-1.jpg" alt="발을 앞에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>위에서</figcaption></figure><figure><img src="assets/chat/ingrown-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 원주점</b><p>관리 방법에 따라 8만~16만 원이에요. 발톱에 맞는 방법을 안내해 드려요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+<div class="tk-talk" data-talk="callus" data-off>
+<p class="tk me" data-at="300">발뒤꿈치 각질이 두껍고 거칠어요. 비용이 얼마나 들까요?</p>
+<div class="tk me tk-photos" data-at="1300"><figure><img src="assets/chat/callus-1.jpg" alt="발뒤꿈치를 뒤에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>뒤에서</figcaption></figure><figure><img src="assets/chat/callus-2.jpg" alt="발을 옆에서 찍은 예시 사진" width="360" height="360" loading="lazy" decoding="async"><figcaption>옆에서</figcaption></figure></div>
+<div class="tk shop" data-at="3000"><img class="tk-face" src="assets/chat/shop.jpg" alt="" width="120" height="120" loading="lazy" decoding="async"><div><b>레푸스 원주점</b><p>양발 기준 10만 원부터예요. 두께와 넓이에 따라 달라질 수 있어요.</p></div><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="tk shop-next" data-at="4300">첫 방문은 약 1시간 30분이고, 총비용은 관리 전에 알려드려요.</p>
+<p class="tk me" data-at="5600">미리 알 수 있어서 안심되네요. 예약할게요!</p>
+</div>
+</div>
+<div class="talk-send"><strong>내 발 사진 보내고 비용 물어보기</strong><div><a class="ts-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카톡 상담</a><a class="ts-sms" href="sms:01065983511">문자 상담</a></div></div></div>
+<div class="talk-foot"><small>사진 상담 과정을 보여드리는 예시 대화입니다.</small><button type="button" class="talk-again">다시 보기</button></div>
+</div>
+        <div class="cc-more">
+          <small>매장 방문 상담만은 어려우니 먼저 문의해 주세요.</small>
+          <small>관리 중에는 답장이 늦을 수 있어요. 보내주신 순서대로 답장드리겠습니다.</small>
+          <p class="cc-book"><span>받을 관리를 정하셨다면</span> <a href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버에서 바로 예약</a></p>
+          <small>예약금 30,000원은 관리 비용에서 전액 빼드려요.</small>
         </div>
       </div>
     </section>
 
-    <!-- ───────────── 6. OUR SPACE · 매장 둘러보기 ───────────── -->
-    <section class="section space-section" id="space" aria-labelledby="space-title">
-      <div class="section-inner">
-        <div class="section-head center">
-          <p class="eyebrow">OUR SPACE</p>
-          <h2 id="space-title">편안함까지 생각한 공간</h2>
-          <p class="section-desc">처음 방문하시는 순간부터 관리가 끝나는 순간까지 편안하고 쾌적한 환경을 준비했습니다.</p>
-        </div>
-
-        <!-- 매장 사진 갤러리: 큰 대표 사진(좌/우 화살표 · n / 10 배지 · 누르면 확대) + 바로 아래 썸네일 10장(모바일 5열×2줄)
-             썸네일을 누르면 대표 사진이 즉시 바뀌고, 대표 사진을 누르면 #shop-lightbox 로 크게 봅니다. -->
-        <div class="space-gallery" data-space-gallery>
-          <div class="space-stage" id="space-stage">
-            <img class="space-stage-img" id="space-stage-img" src="assets/space/space-01.jpg" alt="레푸스 원주점 상담실과 맞춤 인솔 진열" width="1280" height="720" loading="lazy" decoding="async">
-            <button class="space-stage-open" type="button" id="space-open" aria-haspopup="dialog" aria-controls="shop-lightbox" aria-label="매장 사진 1번째 크게 보기 (1 / 10)"></button>
-            <button class="space-view-arrow space-view-prev" type="button" id="space-prev" aria-label="이전 매장 사진" aria-controls="space-stage">‹</button>
-            <button class="space-view-arrow space-view-next" type="button" id="space-next" aria-label="다음 매장 사진" aria-controls="space-stage">›</button>
-            <span class="space-view-count" id="space-count" aria-live="polite">1 / 10</span>
-            <span class="space-view-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/></svg>크게 보기</span>
+    <!-- ───────────── 요양원 출장 방문 ───────────── -->
+    <section class="section senior-card-section" id="senior" aria-labelledby="senior-title">
+      <div class="section-inner senior-card-inner">
+        <article class="senior-card">
+          <div class="senior-card-media">
+            <img src="assets/senior-visit.jpg" alt="휠체어에 앉아 계신 어르신의 발을 정성껏 살펴보는 레푸스 원주점 요양원 출장 관리 모습" width="1280" height="720" loading="lazy" decoding="async">
           </div>
-          <ul class="space-thumbs" id="space-thumbs" aria-label="레푸스 원주점 매장 사진 10장 — 눌러서 대표 사진 보기">
-            <li><button class="space-thumb is-active" type="button" data-space-index="0" data-full="assets/space/space-01.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 상담실과 맞춤 인솔 진열" aria-label="1번째 매장 사진 보기: 레푸스 원주점 상담실과 맞춤 인솔 진열" aria-current="true"><img src="assets/space/thumbs/space-01.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="1" data-full="assets/space/space-02.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 1:1 관리실의 케어 체어와 관리 장비" aria-label="2번째 매장 사진 보기: 레푸스 원주점 1:1 관리실의 케어 체어와 관리 장비"><img src="assets/space/thumbs/space-02.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="2" data-full="assets/space/space-03.jpg" data-w="1280" data-h="720" data-alt="레푸스 원주점 리셉션 정면 전경" aria-label="3번째 매장 사진 보기: 레푸스 원주점 리셉션 정면 전경"><img src="assets/space/thumbs/space-03.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="3" data-full="assets/space/space-04.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 전체 전경" aria-label="4번째 매장 사진 보기: 레푸스 원주점 매장 전체 전경"><img src="assets/space/thumbs/space-04.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="4" data-full="assets/space/space-05.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 접수대 및 제품 진열장" aria-label="5번째 매장 사진 보기: 레푸스 원주점 접수대 및 제품 진열장"><img src="assets/space/thumbs/space-05.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="5" data-full="assets/space/space-06.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 상담 공간" aria-label="6번째 매장 사진 보기: 레푸스 원주점 상담 공간"><img src="assets/space/thumbs/space-06.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="6" data-full="assets/space/space-07.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 고객 대기 공간" aria-label="7번째 매장 사진 보기: 레푸스 원주점 고객 대기 공간"><img src="assets/space/thumbs/space-07.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="7" data-full="assets/space/space-08.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 내부 전경" aria-label="8번째 매장 사진 보기: 레푸스 원주점 내부 전경"><img src="assets/space/thumbs/space-08.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="8" data-full="assets/space/space-09.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 정면 입구" aria-label="9번째 매장 사진 보기: 레푸스 원주점 매장 정면 입구"><img src="assets/space/thumbs/space-09.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
-            <li><button class="space-thumb" type="button" data-space-index="9" data-full="assets/space/space-10.jpg" data-w="1280" data-h="960" data-alt="레푸스 원주점 매장 외부 전경" aria-label="10번째 매장 사진 보기: 레푸스 원주점 매장 외부 전경"><img src="assets/space/thumbs/space-10.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+          <div class="senior-card-body">
+            <p class="eyebrow">요양원 출장 방문</p>
+            <h2 id="senior-title">요양원에 계신 부모님,<br class="senior-card-br"> 발톱 관리가 걱정되세요?</h2>
+            <p class="senior-card-sub">거동이 불편하신 어르신을 위해 레푸스가 요양원으로 직접 찾아갑니다.</p>
+            <ul class="senior-card-checks" aria-label="출장 방문 요약">
+              <li><span class="senior-check" aria-hidden="true">✓</span>원주 지역 1인부터 방문 가능</li>
+              <li><span class="senior-check" aria-hidden="true">✓</span>타지역 3인 이상 · 별도 출장비 없이 매장과 동일 비용</li>
+              <li class="senior-no"><span class="senior-check" aria-hidden="true">!</span>개인 가정·요양병원 방문은 어렵습니다</li>
+            </ul>
+            <button class="btn btn-primary senior-card-btn" type="button" data-senior-open aria-haspopup="dialog" aria-controls="senior-modal">출장 방문 자세히 보기 <span class="senior-card-arrow" aria-hidden="true">›</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── 매장 둘러보기 ───────────── -->
+    <section class="tour" id="tour" aria-labelledby="tour-title"><div class="tour-head"><p class="eyebrow">매장 미리보기</p><h2 id="tour-title">문을 열고 들어오는 순간부터</h2><p>실제 방문하시는 순서대로 매장을 둘러보세요.</p></div>
+<div class="tour-nav" role="group" aria-label="공간 고르기"><button type="button">도착</button>
+<button type="button">입장</button>
+<button type="button">접수</button>
+<button type="button">대기</button>
+<button type="button">상담</button>
+<button type="button">관리</button>
+</div>
+<div class="tour-wrap"><ul class="tour-track" tabindex="0" aria-label="매장 사진"><li><img src="assets/space/space-09.jpg" alt="매장 앞에 도착했어요" width="1280" height="960"><div class="tour-cap"><strong>매장 앞에 도착했어요</strong><p>시네시티타워 3층 320호입니다. REFUSS 간판을 찾아 주세요.</p></div>
+</li>
+<li><img src="assets/space/space-04.jpg" alt="어서 오세요" width="1280" height="960" loading="lazy"><div class="tour-cap"><strong>어서 오세요</strong><p>문을 열면 밝고 넓은 공간이 먼저 맞이합니다. 편하게 들어오세요.</p></div>
+</li>
+<li><img src="assets/space/space-03.jpg" alt="예약을 확인해 드려요" width="1280" height="720" loading="lazy"><div class="tour-cap"><strong>예약을 확인해 드려요</strong><p>접수대에서 성함을 말씀해 주시면 안내해 드립니다.</p></div>
+</li>
+<li><img src="assets/space/space-07.jpg" alt="잠시 앉아 쉬세요" width="1280" height="960" loading="lazy"><div class="tour-cap"><strong>잠시 앉아 쉬세요</strong><p>편안한 소파에서 기다리시면 순서대로 안내해 드립니다.</p></div>
+</li>
+<li><img src="assets/space/space-01.jpg" alt="불편한 점을 들려주세요" width="1280" height="720" loading="lazy"><div class="tour-cap"><strong>불편한 점을 들려주세요</strong><p>발 상태와 생활습관을 함께 살펴보고, 관리 방법과 비용을 먼저 안내합니다.</p></div>
+</li>
+<li><img src="assets/space/space-02.jpg" alt="편안히 기대어 쉬세요" width="1280" height="720" loading="lazy"><div class="tour-cap"><strong>편안히 기대어 쉬세요</strong><p>1:1 관리실 의자에 기대 계시는 동안 발 상태에 맞춰 관리해 드립니다.</p></div>
+</li>
+</ul>
+<button class="tour-arrow tour-prev" type="button" aria-label="이전 공간">‹</button>
+<button class="tour-arrow tour-next" type="button" aria-label="다음 공간">›</button>
+</div>
+</section>
+
+
+    <!-- ───────────── 위생 관리 ───────────── -->
+    <section class="section hyg-section" id="hygiene" aria-labelledby="hyg-title"><div class="section-inner">
+<div class="hyg-hero">
+<div class="hyg-hero-media"><img src="assets/hyg/melag.jpg" alt="장갑을 낀 손으로 고온 멸균기에서 관리 도구를 꺼내는 모습" width="1920" height="1080" loading="lazy" decoding="async"><p class="hyg-badge">MELAG 180°C 고온 멸균</p></div>
+<div class="hyg-copy"><p class="hyg-kicker">위생 관리</p><h2 id="hyg-title">깨끗한 도구로 시작합니다</h2>
+<p class="hyg-sub">모든 도구는 6단계 위생 과정을 거쳐 고객님마다 새로 개봉합니다.</p>
+<ol class="hyg-flow"><li><strong>도구 소독</strong><span class="hyg-desc">소독액 침지 관리</span></li><li><strong>초음파 세척</strong><span class="hyg-desc">미세 이물질 세척</span></li><li><strong>고온 멸균</strong><span class="hyg-desc">180°C에서 멸균</span></li><li><strong>개별 포장</strong><span class="hyg-desc">1인 1회 개별 포장</span></li><li><strong>자외선 보관</strong><span class="hyg-desc">전용 소독기에 보관</span></li><li><strong>신발 소독</strong><span class="hyg-desc">관리 중 신발 케어</span></li></ol></div></div>
+<details class="hyg-more"><summary><span class="hm-open">단계별 상세 설명 · 본사 영상 보기</span><span class="hm-close">상세 설명 · 영상 접기</span><i class="hm-ico" aria-hidden="true"></i></summary>
+<ol class="hyg-lines"><li><strong>도구 소독</strong><p>사용한 비트와 도구를 소독액에 담가 소독합니다.</p></li><li><strong>초음파 세척</strong><p>소독한 도구를 초음파로 세척합니다.</p></li><li><strong>고온 멸균</strong><p>세척한 도구를 180°C에서 멸균합니다.</p></li><li><strong>개별 포장</strong><p>멸균한 도구를 하나씩 위생적으로 포장합니다.</p></li><li><strong>자외선 소독기 보관</strong><p>포장한 도구를 자외선 소독기에 넣어 보관합니다.</p></li><li><strong>신발 소독</strong><p>관리를 받으시는 동안 신발도 소독해 드립니다.</p></li></ol>
+<div class="hyg-video"><h3>레푸스 본사 소개 영상</h3><p>레푸스의 관리 과정과 6단계 위생 시스템을 약 2분 40초 영상으로 확인해 보세요.</p><video controls playsinline preload="metadata" src="assets/media/refuss-hq.mp4#t=60"></video></div>
+</details>
+</div>
+</section>
+
+    <!-- ───────────── 대표원장 소개 ───────────── -->
+    <section class="section products" id="products" aria-labelledby="products-title"><div class="section-inner">
+      <div class="section-head"><p class="eyebrow">홈케어 제품</p><h2 id="products-title">집에서도 이어가는 발 관리</h2><p class="products-sub">불편한 곳을 누르시면 맞는 제품과 가격이 나옵니다.</p></div>
+      <div class="pd-list">
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/nagelweicher.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>내성발톱</strong><span>발톱 가장자리가 파고들 때</span><small>제품 3가지 · 23,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/nagelweicher.png" alt="나겔 바이셔 제품 사진" loading="lazy" decoding="async"></span><div><h3>나겔 바이셔</h3><p>딱딱한 발톱 가장자리와 굳은살을 부드럽게 해줍니다.</p><p class="pd-price"><span>20ml</span> <strong>33,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/holding.png" alt="홀딩 젠 스프라이저 제품 사진" loading="lazy" decoding="async"></span><div><h3>홀딩 젠 스프라이저</h3><p>발가락에 끼워 옆 발가락과 서로 눌리지 않게 벌려줍니다.</p><p class="pd-price"><span>2개</span> <strong>23,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/onyxis.png" alt="오니식스 부니온 프로텍터 제품 사진" loading="lazy" decoding="async"></span><div><h3>오니식스 부니온 프로텍터</h3><p>발톱 주변이 신발에 눌리지 않게 감싸줍니다.</p><p class="pd-price"><span>2개</span> <strong>25,000원</strong></p></div></li>
           </ul>
-        </div>
-
-        <div class="about-video">
-          <div class="about-video-copy">
-            <p class="eyebrow">매장 영상</p>
-            <h3>매장 분위기와 관리를 영상으로 만나보세요</h3>
-            <p class="about-video-desc">리셉션부터 상담 공간, 1:1 관리실과 위생 장비까지 실제 매장과 관리 과정을 담은 약 1분 14초 영상입니다. 재생 버튼을 누르면 바로 볼 수 있고, 원하시면 소리를 켜실 수 있습니다.</p>
-          </div>
-          <video class="about-video-player" controls playsinline muted preload="metadata" poster="assets/intro-poster.jpg" aria-label="레푸스 원주점 매장 소개 영상">
-            <source src="assets/intro.mp4" type="video/mp4">
-            브라우저에서 영상을 재생할 수 없습니다. <a class="text-link" href="assets/intro.mp4">영상 파일 열기</a>
-          </video>
-        </div>
+        </details>
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/stift.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>두껍거나 약해진 발톱</strong><span>거칠거나 잘 갈라질 때</span><small>제품 5가지 · 33,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/stift.png" alt="프리미엄 슈티프트 제품 사진" loading="lazy" decoding="async"></span><div><h3>프리미엄 슈티프트</h3><p>펜처럼 발톱에 바르는 오일입니다. 아침, 저녁으로 바릅니다.</p><p class="pd-price"><span>4ml</span> <strong>67,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/nageltinktur.png" alt="나겔 팅크투어 제품 사진" loading="lazy" decoding="async"></span><div><h3>나겔 팅크투어</h3><p>문제성 손발톱을 위한 스프레이형 화장품입니다.</p><p class="pd-price"><span>50ml</span> <strong>49,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/skinnail.png" alt="스킨 앤 네일 팅크투어 제품 사진" loading="lazy" decoding="async"></span><div><h3>스킨 앤 네일 팅크투어</h3><p>발을 씻고 말린 뒤 발톱과 주변 피부에 함께 씁니다.</p><p class="pd-price"><span>100ml</span> <strong>49,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/curatio.png" alt="큐라시오 제품 사진" loading="lazy" decoding="async"></span><div><h3>큐라시오</h3><p>얇고 갈라진 손발톱에 수분을 채워줍니다.</p><p class="pd-price"><span>50ml</span> <strong>36,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/teebaum.png" alt="티바움 제품 사진" loading="lazy" decoding="async"></span><div><h3>티바움</h3><p>티트리 오일입니다. 아침, 저녁으로 조금씩 바릅니다.</p><p class="pd-price"><span>10ml</span> <strong>33,000원</strong></p></div></li>
+          </ul>
+        </details>
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/extrem.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>건조한 발·각질</strong><span>발뒤꿈치가 거칠고 갈라질 때</span><small>제품 7가지 · 35,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/extrem.png" alt="푸스크림 익스트림 제품 사진" loading="lazy" decoding="async"></span><div><h3>푸스크림 익스트림</h3><p>많이 건조한 발을 위한 진한 보습 크림입니다.</p><p class="pd-price"><span>100ml</span> <strong>51,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/schrunden.png" alt="슐룬덴 잘베 제품 사진" loading="lazy" decoding="async"></span><div><h3>슐룬덴 잘베</h3><p>거칠고 갈라지는 발에 아침, 저녁으로 바릅니다.</p><p class="pd-price"><span>75ml</span> <strong>45,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/intensive.png" alt="하이드로액티브 인텐시브 제품 사진" loading="lazy" decoding="async"></span><div><h3>하이드로액티브 인텐시브</h3><p>아보카도 오일을 넣은 거품 타입 보습 크림입니다.</p><p class="pd-price"><span>125ml</span> <strong>49,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/propolis.png" alt="프로폴리스 발삼 제품 사진" loading="lazy" decoding="async"></span><div><h3>프로폴리스 발삼</h3><p>꿀과 프로폴리스를 넣은 보습 크림입니다.</p><p class="pd-warn">꿀벌 알레르기가 있으면 쓰실 수 없습니다.</p><p class="pd-price"><span>75ml</span> <strong>49,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/scrub.png" alt="푸스스크럽 제품 사진" loading="lazy" decoding="async"></span><div><h3>푸스스크럽</h3><p>설탕 알갱이로 묵은 각질을 부드럽게 정돈합니다.</p><p class="pd-price"><span>120ml</span> <strong>35,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/recreo.png" alt="레크레오 크림 제품 사진" loading="lazy" decoding="async"></span><div><h3>레크레오 크림</h3><p>건조하고 민감한 피부를 위한 보습 크림입니다.</p><p class="pd-price"><span>20ml</span> <strong>68,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/beinbalsam.png" alt="바인발삼 크림 제품 사진" loading="lazy" decoding="async"></span><div><h3>바인발삼 크림</h3><p>말밤 추출물을 넣은 다리와 발 마사지 크림입니다.</p><p class="pd-price"><span>75ml</span> <strong>35,000원</strong></p><p class="pd-price pd-more">500ml 111,000원</p></div></li>
+          </ul>
+        </details>
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/novapedes.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>땀·냄새·예민한 피부</strong><span>축축하거나 냄새가 신경 쓰일 때</span><small>제품 6가지 · 27,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/novapedes.png" alt="노바 페데스 제품 사진" loading="lazy" decoding="async"></span><div><h3>노바 페데스</h3><p>땀이 많은 발을 산뜻하게 해주는 스프레이입니다.</p><p class="pd-price"><span>100ml</span> <strong>36,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/fusspuder.png" alt="푸스파우더 제품 사진" loading="lazy" decoding="async"></span><div><h3>푸스파우더</h3><p>축축한 발을 보송하게 해주는 파우더입니다.</p><p class="pd-price"><span>100g</span> <strong>27,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/schradeo.png" alt="슈라데오 스프레이 제품 사진" loading="lazy" decoding="async"></span><div><h3>슈라데오 스프레이</h3><p>신발을 신기 전후, 신발 안에 뿌립니다.</p><p class="pd-price"><span>150ml</span> <strong>43,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/fussbad.png" alt="푸쓰 바트 제품 사진" loading="lazy" decoding="async"></span><div><h3>푸쓰 바트</h3><p>발을 씻을 때 쓰는 발 전용 세정제입니다.</p><p class="pd-price"><span>150ml</span> <strong>45,000원</strong></p><p class="pd-price pd-more">500ml 84,000원</p></div></li>
+            <li><span class="pd-img"><img src="assets/products/mikrosilber.png" alt="마이크로실버 포르테 제품 사진" loading="lazy" decoding="async"></span><div><h3>마이크로실버 포르테</h3><p>예민한 발 피부에 수분을 채워주는 크림입니다.</p><p class="pd-price"><span>75ml</span> <strong>55,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/foam.png" alt="하이드로액티브 폼크림 스페셜 제품 사진" loading="lazy" decoding="async"></span><div><h3>하이드로액티브 폼크림 스페셜</h3><p>문제성 발 피부를 위한 거품 타입 크림입니다.</p><p class="pd-price"><span>125ml</span> <strong>49,000원</strong></p></div></li>
+          </ul>
+        </details>
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/refix-box.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>무지외반</strong><span>엄지발가락이 휘어 불편할 때</span><small>제품 2가지 · 54,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/refix.png" alt="레픽스를 발에 착용한 모습" loading="lazy" decoding="async"></span><div><h3>레픽스</h3><p class="pd-med">의료기기</p><p>엄지발가락 옆을 잡아주는 무지외반 관리용 제품입니다.</p><p>양발에 쓸 수 있게 2개가 들어 있습니다.</p><p class="pd-use">데니스브라운부목 · 제신 18-1291호</p><p class="pd-use">사용 전에 사용방법과 주의사항을 꼭 읽어 주세요.</p><p class="pd-price"><span>2개</span> <strong>61,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/ballenschutz.png" alt="발렌슈츠 A 제품 사진" loading="lazy" decoding="async"></span><div><h3>발렌슈츠 A</h3><p>튀어나온 엄지발가락 옆을 감싸줍니다.</p><p class="pd-price"><span>2개</span> <strong>54,000원</strong></p></div></li>
+          </ul>
+        </details>
+        <details class="pd-group"><summary><span class="pd-thumb" aria-hidden="true"><img src="assets/products/spreizer.png" alt="" loading="lazy" decoding="async"></span><span class="pd-t"><strong>눌리고 쓸리는 발</strong><span>발가락이나 발바닥이 불편할 때</span><small>제품 6가지 · 16,000원부터</small></span><span class="pd-plus" aria-hidden="true"></span></summary>
+          <ul class="pd-items">
+            <li><span class="pd-img"><img src="assets/products/spreizer.png" alt="젠 스프라이저 제품 사진" loading="lazy" decoding="async"></span><div><h3>젠 스프라이저</h3><p>발가락 사이를 벌려 서로 쓸리지 않게 해줍니다.</p><p class="pd-price"><span>4개</span> <strong>16,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/zehenschutz.png" alt="젠 슈츠 제품 사진" loading="lazy" decoding="async"></span><div><h3>젠 슈츠</h3><p>발가락에 끼워 신발에 눌리는 곳을 감싸줍니다.</p><p class="pd-price"><span>3개</span> <strong>23,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/hammer.png" alt="하머젠폴스터 제품 사진" loading="lazy" decoding="async"></span><div><h3>하머젠폴스터</h3><p>굽은 발가락 아래를 받쳐줍니다.</p><p class="pd-price"><span>2개</span> <strong>25,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/ballen.png" alt="볼푸스폴스터 제품 사진" loading="lazy" decoding="async"></span><div><h3>볼푸스폴스터</h3><p>발 앞쪽 바닥을 푹신하게 받쳐줍니다.</p><p class="pd-price"><span>2개</span> <strong>26,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/fersen.png" alt="페르센키센 제품 사진" loading="lazy" decoding="async"></span><div><h3>페르센키센</h3><p>신발 뒤꿈치에 넣는 쿠션입니다.</p><p class="pd-price"><span>2개</span> <strong>45,000원</strong></p></div></li>
+            <li><span class="pd-img"><img src="assets/products/rund.png" alt="룬트 제품 사진" loading="lazy" decoding="async"></span><div><h3>룬트</h3><p>눌리는 굳은살 둘레에 붙이는 동그란 패드입니다.</p><p class="pd-price"><span>9개</span> <strong>16,000원</strong></p></div></li>
+          </ul>
+        </details>
       </div>
-    </section>
+      <p class="pd-note">발 상태에 따라 맞는 제품이 다를 수 있어, 매장에서 확인한 뒤 안내해 드립니다. 레픽스는 의료기기이고, 그 외 제품은 화장품 또는 발 보호용품이며 의약품이 아닙니다. 방문 전에 재고를 문의해 주세요.</p>
+    </div></section>
 
-    <!-- ───────────── 6-1. 방송·소개 영상 ───────────── -->
+    
+
+    <!-- ───────────── 전국 매장 안내 ───────────── -->
+    <section class="chain" id="chain"><div><h2>전국 180여 개 매장의 레푸스, 원주에서도 같은 기준으로</h2><ul><li><strong>본사 위생 기준</strong><p>레푸스 본사의 6단계 위생 절차를 원주점에서도 똑같이 지킵니다.</p></li>
+<li><strong>본사 관리 프로그램</strong><p>레푸스의 독일식 발 관리 프로그램과 전용 제품을 사용합니다.</p></li>
+<li><strong>원주에서 가까이</strong><p>무실동 롯데시네마 건물 3층에서 레푸스의 관리를 만나보세요.</p></li>
+</ul>
+<p class="chain-src">레푸스 본사 홈페이지 매장안내 기준 · 2027년 1월</p></div>
+</section>
+
+    <!-- ───────────── 방송·소개 영상 ───────────── -->
     <section class="section broadcast-section" id="broadcast" aria-labelledby="broadcast-title">
       <div class="section-inner">
         <div class="section-head">
           <p class="eyebrow">방송 · 브랜드 소개</p>
-          <h2 id="broadcast-title">언론과 방송이 주목한 레푸스</h2>
+          <h2 id="broadcast-title">레푸스 브랜드 방송 소개</h2>
           <p class="section-desc">독일식 발 관리 전문 브랜드 레푸스의 방송 출연 영상과 소개 영상을 확인해 보세요.</p>
         </div>
 
-        <div class="broadcast-grid">
+        <div class="broadcast-grid broadcast-two">
+          <a class="broadcast-card" href="https://www.youtube.com/watch?v=Gcs1FUP6hUs&amp;t=79s" target="_blank" rel="noopener">
+            <div class="broadcast-thumb">
+              <img src="assets/media/broadcast-00-zzanhan-scene-hd.jpg" alt="짠한형 영상에서 레푸스 풋크림을 발에 바르는 장면" width="1920" height="1080" loading="lazy" decoding="async">
+              <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
+            </div>
+            <div class="broadcast-body">
+              <div class="feature-head"><img src="assets/media/zzanhan-channel.jpg" alt="짠한형 신동엽 유튜브 채널 로고" width="240" height="240" loading="lazy" decoding="async"><div><h3>‘짠한형 신동엽’에서 소개된 레푸스</h3>
+              <p class="broadcast-meta">짠한형 공식 채널 · 116회 H.O.T. 편 · 2025년 10월 · 광고 포함</p></div></div>
+              <span class="broadcast-cta">YouTube에서 보기 ↗</span>
+            </div>
+          </a>
+          <a class="broadcast-card" href="https://youtu.be/6QzVmM-LiZI" target="_blank" rel="noopener">
+            <div class="broadcast-thumb">
+              <img src="assets/media/broadcast-02-glamme-hd.jpg" alt="글램미 홍지윤의 발 관리 솔루션 레푸스" loading="lazy" decoding="async">
+              <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
+              <span class="broadcast-badge">뷰티 방송</span>
+            </div>
+            <div class="broadcast-body">
+              <h3>‘글램미’ 홍지윤의 발 관리 솔루션 ‘레푸스’</h3>
+              <p class="broadcast-meta">(주)레푸스 공식 채널 · 6분 36초</p>
+              <span class="broadcast-cta">YouTube에서 보기 ↗</span>
+            </div>
+          </a>
+        </div>
+        <details class="media-more"><summary>방송·소개 영상 2개 더 보기</summary>
+        <div class="broadcast-grid broadcast-two">
           <a class="broadcast-card" href="https://youtu.be/Zd-AGa1wsgA" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-01-yonhap.jpg" alt="연합뉴스TV 찾아라 성공레시피 레푸스편 방송" loading="lazy" decoding="async">
+              <img src="assets/media/broadcast-01-yonhap-hd.jpg" alt="연합뉴스TV 찾아라 성공레시피 레푸스편 방송" loading="lazy" decoding="async">
               <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
               <span class="broadcast-badge">TV 방송</span>
             </div>
@@ -331,22 +453,9 @@
             </div>
           </a>
 
-          <a class="broadcast-card" href="https://youtu.be/6QzVmM-LiZI" target="_blank" rel="noopener">
-            <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-02-glamme.jpg" alt="글램미 홍지윤의 발 관리 솔루션 레푸스" loading="lazy" decoding="async">
-              <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
-              <span class="broadcast-badge">뷰티 방송</span>
-            </div>
-            <div class="broadcast-body">
-              <h3>‘글램미’ 홍지윤의 발 관리 솔루션 ‘레푸스’</h3>
-              <p class="broadcast-meta">(주)레푸스 공식 채널 · 6분 36초</p>
-              <span class="broadcast-cta">YouTube에서 보기 ↗</span>
-            </div>
-          </a>
-
           <a class="broadcast-card" href="https://youtu.be/kt7n_pPCitg" target="_blank" rel="noopener">
             <div class="broadcast-thumb">
-              <img src="assets/media/broadcast-03-intro.jpg" alt="레푸스 소개영상" loading="lazy" decoding="async">
+              <img src="assets/media/broadcast-03-intro-hd.jpg" alt="레푸스 소개영상" loading="lazy" decoding="async">
               <span class="broadcast-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M9 7v10l8.5-5L9 7z"/></svg></span>
               <span class="broadcast-badge">브랜드 소개</span>
             </div>
@@ -356,7 +465,8 @@
               <span class="broadcast-cta">YouTube에서 보기 ↗</span>
             </div>
           </a>
-        </div>
+        </div></details>
+        
       </div>
     </section>
 
@@ -379,83 +489,9 @@
               <p>관리가 필요한 발톱의 개수와 상태에 따라 비용이 달라집니다. 양발의 발톱 대부분이 두껍고 변형되어 있는 경우 전체 관리 비용이 약 50만 원에 이를 수 있습니다. 관리 전 필요한 범위와 총비용을 먼저 안내해 드립니다.</p>
             </div>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
-              <span><span class="faq-label">발톱 관리</span><span class="faq-q">두꺼운 발톱 스케일링은 어디까지 하나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
-              <p>두껍고 변색된 발톱의 표면을 상태에 맞게 정리하는 관리입니다. 발톱 1개 기준으로 엄지발톱 50,000~150,000원, 작은 발톱 10,000~30,000원이며, 발톱의 두께와 변형 정도, 관리가 필요한 발톱의 개수에 따라 총비용이 달라집니다.</p>
-              <p>염증이나 감염 등 질환이 의심되는 경우에는 병·의원 진료를 먼저 안내합니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
-              <span><span class="faq-label">내성발톱</span><span class="faq-q">파고드는 발톱은 어떤 관리 방법을 쓰나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
-              <p>발톱이 말린 정도와 눌리는 부위에 따라 포도픽스, 스트립, 콤비패드, 3TO 중 알맞은 방법을 안내합니다. 내성발톱 관리는 발톱 1개 기준이며 기본 발톱 정리가 포함됩니다.</p>
-              <p>관리 방법별 비용은 포도픽스 80,000원 · 스트립 90,000원 · 콤비패드 100,000원 · 3TO 최초 관리(새 제품) 160,000원 · 3TO 재관리 90,000원입니다. 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 상태에 따라 달라질 수 있어 관리 전에 다시 안내드립니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
-              <span><span class="faq-label">맞춤 인솔</span><span class="faq-q">내 발에 맞는 인솔은 어떻게 만드나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
-              <p>발 모양과 체중이 실리는 부위를 확인한 뒤, 발 모양을 본떠 수작업으로 제작합니다.</p>
-              <p>1세트 260,000원이며 가격에는 발 측정 및 상담이 포함됩니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
-              <span><span class="faq-label">예약 · 이용</span><span class="faq-q">예약 없이 방문해도 되나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-4" role="region" aria-labelledby="faq-4-btn" hidden>
-              <p>예약제로 운영하고 있습니다. 네이버 예약, 전화(010-6598-3511), 카카오톡 채널로 예약하실 수 있습니다.</p>
-              <p>운영 시간은 매일 10:00 ~ 20:00입니다. 방문 전 전화로 한 번 더 확인해 주시면 안전합니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">
-              <span><span class="faq-label">주차 · 접근성</span><span class="faq-q">주차는 어떻게 하나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-5" role="region" aria-labelledby="faq-5-btn" hidden>
-              <p>무실 롯데시네마(시네시티타워) 건물 지하주차장을 이용해 주시면 3시간 무료 주차가 가능합니다. 매장은 같은 건물 3층 320호에 있습니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">
-              <span><span class="faq-label">상담 안내</span><span class="faq-q">사진으로 미리 상담받을 수 있나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-6" role="region" aria-labelledby="faq-6-btn" hidden>
-              <p>간단한 사전 상담 및 예상 가격 안내는 전화(010-6598-3511) 또는 카카오톡 사진 상담으로 가능합니다.</p>
-              <p>성함과 연락처를 카카오톡이나 문자로 남겨주시면 친절하게 상담해 드립니다.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-btn">
-              <span><span class="faq-label">출장 방문</span><span class="faq-q">출장 방문은 어떻게 진행되나요?</span></span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-7-btn" hidden>
-              <p>출장 방문은 <strong>노인요양원·노인요양시설 전용 출장</strong>으로 진행하며, 요양병원 등 의료기관과 개인 가정 방문은 불가합니다. <strong>원주 지역은 최소 1명부터</strong>, <strong>원주 외 인근 지역(횡성·제천 등)은 최소 3명</strong>부터 방문 가능합니다. 출장비 별도 없이 매장 가격과 동일합니다.</p>
-              <p>보호자 또는 요양보호사님 동반 필수이며, 방문 가능 지역은 원주 · 횡성 · 제천 등(그 외 지역 문의)입니다. 관리하기 어려운 발톱 스케일링을 도와드리며, 방문 전 전화·카카오톡 사진 상담으로 먼저 안내해 드립니다.</p>
-            </div>
-          </div>
-
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n1"><span><span class="faq-label">관리 느낌</span><span class="faq-q">관리할 때 아픈가요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n1" role="region" hidden><p>발 상태와 민감한 정도에 따라 느낌이 다를 수 있습니다. 관리 중 불편하시면 바로 말씀해 주세요. 상태를 확인하면서 진행합니다.</p></div>
+</div>
           <div class="faq-item">
             <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-btn">
               <span><span class="faq-label">예약금 · 취소</span><span class="faq-q">예약금과 취소 규정이 있나요?</span></span>
@@ -466,7 +502,83 @@
               <p>예약 시간 10분 경과 시 노쇼로 간주되어 예약이 자동 취소됩니다. 2인 동시 관리를 원하시면 매장으로 전화해 주세요.</p>
             </div>
           </div>
-
+          <details class="faq-more"><summary><span class="fm-open">질문 더 보기 (10개)</span><span class="fm-close">질문 접기</span></summary>
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n0"><span><span class="faq-label">관리 전 확인</span><span class="faq-q">관리 전에 미리 말씀드려야 할 것이 있나요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n0" role="region" hidden><p>상처나 진물, 심한 통증이 있거나 병·의원 진료를 받고 계신다면 예약하실 때 미리 말씀해 주세요. 발 상태에 따라 관리를 미루고 병·의원 진료를 먼저 안내해 드릴 수 있습니다.</p></div>
+</div>
+<div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-n2"><span><span class="faq-label">위생 관리</span><span class="faq-q">관리 도구는 어떻게 소독하나요?</span></span><span class="acc-icon" aria-hidden="true">+</span></button>
+<div class="faq-a" id="faq-n2" role="region" hidden><p>소독액 소독, 초음파 세척, 고온 멸균을 거친 뒤 하나씩 포장해 자외선 소독기에 보관합니다.</p></div>
+</div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+              <span><span class="faq-label">발톱 관리</span><span class="faq-q">두꺼운 발톱 스케일링은 어디까지 하나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+              <p>두껍고 변색된 발톱의 표면을 상태에 맞게 정리하는 관리입니다. 발톱 1개 기준으로 엄지발톱 50,000~150,000원, 작은 발톱 10,000~30,000원이며, 발톱의 두께와 변형 정도, 관리가 필요한 발톱의 개수에 따라 총비용이 달라집니다.</p>
+              <p>상처나 진물, 심한 통증이 있는 경우에는 병·의원 진료를 먼저 안내합니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+              <span><span class="faq-label">내성발톱</span><span class="faq-q">파고드는 발톱은 어떤 관리 방법을 쓰나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+              <p>발톱이 말린 정도와 눌리는 부위에 따라 포도픽스, 스트립, 콤비패드, 3TO 중 알맞은 방법을 안내합니다. 내성발톱 관리는 발톱 1개 기준이며 기본 발톱 정리가 포함됩니다.</p>
+              <p>관리 방법별 비용은 포도픽스 80,000원 · 스트립 90,000원 · 콤비패드 100,000원 · 3TO 최초 관리(새 제품) 160,000원 · 3TO 재관리 90,000원입니다. 3TO 재관리는 90,000원이며, 새 제품을 사용하는 경우 다시 160,000원입니다. 상태에 따라 달라질 수 있어 관리 전에 다시 안내드립니다.</p>
+              <p>보통 3~4주 간격으로 관리합니다. 발 상태에 따라 더 빨라지거나 늦어질 수 있어요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+              <span><span class="faq-label">맞춤 인솔</span><span class="faq-q">내 발에 맞는 인솔은 어떻게 만드나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
+              <p>발 모양과 체중이 실리는 부위를 확인한 뒤, 발 모양을 본떠 수작업으로 제작합니다.</p>
+              <p>1세트 260,000원이며 가격에는 발 측정 및 상담이 포함됩니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
+              <span><span class="faq-label">예약 · 이용</span><span class="faq-q">예약 없이 방문해도 되나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-4" role="region" aria-labelledby="faq-4-btn" hidden>
+              <p>예약제로 운영하고 있습니다. 네이버 예약, 전화(010-6598-3511), 카카오톡 채널로 예약하실 수 있습니다.</p>
+              <p>운영 시간은 매일 10:00 ~ 20:00입니다. 방문 전 전화로 한 번 더 확인해 주시면 안전합니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">
+              <span><span class="faq-label">주차 · 접근성</span><span class="faq-q">주차는 어떻게 하나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-5" role="region" aria-labelledby="faq-5-btn" hidden>
+              <p>무실 롯데시네마(시네시티타워) 건물 지하주차장을 이용해 주시면 3시간 무료 주차가 가능합니다. 매장은 같은 건물 3층 320호에 있습니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">
+              <span><span class="faq-label">상담 안내</span><span class="faq-q">사진으로 미리 상담받을 수 있나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-6" role="region" aria-labelledby="faq-6-btn" hidden>
+              <p>간단한 사전 상담 및 예상 가격 안내는 전화(010-6598-3511) 또는 카카오톡 사진 상담으로 가능합니다.</p>
+              <p>성함과 연락처를 카카오톡이나 문자로 남겨주시면 친절하게 상담해 드립니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-btn">
+              <span><span class="faq-label">출장 방문</span><span class="faq-q">출장 방문은 어떻게 진행되나요?</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-7-btn" hidden>
+              <p>출장 방문은 <strong>노인요양원·노인요양시설 전용 출장</strong>으로 진행하며, 요양병원 등 의료기관과 개인 가정 방문은 불가합니다. <strong>원주 지역은 최소 1명부터</strong>, <strong>원주 외 인근 지역(횡성·제천 등)은 최소 3명</strong>부터 방문 가능합니다. 출장비 별도 없이 매장 가격과 동일합니다.</p>
+              <p>보호자 또는 요양보호사님 동반 필수이며, 방문 가능 지역은 원주 · 횡성 · 제천 등(그 외 지역 문의)입니다. 관리하기 어려운 발톱 스케일링을 도와드리며, 방문 전 전화·카카오톡 사진 상담으로 먼저 안내해 드립니다.</p>
+            </div>
+          </div>
           <div class="faq-item">
             <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-btn">
               <span><span class="faq-label">발바닥 각질</span><span class="faq-q">발바닥 각질 관리 비용은 얼마인가요?</span></span>
@@ -476,6 +588,7 @@
               <p>문제성 발 각질 관리는 양발 기준 100,000원~입니다. 굳은살의 두께와 넓이 등에 따라 비용이 달라질 수 있어 사전 상담 후 안내해 드립니다.</p>
             </div>
           </div>
+          </details>
         </div>
 
         <div class="link-buttons channel-list" aria-label="레푸스 원주점 채널">
@@ -499,7 +612,7 @@
             <span class="ch-text"><strong>네이버 방문자 후기</strong><small>2,252건 실제 후기 보기</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="link-btn channel-btn" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">
+          <a class="link-btn channel-btn" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">
             <span class="ch-icon ch-kakao" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="#3B1E1E"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.1c0 2.5 1.7 4.7 4.2 6l-1 3.7c-.1.3.2.5.5.4l4.3-2.9c.4 0 .8.1 1.2.1 5.1 0 9.2-3.2 9.2-7.1S17.1 4 12 4z"/></svg></span>
             <span class="ch-text"><strong>카카오톡 사진 상담</strong><small>발 사진 보내고 편하게 문의</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
@@ -542,7 +655,7 @@
         <div class="visit-actions">
           <a class="btn btn-primary visit-book" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약하기 <span aria-hidden="true">↗</span></a>
           <div class="contact-bar contact-bar-visit" role="group" aria-label="빠른 상담">
-            <a class="icon-btn icon-btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
+            <a class="icon-btn icon-btn-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
               <span class="icon-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 3C6.477 3 2 6.5 2 10.82c0 2.75 1.82 5.17 4.56 6.61-.2.74-.72 2.68-.82 3.09-.13.51.19.5.4.36.17-.11 2.62-1.78 3.68-2.5.7.1 1.42.16 2.18.16 5.523 0 10-3.5 10-7.82S17.523 3 12 3z"/></svg></span>
               <span class="icon-btn-label">카카오톡</span>
             </a>
@@ -570,12 +683,6 @@
           <h3>영업시간</h3>
           <p>매일 10:00 ~ 20:00 · 예약제 운영<br>방문 전 전화로 한 번 더 확인해 주시면 안전합니다.</p>
         </div>
-
-        <div class="info-block">
-          <h3>전화 · 사진 상담 안내</h3>
-          <p>간단한 사전 상담 및 예상 가격 안내는 전화(<a class="text-link" href="tel:01065983511">010-6598-3511</a>) 또는 카카오톡 사진 상담으로 가능합니다.</p>
-          <p>성함과 연락처를 카카오톡이나 문자로 남겨주시면 친절하게 상담해 드립니다.</p>
-        </div>
       </div>
     </section>
   </main>
@@ -594,14 +701,17 @@
         <div class="wide"><dt>영업시간</dt><dd>매일 10:00 ~ 20:00 (예약제 운영 · 방문 전 전화 확인)</dd></div>
       </dl>
 
-      <p class="footer-note">본 매장의 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 염증이나 감염 등 질환이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+      <p class="footer-note">본 매장의 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
       <p class="footer-copy">© 레푸스 원주점. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- ───────────── 모바일 하단 고정 예약 버튼 ───────────── -->
-  <div class="mobile-book">
-    <a href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener">네이버 예약</a>
+  <div class="mobile-book mobile-book-3">
+    <a class="mb-tel" href="tel:01065983511"><svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg><span>전화 상담</span></a>
+    <a class="mb-sms" href="sms:01065983511"><svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4.300 3.600a.6.6 0 0 1-1-.45V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5.300a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zm4 0a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zm4 0a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400z"/></svg><span>문자 상담</span></a>
+    <a class="mb-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.21.77-.76 2.8-.87 3.24-.14.55.2.54.42.39.17-.12 2.75-1.87 3.86-2.62.61.09 1.24.13 1.88.13 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>카톡 상담</span></a>
+    <a class="mb-naver" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener"><b aria-hidden="true">N</b><span>네이버 예약</span></a>
   </div>
 
   <!-- ───────────── 메뉴 상세 모달 (4개 섹션 세로 연속 스크롤: 관리·비용 / 전후 사진 / 관리 영상 / 관리 후기) ─────────────
@@ -627,8 +737,8 @@
         <div class="menu-jump">
           <nav class="menu-tabs" aria-label="메뉴 상세 섹션 바로가기">
             <a class="menu-tab is-active" href="#menu-panel-cost" data-menu-jump="cost" aria-current="true">관리·비용</a>
-            <a class="menu-tab" href="#menu-panel-photo" data-menu-jump="photo">전후 사진</a>
             <a class="menu-tab" href="#menu-panel-video" data-menu-jump="video">관리 영상</a>
+            <a class="menu-tab" href="#menu-panel-photo" data-menu-jump="photo">전후 사진</a>
             <a class="menu-tab" href="#menu-panel-review" data-menu-jump="review">관리 후기</a>
           </nav>
         </div>
@@ -646,10 +756,20 @@
             <p class="price-note" id="modal-price-note"></p>
             <div class="modal-price-extra" id="modal-price-extra" hidden></div>
           </div>
-          <p class="modal-cost-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+          <p class="modal-cost-notice">본 프로그램은 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
+          <div class="cost-ask">
+            <div class="ca-text"><em class="ca-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 2 4.500 13.500h6L9.500 22l9.500-12h-6.200z"/></svg><b>빠른 비용 확인</b></em><strong>내 발은 얼마인지 궁금하시면</strong><span>사진 2장만 보내주세요. 예상 비용을 알려드려요.</span></div>
+            <div class="ca-btns"><a class="ca-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener">카톡으로 사진 보내기</a><a class="ca-sms" href="sms:01065983511">문자로 보내기</a></div>
+          </div>
         </section>
 
-        <!-- 섹션 2: 전후 사진 (실제 사례 갤러리) -->
+        <!-- 섹션 2: 관리 영상 (원주점 세로형 클립 재생 · 유튜브 영상은 youtu.be 새 창 연결) -->
+        <section class="tab-panel" id="menu-panel-video" aria-labelledby="menu-heading-video">
+          <h4 class="menu-section-title" id="menu-heading-video">관리 영상</h4>
+          <div class="mv-list" id="modal-videos"></div>
+        </section>
+
+        <!-- 섹션 3: 전후 사진 (실제 사례 갤러리) -->
         <section class="tab-panel" id="menu-panel-photo" aria-labelledby="menu-heading-photo">
           <h4 class="menu-section-title" id="menu-heading-photo">전후 사진</h4>
           <div class="insole-all" id="insole-all" hidden>
@@ -716,12 +836,6 @@
           <p class="photo-modal-note">관리 전·후 사진은 본인 동의를 받은 사진만 게시하며, 발 상태와 관리 방법에 따라 결과는 사람마다 다를 수 있습니다.</p>
         </section>
 
-        <!-- 섹션 3: 관리 영상 (원주점 세로형 클립 재생 · 유튜브 영상은 youtu.be 새 창 연결) -->
-        <section class="tab-panel" id="menu-panel-video" aria-labelledby="menu-heading-video">
-          <h4 class="menu-section-title" id="menu-heading-video">관리 영상</h4>
-          <div class="mv-list" id="modal-videos"></div>
-        </section>
-
         <!-- 섹션 4: 관리 후기 (실제 블로그 글 · 메뉴별 실제 방문자 후기 카드 · 네이버 방문자 후기 배너) -->
         <section class="tab-panel" id="menu-panel-review" aria-labelledby="menu-heading-review">
           <h4 class="menu-section-title" id="menu-heading-review">관리 후기</h4>
@@ -733,7 +847,7 @@
       <div class="photo-modal-sticky">
         <a class="sticky-book" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener"><span class="sticky-book-n" aria-hidden="true">N</span> 네이버 예약</a>
         <div class="contact-bar contact-bar-sticky" role="group" aria-label="빠른 상담">
-          <a class="icon-btn icon-btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
+          <a class="icon-btn icon-btn-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
             <span class="icon-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 3C6.477 3 2 6.5 2 10.82c0 2.75 1.82 5.17 4.56 6.61-.2.74-.72 2.68-.82 3.09-.13.51.19.5.4.36.17-.11 2.62-1.78 3.68-2.5.7.1 1.42.16 2.18.16 5.523 0 10-3.5 10-7.82S17.523 3 12 3z"/></svg></span>
             <span class="icon-btn-label">카카오톡</span>
           </a>
@@ -808,13 +922,13 @@
           <p class="photo-modal-note senior-cases-note">관리 전·후 사진은 본인·보호자 동의를 받은 사진만 게시하며, 결과는 사람마다 다를 수 있습니다.</p>
         </section>
 
-        <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 질환이나 염증·감염 등이 의심되는 경우 병·의원 진료를 우선 안내합니다.</p>
+        <p class="price-note senior-modal-note">방문 전 전화·카카오톡 사진 상담으로 발 상태를 먼저 확인한 뒤 예약을 안내해 드립니다. 본 관리는 진단·처방이 아닌 비의료적 위생·미용 발 관리이며, 상처나 진물, 심한 통증이 있는 경우 병·의원 진료를 우선 안내합니다.</p>
       </div>
 
       <div class="photo-modal-sticky senior-modal-sticky">
         <a class="sticky-book" href="https://m.booking.naver.com/booking/13/bizes/770169" target="_blank" rel="noopener"><span class="sticky-book-n" aria-hidden="true">N</span> 네이버 예약</a>
         <div class="contact-bar contact-bar-sticky" role="group" aria-label="빠른 상담">
-          <a class="icon-btn icon-btn-kakao" href="http://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
+          <a class="icon-btn icon-btn-kakao" href="https://pf.kakao.com/_Qenwxj/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기">
             <span class="icon-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 3C6.477 3 2 6.5 2 10.82c0 2.75 1.82 5.17 4.56 6.61-.2.74-.72 2.68-.82 3.09-.13.51.19.5.4.36.17-.11 2.62-1.78 3.68-2.5.7.1 1.42.16 2.18.16 5.523 0 10-3.5 10-7.82S17.523 3 12 3z"/></svg></span>
             <span class="icon-btn-label">카카오톡</span>
           </a>
@@ -867,8 +981,8 @@
         <figcaption class="brace-lightbox-caption" id="brace-lightbox-caption"></figcaption>
       </figure>
       <div class="brace-lightbox-nav">
-        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-prev" aria-label="이전 교정기 사진">‹</button>
-        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-next" aria-label="다음 교정기 사진">›</button>
+        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-prev" aria-label="이전 관리 제품 사진">‹</button>
+        <button class="shop-lightbox-arrow" type="button" id="brace-lightbox-next" aria-label="다음 관리 제품 사진">›</button>
       </div>
     </div>
   </div>
@@ -906,6 +1020,7 @@
   <!-- 네이버 톡톡 연결 준비 중 안내 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="extras.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
